@@ -1,0 +1,226 @@
+{
+  "2mm": [],
+  "3mm": [
+    {
+      "neighbour": "N15",
+      "strategy": "S3",
+      "rationale": "PIPE L3 flatten has never been combined with full innermost PARA; it is a legal pipeline toggle that attacks the src_line-22 bottleneck in the best design.",
+      "_rejected_because": [
+        "__PARA__L6=60 not legal here (allowed [1])"
+      ]
+    },
+    {
+      "neighbour": "N17",
+      "strategy": "S3",
+      "rationale": "PIPE L4 flatten on the exact winning combo is untested and targets the L4/L7 second-nest residual that L4=2 partially opened.",
+      "_rejected_because": [
+        "__PARA__L7=80 not legal here (allowed [1])"
+      ]
+    }
+  ],
+  "adi": [
+    {
+      "point": {
+        "__PARA__L0": 1,
+        "__PARA__L1": 1,
+        "__PARA__L2": 1,
+        "__PARA__L3": 16,
+        "__PARA__L4": 16,
+        "__PARA__L5": 16,
+        "__PARA__L6": 16,
+        "__PIPE__L0": "",
+        "__PIPE__L1": "off",
+        "__PIPE__L2": "off",
+        "__TILE__L0": 1,
+        "__TILE__L1": 1,
+        "__TILE__L2": 1
+      },
+      "strategy": "S4",
+      "rationale": "Fastest usable design's bottleneck is 100% on a non-pipelined trip-40 loop, and only L0 flatten has been tried (TIMEOUT), never a plain L0 pipeline; probe the untried way to attack that outer bottleneck.",
+      "_rejected_because": [
+        "physical guard: copies>DSP_CAP or IR>IR_MAX"
+      ]
+    }
+  ],
+  "atax": [],
+  "bicg": [
+    {
+      "point": {
+        "__PARA__L0": 4,
+        "__PARA__L1": 2,
+        "__PARA__L2": 116,
+        "__PIPE__L1": "flatten",
+        "__TILE__L1": 1
+      },
+      "strategy": "S3",
+      "rationale": "In the PIPE-off full-L2 basin, raising L1 from 1 to 2 never regressed (761→757 at L0=4), so apply the same one-step L1 refinement to the PIPE-flatten best.",
+      "_rejected_because": [
+        "__PARA__L2=116 not legal here (allowed [1])"
+      ]
+    },
+    {
+      "point": {
+        "__PARA__L0": 4,
+        "__PARA__L1": 4,
+        "__PARA__L2": 116,
+        "__PIPE__L1": "flatten",
+        "__TILE__L1": 1
+      },
+      "strategy": "S3",
+      "rationale": "Keep probing the same confirmed full-L2/flatten valley one more legal L1 rung up; copies stay well below the 1856 cliff and the resource headroom at 636 is only 19%.",
+      "_rejected_because": [
+        "__PARA__L2=116 not legal here (allowed [1])"
+      ]
+    }
+  ],
+  "doitgen": [],
+  "fdtd-2d": [],
+  "gemm-blocked": [],
+  "gemm-ncubed": [
+    {
+      "point": {
+        "__PARA__L0": 4,
+        "__PARA__L1": 16,
+        "__PARA__L2": 64,
+        "__PIPE__L0": "",
+        "__PIPE__L1": "",
+        "__TILE__L0": 1,
+        "__TILE__L1": 1
+      },
+      "strategy": "S4",
+      "rationale": "This unsynthesized balanced design keeps total copies at best-OK's 4096 (4*16*64) while shifting parallelism from the fully-deep L1=64/L2=64 plateau to a shallower L0, probing whether the memory-port bottleneck can be scheduled better with a different unroll owner.",
+      "_rejected_because": [
+        "physical guard: copies>DSP_CAP or IR>IR_MAX"
+      ]
+    }
+  ],
+  "gemm-p": [
+    {
+      "point": {
+        "__PARA__L0": 20,
+        "__PARA__L1": 1,
+        "__PARA__L2": 1,
+        "__PARA__L3": 70,
+        "__PIPE__L0": "",
+        "__PIPE__L2": "off",
+        "__TILE__L0": 1,
+        "__TILE__L2": 1
+      },
+      "strategy": "S3",
+      "rationale": "The best's bottleneck is an unpipelined L0 trip-3 loop; flatten on L0 timed out, so test the untested non-flatten PIPE_L0 value on the exact winning para combo.",
+      "_rejected_because": [
+        "physical guard: copies>DSP_CAP or IR>IR_MAX"
+      ]
+    }
+  ],
+  "gemver": [],
+  "gesummv": [],
+  "heat-3d": [
+    {
+      "point": {
+        "__PARA__L0": 4,
+        "__PIPE__L0": "",
+        "__PIPE__L1": "flatten",
+        "__PIPE__L2": "flatten",
+        "__PIPE__L3": "off",
+        "__PIPE__L4": "off",
+        "__TILE__L0": 1,
+        "__TILE__L1": 1,
+        "__TILE__L2": 1,
+        "__TILE__L3": 1,
+        "__TILE__L4": 1
+      },
+      "strategy": "S1",
+      "rationale": "The 777841 winner's diag attributes 100% latency to the unpipelined L0 trip40, and R2 showed PARA_L0=2 is USABLE on this combo, so stack the next L0 unroll step with the never-tried L0 pipeline option to attack exactly that bottleneck.",
+      "_rejected_because": [
+        "physical guard: copies>DSP_CAP or IR>IR_MAX"
+      ]
+    },
+    {
+      "point": {
+        "__PARA__L0": 2,
+        "__PIPE__L0": "",
+        "__PIPE__L1": "off",
+        "__PIPE__L2": "off",
+        "__PIPE__L3": "flatten",
+        "__PIPE__L4": "flatten",
+        "__TILE__L0": 1,
+        "__TILE__L1": 1,
+        "__TILE__L2": 1,
+        "__TILE__L3": 1,
+        "__TILE__L4": 1
+      },
+      "strategy": "S2",
+      "rationale": "R1's L3+L4 flatten is the only other complete two-nest flatten family and gave 1195041; adding the L0 pipeline option with the R2-proven USABLE PARA_L0=2 explores a structurally different route out of the exhausted double-flatten valley.",
+      "_rejected_because": [
+        "physical guard: copies>DSP_CAP or IR>IR_MAX"
+      ]
+    }
+  ],
+  "jacobi-1d": [
+    {
+      "neighbour": "N7",
+      "strategy": "S3",
+      "rationale": "The fastest no-flatten usable structure reached 801 at TILE=2 with only 19% max util; stepping TILE 2->4 tests whether tiling can move the no-flatten family below 801 or hits the no-fixed-latency tile cliff.",
+      "_rejected_because": [
+        "__PARA__L0=40 not legal here (allowed [1, 2, 4, 5, 8, 10])"
+      ]
+    }
+  ],
+  "jacobi-2d": [],
+  "mvt": [
+    {
+      "point": {
+        "__PARA__L0": 32,
+        "__PARA__L1": 12,
+        "__PARA__L2": 1,
+        "__PARA__L3": 16,
+        "__PIPE__L0": "flatten",
+        "__PIPE__L1": "NA",
+        "__TILE__L0": 1,
+        "__TILE__L1": 1
+      },
+      "strategy": "S3",
+      "rationale": "L1=8 leaves a phase2 outer trip of 15; L1=12 with L3=16 keeps the same 192 effective copies as a known-OK 849 shape while shortening that trip, and is deliberately outside the L1=10 high-L3 overflow demote.",
+      "_rejected_because": [
+        "dominates a DSP/resource-overflowed design of this kernel ({\"__PARA__L0\":32,\"__PARA__L1\":10,\"__PARA__L3\":12,\"__PIPE__L0\":\"flatten) — strictly more parallelism with the same pipelining cannot do better"
+      ]
+    }
+  ],
+  "seidel-2d": [
+    {
+      "neighbour": "N1",
+      "strategy": "S3",
+      "rationale": "Current best with one legal outer-para step has never been synthesized, and L0=2 was usable near L2=32, so it directly tests whether the flatten/full-L2 combo can absorb outer parallelism.",
+      "_rejected_because": [
+        "__PARA__L2=118 not legal here (allowed [1])"
+      ]
+    },
+    {
+      "neighbour": "N5",
+      "strategy": "S3",
+      "rationale": "All TILE_L1=2/4 attempts near L2=118 were only OK/no-latency, but the exact flatten+full-L2+TILE_L1=2 variant is missing, so sweep it before declaring tile dead.",
+      "_rejected_because": [
+        "__PARA__L2=118 not legal here (allowed [1])"
+      ]
+    },
+    {
+      "point": {
+        "__PARA__L0": 1,
+        "__PARA__L1": 1,
+        "__PARA__L2": 118,
+        "__PIPE__L0": "",
+        "__PIPE__L1": "off",
+        "__TILE__L0": 1,
+        "__TILE__L1": 1
+      },
+      "strategy": "S4",
+      "rationale": "Every successful L2=118 run has PIPE_L0=off; PIPE_L0=flatten timed out, so the never-tried empty PIPE_L0 value is the remaining legal outer-pipeline counter-check without flattening.",
+      "_rejected_because": [
+        "physical guard: copies>DSP_CAP or IR>IR_MAX"
+      ]
+    }
+  ],
+  "spmv-ellpack": [],
+  "stencil": []
+}

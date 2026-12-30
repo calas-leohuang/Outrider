@@ -1,0 +1,128 @@
+--- a/LLM_MH/dse.py
++++ b/LLM_MH/dse.py
+@@ -184,7 +184,10 @@
+         Returns:
+             The quality value. Larger the better.
+         """
+-        return 1.0 / new_result.perf
++        # [FORGE-repro FIXED #1] Released code returns 1.0/perf, but perf is the log2(NORMALIZER/latency) speed score
++        # (norm_method=speedup-log2, encode_log=False: no 2** decoding) -> slower designs get HIGHER quality, the
++        # opposite of paper Eq.(13) L=1/Latency "faster is better". Fix: the speed score itself is the quality (larger = faster).
++        return float(new_result.perf)
+ 
+     def quantify_util(self, result: Result) -> float:
+         """Quantify the resource utilization to a float number.
+@@ -695,8 +698,15 @@
+             flag = False
+             d1 = {}
+             # r_1 = eval((('[' + r.split('[')[1]).split(']')[0]) + ']')
+-            r_1 = eval((r[r.find('['):r.find(']') + 1]))
+-            if len(r_1) < len(k):
++            # [FORGE-repro INFRA] Released code eval()s each LLM line directly; one malformed line (unquoted
++            #   off/flatten, truncated list) crashes the whole kernel. Skip the line instead (same semantics as "drop if out of domain").
++            try:
++                import ast
++                r_1 = ast.literal_eval(r[r.find('['):r.find(']') + 1])
++            except Exception as _pe:                                  # noqa: BLE001
++                logger.info(f'[FORGE-repro INFRA] skip malformed LLM line: {r[:80]!r} ({_pe})')
++                continue
++            if not isinstance(r_1, (list, tuple)) or len(r_1) < len(k):
+                 continue
+             for nums, i in enumerate(k):
+                 if r_1[nums] in v[nums]:
+@@ -706,6 +715,11 @@
+                     break
+             if flag:
+                 continue
++            # [FORGE-repro FIXED #2] Released code filters LLM output per single-parameter domain only; cross-parameter
++            # conditions (x*__TILE__<=N / PARA==1 under flatten / TILE on TILE) are never checked -> 385/400 illegal combos ->
++            # translator syntax errors. Wire in the authors' own, never-called validate_point(): evaluates the full options
++            # expression for the legal set and snaps illegal values (int -> nearest legal, str -> default). Search logic unchanged.
++            self.validate_point(d1)
+             res_1.append(d1)
+         return res_1
+ 
+@@ -996,6 +1010,29 @@
+             with open(join(f'/home/xxx/CoGNNs-LLMMH/best_result/LLMACO/{FLAGS.llm_model}', f'{kernel_name}.pickle'), 'wb') as handle:
+                 pickle.dump(self.best_save_results, handle, protocol=pickle.HIGHEST_PROTOCOL)
+                 handle.flush()
++            # [FORGE-repro] Same design-point JSON persistence as LMEAExplorer (output only, search unchanged);
++            #   the upstream only provides it for LMEA; we run LMACO, so it is added here too.
++            try:
++                _designs = []
++                for _key, _res in sorted(self.best_results_dict.items()):
++                    _pt = {}
++                    for _k, _v in _res.point.items():
++                        if torch.is_tensor(_v):
++                            _v = int(_v.item())
++                        _pt[_k] = _v
++                    _designs.append({
++                        "point": _pt,
++                        "quality": float(getattr(_res, "quality", 0.0) or 0.0),
++                        "pred_perf": float(getattr(_res, "perf", 0.0) or 0.0),
++                        "pred_res_util": {rk: float(rv) for rk, rv in
++                                          (getattr(_res, "res_util", {}) or {}).items()},
++                    })
++                from os.path import dirname
++                with open(join(dirname(__file__), f'../best_result/LLMACO/{FLAGS.llm_model}', f'{kernel_name}_designs.json'), 'w') as _f:
++                    json.dump(_designs, _f, indent=1)
++                self.log.info(f'[FORGE-repro] dumped {len(_designs)} designs json')
++            except Exception as _e:
++                self.log.info(f'[FORGE-repro] designs json dump FAILED: {_e}')
+             for _, result in sorted(self.best_results_dict.items()):
+                 attrs = vars(result)
+                 self.log.info(f'Design {i}')
+@@ -1019,11 +1055,23 @@
+         if secs >= 60:
+             secs = 60
+             tokens = 0
+-        res, tokens = llm_process_aco(llm=llm, tokens=tokens, secs=secs, fitness=fitness,
+-                                      current_population=current_population,
+-                                      pragmas_possible_value=pragmas_possible_value,
+-                                      result_number=result_number, pheromone_matrix=pheromone_matrix)
+-        return res, tokens
++        # [FORGE-repro INFRA] Released code has zero retries on API network errors (Connection reset / timeout / 5xx);
++        #   the exception propagates to the driver and voids the whole kernel (6/20 kernels failed this way on the first run).
++        #   Changed to unbounded retry with backoff, same policy as the LLM-DSE reproduction's DeepSeek branch; no search logic changed.
++        _attempt = 0
++        while True:
++            try:
++                res, tokens = llm_process_aco(llm=llm, tokens=tokens, secs=secs, fitness=fitness,
++                                              current_population=current_population,
++                                              pragmas_possible_value=pragmas_possible_value,
++                                              result_number=result_number, pheromone_matrix=pheromone_matrix)
++                return res, tokens
++            except Exception as _api_err:                             # noqa: BLE001
++                _attempt += 1
++                _wait = min(300, 15 * _attempt)
++                self.log.info(f'[FORGE-repro INFRA] LLM API error (attempt {_attempt}): '
++                              f'{type(_api_err).__name__}: {str(_api_err)[:120]} -> retry in {_wait}s')
++                time.sleep(_wait)
+     class Ant:
+         def __init__(self, aco):
+             self.aco = aco
+@@ -1037,7 +1085,10 @@
+         tu = 1.0
+         current_population = []
+         fitness_c = []
+-        while self.explored_point <= self.stop_cond:
++        # [FORGE-repro FIXED #3] Paper §5.4 "one-hour exploration time limit for each benchmark";
++        # LMEA/LMSA run() already check self.timeout, LMACO missed it -> added (same self.timeout=3600).
++        timer = time.time()
++        while (time.time() - timer) < self.timeout and self.explored_point <= self.stop_cond:
+             ants = [self.Ant(self) for _ in range(self.result_number)]
+             temp_population = []
+             temp_c = []
+--- a/src/config.py
++++ b/src/config.py
+@@ -58,7 +58,9 @@
+ parser.add_argument('--subtask', default=SUBTASK)
+ parser.add_argument('--val_ratio', type=float, default=0.15) # ratio of database for validation set
+ 
+-explorer = 'LLMEA'
++# [FORGE-repro FIXED] The paper's headline variant is LLMACO (deepseek-r1); the released default is LLMEA
++explorer = 'LLMACO'
++# explorer = 'LLMEA'
+ # explorer = 'LLMSA'
+ # explorer = 'LLMACO'
+ # explorer = 'EA'

@@ -1,0 +1,92 @@
+[
+ {
+  "slot": "__PIPE__L2",
+  "change": "flatten->off",
+  "point": {
+   "__PARA__L2": 4,
+   "__PIPE__L0": "NA",
+   "__PIPE__L1": "off",
+   "__PIPE__L2": "off",
+   "__PIPE__L3": "off",
+   "__TILE__L0": 8,
+   "__TILE__L1": 1,
+   "__TILE__L2": 1,
+   "__TILE__L3": 1
+  },
+  "canonical_key": "__PARA__L2-4.__PIPE__L0-NA.__PIPE__L1-off.__PIPE__L2-off.__PIPE__L3-off.__TILE__L0-8.__TILE__L1-1.__TILE__L2-1.__TILE__L3-1",
+  "id": "N1",
+  "anchor": "best"
+ },
+ {
+  "slot": "__PIPE__L2",
+  "change": "flatten->NA",
+  "point": {
+   "__PARA__L2": 4,
+   "__PIPE__L0": "NA",
+   "__PIPE__L1": "off",
+   "__PIPE__L2": "NA",
+   "__PIPE__L3": "off",
+   "__TILE__L0": 8,
+   "__TILE__L1": 1,
+   "__TILE__L2": 1,
+   "__TILE__L3": 1
+  },
+  "canonical_key": "__PARA__L2-4.__PIPE__L0-NA.__PIPE__L1-off.__PIPE__L2-NA.__PIPE__L3-off.__TILE__L0-8.__TILE__L1-1.__TILE__L2-1.__TILE__L3-1",
+  "id": "N2",
+  "anchor": "best"
+ },
+ {
+  "slot": "__TILE__L0",
+  "change": "8->4",
+  "point": {
+   "__PARA__L2": 4,
+   "__PIPE__L0": "NA",
+   "__PIPE__L1": "off",
+   "__PIPE__L2": "flatten",
+   "__PIPE__L3": "off",
+   "__TILE__L0": 4,
+   "__TILE__L1": 1,
+   "__TILE__L2": 1,
+   "__TILE__L3": 1
+  },
+  "canonical_key": "__PARA__L2-4.__PIPE__L0-NA.__PIPE__L1-off.__PIPE__L2-flatten.__PIPE__L3-off.__TILE__L0-4.__TILE__L1-1.__TILE__L2-1.__TILE__L3-1",
+  "id": "N3",
+  "anchor": "best"
+ },
+ {
+  "slot": "__PIPE__L0",
+  "change": "flatten->NA",
+  "point": {
+   "__PARA__L2": 1,
+   "__PIPE__L0": "NA",
+   "__PIPE__L1": "off",
+   "__PIPE__L2": "off",
+   "__PIPE__L3": "off",
+   "__TILE__L0": 1,
+   "__TILE__L1": 1,
+   "__TILE__L2": 1,
+   "__TILE__L3": 1
+  },
+  "canonical_key": "__PARA__L2-1.__PIPE__L0-NA.__PIPE__L1-off.__PIPE__L2-off.__PIPE__L3-off.__TILE__L0-1.__TILE__L1-1.__TILE__L2-1.__TILE__L3-1",
+  "id": "N4",
+  "anchor": "probe"
+ },
+ {
+  "slot": "__TILE__L0",
+  "change": "1->2",
+  "point": {
+   "__PARA__L2": 1,
+   "__PIPE__L0": "flatten",
+   "__PIPE__L1": "off",
+   "__PIPE__L2": "off",
+   "__PIPE__L3": "off",
+   "__TILE__L0": 2,
+   "__TILE__L1": 1,
+   "__TILE__L2": 1,
+   "__TILE__L3": 1
+  },
+  "canonical_key": "__PARA__L2-1.__PIPE__L0-flatten.__PIPE__L1-off.__PIPE__L2-off.__PIPE__L3-off.__TILE__L0-2.__TILE__L1-1.__TILE__L2-1.__TILE__L3-1",
+  "id": "N5",
+  "anchor": "probe"
+ }
+]

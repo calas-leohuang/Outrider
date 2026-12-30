@@ -1,0 +1,1556 @@
+[
+  {
+    "id": "prom_l0flat",
+    "kind": "promote",
+    "kernel": "2mm",
+    "condition": {
+      "type": "slot_value_in",
+      "slot": "__PIPE__L0",
+      "values": [
+        "flatten"
+      ]
+    },
+    "rationale": "PIPE_L0 flatten alone cut baseline cycles from 640149 to 83506 and remains the strongest known lever, so refinements should preserve this winning axis.",
+    "evidence_keys": [
+      "__PARA__L0-1.__PARA__L1-1.__PARA__L2-1.__PARA__L3-1.__PARA__L4-1.__PARA__L5-1.__PIPE__L0-flatten.__PIPE__L1-off.__PIPE__L2-off.__PIPE__L3-off.__TILE__L0-1.__TILE__L1-1.__TILE__L2-1.__TILE__L3-1"
+    ]
+  },
+  {
+    "id": "dem_l4_70",
+    "kind": "demote",
+    "kernel": "2mm",
+    "condition": {
+      "type": "slot_value_ge",
+      "slot": "__PARA__L4",
+      "value": 70
+    },
+    "rationale": "PARA_L4=70 alone timed out in kernel_2mm_Pipeline_VITIS_LOOP_15_1 while all usable designs keep L4=1.",
+    "evidence_keys": [
+      "__PARA__L0-1.__PARA__L1-1.__PARA__L2-1.__PARA__L3-1.__PARA__L4-70.__PARA__L5-1.__PIPE__L0-off.__PIPE__L1-off.__PIPE__L2-off.__PIPE__L3-off.__TILE__L0-1.__TILE__L1-1.__TILE__L2-1.__TILE__L3-1"
+    ]
+  },
+  {
+    "id": "dem_l0_40",
+    "kind": "demote",
+    "kernel": "2mm",
+    "condition": {
+      "type": "slot_value_ge",
+      "slot": "__PARA__L0",
+      "value": 40
+    },
+    "rationale": "PARA_L0=40 appears only on a 5600-copy TIMEOUT, while L0=32 variants synthesize, so max-L0 combinations should not be ranked first.",
+    "evidence_keys": [
+      "__PARA__L0-40.__PARA__L1-1.__PARA__L2-2.__PARA__L3-1.__PARA__L4-70.__PARA__L5-1.__PIPE__L0-off.__PIPE__L1-off.__PIPE__L2-off.__PIPE__L3-flatten.__TILE__L0-1.__TILE__L1-1.__TILE__L2-1.__TILE__L3-1"
+    ]
+  },
+  {
+    "id": "dem_l2flat_high",
+    "kind": "demote",
+    "kernel": "2mm",
+    "condition": {
+      "type": "and",
+      "subs": [
+        {
+          "type": "slot_value_ge",
+          "slot": "__PARA__L2",
+          "value": 32
+        },
+        {
+          "type": "slot_value_in",
+          "slot": "__PIPE__L2",
+          "values": [
+            "flatten"
+          ]
+        },
+        {
+          "type": "slot_value_in",
+          "slot": "__PIPE__L3",
+          "values": [
+            "flatten"
+          ]
+        }
+      ]
+    },
+    "rationale": "The only probe with PIPE_L2 flatten, PIPE_L3 flatten, and high PARA_L2 was killed in VITIS_LOOP_23_22, so demote that stage-explosion combination.",
+    "evidence_keys": [
+      "__PARA__L0-5.__PARA__L1-1.__PARA__L2-32.__PARA__L3-1.__PARA__L4-1.__PARA__L5-1.__PIPE__L0-off.__PIPE__L1-off.__PIPE__L2-flatten.__PIPE__L3-flatten.__TILE__L0-1.__TILE__L1-1.__TILE__L2-1.__TILE__L3-1"
+    ]
+  },
+  {
+    "id": "promote_l7_high",
+    "kind": "promote",
+    "kernel": "3mm",
+    "condition": {
+      "type": "slot_value_ge",
+      "slot": "__PARA__L7",
+      "value": 80
+    },
+    "rationale": "The fastest usable design is exactly the design with __PARA__L7=80 and no flatten stack, so designs retaining this high-L7 structure should be ranked up.",
+    "evidence_keys": [
+      "__PARA__L0-1.__PARA__L1-1.__PARA__L2-1.__PARA__L3-1.__PARA__L4-1.__PARA__L5-1.__PARA__L6-1.__PARA__L7-80.__PARA__L8-1.__PIPE__L0-off.__PIPE__L1-off.__PIPE__L2-off.__PIPE__L3-off.__PIPE__L4-off.__PIPE__L5-off.__TILE__L0-1.__TILE__L1-1.__TILE__L2-1.__TILE__L3-1.__TILE__L4-1.__TILE__L5-1"
+    ]
+  },
+  {
+    "id": "promote_full_innermost",
+    "kind": "promote",
+    "kernel": "3mm",
+    "condition": {
+      "type": "and",
+      "subs": [
+        {
+          "type": "slot_value_ge",
+          "slot": "__PARA__L6",
+          "value": 60
+        },
+        {
+          "type": "slot_value_ge",
+          "slot": "__PARA__L7",
+          "value": 80
+        },
+        {
+          "type": "slot_value_ge",
+          "slot": "__PARA__L8",
+          "value": 50
+        }
+      ]
+    },
+    "rationale": "This exact innermost-parallel family extends the proven L7 structure to all three nest paths while keeping the effective-parallel size low, so it is a promising structural candidate.",
+    "evidence_keys": [
+      "__PARA__L0-1.__PARA__L1-1.__PARA__L2-1.__PARA__L3-1.__PARA__L4-1.__PARA__L5-1.__PARA__L6-1.__PARA__L7-80.__PARA__L8-1.__PIPE__L0-off.__PIPE__L1-off.__PIPE__L2-off.__PIPE__L3-off.__PIPE__L4-off.__PIPE__L5-off.__TILE__L0-1.__TILE__L1-1.__TILE__L2-1.__TILE__L3-1.__TILE__L4-1.__TILE__L5-1"
+    ]
+  },
+  {
+    "id": "demote_eff_parallel_gt_3000",
+    "kind": "demote",
+    "kernel": "3mm",
+    "condition": {
+      "type": "eff_parallel_gt",
+      "threshold": 3000
+    },
+    "rationale": "The observed usable ceiling is at effective parallelism 3000, while the three timeout/failure designs sit in the 5600–12800 range, so high effective-parallel designs should be demoted to avoid the synthesis cliff.",
+    "evidence_keys": [
+      "__PARA__L0-10.__PARA__L1-1.__PARA__L2-1.__PARA__L3-10.__PARA__L4-1.__PARA__L5-1.__PARA__L6-60.__PARA__L7-80.__PARA__L8-1.__PIPE__L0-off.__PIPE__L1-off.__PIPE__L2-off.__PIPE__L3-off.__PIPE__L4-off.__PIPE__L5-flatten.__TILE__L0-1.__TILE__L1-1.__TILE__L2-1.__TILE__L3-1.__TILE__L4-1.__TILE__L5-1",
+      "__PARA__L0-1.__PARA__L1-1.__PARA__L2-1.__PARA__L3-50.__PARA__L4-70.__PARA__L5-70.__PARA__L6-1.__PARA__L7-1.__PARA__L8-1.__PIPE__L0-off.__PIPE__L1-off.__PIPE__L2-off.__PIPE__L3-flatten.__PIPE__L4-flatten.__PIPE__L5-flatten.__TILE__L0-1.__TILE__L1-1.__TILE__L2-1.__TILE__L3-1.__TILE__L4-1.__TILE__L5-1",
+      "__PARA__L0-1.__PARA__L1-10.__PARA__L2-1.__PARA__L3-1.__PARA__L4-16.__PARA__L5-1.__PARA__L6-1.__PARA__L7-1.__PARA__L8-1.__PIPE__L0-off.__PIPE__L1-off.__PIPE__L2-off.__PIPE__L3-flatten.__PIPE__L4-flatten.__PIPE__L5-flatten.__TILE__L0-1.__TILE__L1-1.__TILE__L2-1.__TILE__L3-1.__TILE__L4-1.__TILE__L5-1"
+    ]
+  },
+  {
+    "id": "demote_flatten_all_l4_high",
+    "kind": "demote",
+    "kernel": "3mm",
+    "condition": {
+      "type": "and",
+      "subs": [
+        {
+          "type": "multi_flatten_same_nest",
+          "count": 3
+        },
+        {
+          "type": "slot_value_ge",
+          "slot": "__PARA__L4",
+          "value": 16
+        }
+      ]
+    },
+    "rationale": "Both timeout designs with all-three flatten and explicit __PARA__L4>=16 timed out, while the usable flatten-only design keeps __PARA__L4=1, so this combination should be demoted.",
+    "evidence_keys": [
+      "__PARA__L0-1.__PARA__L1-1.__PARA__L2-1.__PARA__L3-50.__PARA__L4-70.__PARA__L5-70.__PARA__L6-1.__PARA__L7-1.__PARA__L8-1.__PIPE__L0-off.__PIPE__L1-off.__PIPE__L2-off.__PIPE__L3-flatten.__PIPE__L4-flatten.__PIPE__L5-flatten.__TILE__L0-1.__TILE__L1-1.__TILE__L2-1.__TILE__L3-1.__TILE__L4-1.__TILE__L5-1",
+      "__PARA__L0-1.__PARA__L1-10.__PARA__L2-1.__PARA__L3-1.__PARA__L4-16.__PARA__L5-1.__PARA__L6-1.__PARA__L7-1.__PARA__L8-1.__PIPE__L0-off.__PIPE__L1-off.__PIPE__L2-off.__PIPE__L3-flatten.__PIPE__L4-flatten.__PIPE__L5-flatten.__TILE__L0-1.__TILE__L1-1.__TILE__L2-1.__TILE__L3-1.__TILE__L4-1.__TILE__L5-1"
+    ]
+  },
+  {
+    "id": "promote_L3_58",
+    "kind": "promote",
+    "kernel": "adi",
+    "condition": {
+      "type": "slot_value_ge",
+      "slot": "__PARA__L3",
+      "value": 58
+    },
+    "rationale": "L3=58 is the only successfully parallelized slot in a usable design and is responsible for reducing cycles from 515681 to 447881 with only 8.6% max LUT utilization.",
+    "evidence_keys": [
+      "__PARA__L0-1.__PARA__L1-1.__PARA__L2-1.__PARA__L3-58.__PARA__L4-1.__PARA__L5-1.__PARA__L6-1.__PIPE__L0-off.__PIPE__L1-off.__PIPE__L2-off.__TILE__L0-1.__TILE__L1-1.__TILE__L2-1"
+    ]
+  },
+  {
+    "id": "demote_L1_58",
+    "kind": "demote",
+    "kernel": "adi",
+    "condition": {
+      "type": "slot_value_ge",
+      "slot": "__PARA__L1",
+      "value": 58
+    },
+    "rationale": "L1=58 alone timed out even with all PIPE/tile defaults, so unrolling the non-innermost parent of L3/L4 is a synthesis cliff.",
+    "evidence_keys": [
+      "__PARA__L0-1.__PARA__L1-58.__PARA__L2-1.__PARA__L3-1.__PARA__L4-1.__PARA__L5-1.__PARA__L6-1.__PIPE__L0-off.__PIPE__L1-off.__PIPE__L2-off.__TILE__L0-1.__TILE__L1-1.__TILE__L2-1"
+    ]
+  },
+  {
+    "id": "demote_L2_58",
+    "kind": "demote",
+    "kernel": "adi",
+    "condition": {
+      "type": "slot_value_ge",
+      "slot": "__PARA__L2",
+      "value": 58
+    },
+    "rationale": "L2=58 alone timed out just like L1=58, so unrolling the parent of L5/L6 should be demoted in favor of unrolling the innermost loops themselves.",
+    "evidence_keys": [
+      "__PARA__L0-1.__PARA__L1-1.__PARA__L2-58.__PARA__L3-1.__PARA__L4-1.__PARA__L5-1.__PARA__L6-1.__PIPE__L0-off.__PIPE__L1-off.__PIPE__L2-off.__TILE__L0-1.__TILE__L1-1.__TILE__L2-1"
+    ]
+  },
+  {
+    "id": "demote_L0_flatten",
+    "kind": "demote",
+    "kernel": "adi",
+    "condition": {
+      "type": "slot_value_in",
+      "slot": "__PIPE__L0",
+      "values": [
+        "flatten"
+      ]
+    },
+    "rationale": "Outer flatten with every other slot default timed out at copies=1, so this is a pure flatten cliff independent of parallel size.",
+    "evidence_keys": [
+      "__PARA__L0-1.__PARA__L1-1.__PARA__L2-1.__PARA__L3-1.__PARA__L4-1.__PARA__L5-1.__PARA__L6-1.__PIPE__L0-flatten.__PIPE__L1-off.__PIPE__L2-off.__TILE__L0-1.__TILE__L1-1.__TILE__L2-1"
+    ]
+  },
+  {
+    "id": "demote_high_L0",
+    "kind": "demote",
+    "kernel": "adi",
+    "condition": {
+      "type": "slot_value_ge",
+      "slot": "__PARA__L0",
+      "value": 10
+    },
+    "rationale": "All tested designs that raised the outer time loop to 10 or 32 timed out, and no usable design has L0>1, so high outer unrolling is not a useful axis.",
+    "evidence_keys": [
+      "__PARA__L0-10.__PARA__L1-1.__PARA__L2-1.__PARA__L3-1.__PARA__L4-1.__PARA__L5-16.__PARA__L6-1.__PIPE__L0-off.__PIPE__L1-flatten.__PIPE__L2-off.__TILE__L0-1.__TILE__L1-1.__TILE__L2-8",
+      "__PARA__L0-32.__PARA__L1-1.__PARA__L2-2.__PARA__L3-1.__PARA__L4-1.__PARA__L5-32.__PARA__L6-1.__PIPE__L0-off.__PIPE__L1-flatten.__PIPE__L2-off.__TILE__L0-1.__TILE__L1-1.__TILE__L2-8"
+    ]
+  },
+  {
+    "id": "demote_double_flatten_with_L2_high",
+    "kind": "demote",
+    "kernel": "adi",
+    "condition": {
+      "type": "and",
+      "subs": [
+        {
+          "type": "slot_value_ge",
+          "slot": "__PARA__L2",
+          "value": 8
+        },
+        {
+          "type": "slot_value_in",
+          "slot": "__PIPE__L1",
+          "values": [
+            "flatten"
+          ]
+        },
+        {
+          "type": "slot_value_in",
+          "slot": "__PIPE__L2",
+          "values": [
+            "flatten"
+          ]
+        }
+      ]
+    },
+    "rationale": "R0 repeatedly timed out when L2>=8 was combined with both L1 and L2 flatten despite low copy counts, so demote that exact stack rather than all flatten variants.",
+    "evidence_keys": [
+      "__PARA__L0-1.__PARA__L1-1.__PARA__L2-8.__PARA__L3-1.__PARA__L4-1.__PARA__L5-1.__PARA__L6-1.__PIPE__L0-off.__PIPE__L1-flatten.__PIPE__L2-flatten.__TILE__L0-8.__TILE__L1-1.__TILE__L2-1",
+      "__PARA__L0-1.__PARA__L1-29.__PARA__L2-8.__PARA__L3-1.__PARA__L4-1.__PARA__L5-1.__PARA__L6-1.__PIPE__L0-off.__PIPE__L1-flatten.__PIPE__L2-flatten.__TILE__L0-1.__TILE__L1-1.__TILE__L2-1"
+    ]
+  },
+  {
+    "id": "promote_full_inner_outer_no_flatten",
+    "kind": "promote",
+    "kernel": "atax",
+    "condition": {
+      "type": "and",
+      "subs": [
+        {
+          "type": "slot_value_ge",
+          "slot": "__PARA__L0",
+          "value": 2
+        },
+        {
+          "type": "slot_value_ge",
+          "slot": "__PARA__L0_0",
+          "value": 124
+        },
+        {
+          "type": "slot_value_ge",
+          "slot": "__PARA__L0_1",
+          "value": 124
+        },
+        {
+          "type": "slot_value_in",
+          "slot": "__PIPE__L0",
+          "values": [
+            "",
+            "NA"
+          ]
+        }
+      ]
+    },
+    "rationale": "The 864-cycle best uses exactly this no-flatten joint structure, not any single inner unroll alone.",
+    "evidence_keys": [
+      "__PARA__L0-2.__PARA__L0_0-124.__PARA__L0_1-124.__PIPE__L0-NA.__TILE__L0-1"
+    ]
+  },
+  {
+    "id": "promote_moderate_flatten",
+    "kind": "promote",
+    "kernel": "atax",
+    "condition": {
+      "type": "and",
+      "subs": [
+        {
+          "type": "slot_value_in",
+          "slot": "__PIPE__L0",
+          "values": [
+            "flatten"
+          ]
+        },
+        {
+          "type": "slot_value_le",
+          "slot": "__PARA__L0",
+          "value": 16
+        }
+      ]
+    },
+    "rationale": "Flatten with moderate outer parallelism produced the second-fastest 962-cycle design, while flatten timed out only when pushed to 29+.",
+    "evidence_keys": [
+      "__PARA__L0-16.__PARA__L0_0-1.__PARA__L0_1-1.__PIPE__L0-flatten.__TILE__L0-1"
+    ]
+  },
+  {
+    "id": "demote_pipe_off",
+    "kind": "demote",
+    "kernel": "atax",
+    "condition": {
+      "type": "slot_value_in",
+      "slot": "__PIPE__L0",
+      "values": [
+        "off"
+      ]
+    },
+    "rationale": "Every real PIPE=off point in this kernel's evidence is slow (44k-60k cycles); the fast designs are flatten or the no-explicit-pipeline best.",
+    "evidence_keys": [
+      "__PARA__L0-1.__PARA__L0_0-1.__PARA__L0_1-1.__PIPE__L0-off.__TILE__L0-1",
+      "__PARA__L0-1.__PARA__L0_0-1.__PARA__L0_1-124.__PIPE__L0-off.__TILE__L0-1",
+      "__PARA__L0-116.__PARA__L0_0-1.__PARA__L0_1-1.__PIPE__L0-off.__TILE__L0-1"
+    ]
+  },
+  {
+    "id": "demote_eff_gt_1984",
+    "kind": "demote",
+    "kernel": "atax",
+    "condition": {
+      "type": "eff_parallel_gt",
+      "threshold": 1984
+    },
+    "rationale": "The only timeout sits at effective parallelism 3596 while all usable designs top at 1984, so soft-demote beyond that fence.",
+    "evidence_keys": [
+      "__PARA__L0-29.__PARA__L0_0-1.__PARA__L0_1-1.__PIPE__L0-flatten.__TILE__L0-1"
+    ]
+  },
+  {
+    "id": "promote_p2_full",
+    "kind": "promote",
+    "kernel": "bicg",
+    "condition": {
+      "type": "slot_value_ge",
+      "slot": "__PARA__L2",
+      "value": 116
+    },
+    "rationale": "The only huge single-lever gain came from unrolling L2 to 116 (848 cycles), so candidates retaining full innermost parallelism inherit the winning structure.",
+    "evidence_keys": [
+      "__PARA__L0-1.__PARA__L1-1.__PARA__L2-116.__PIPE__L1-off.__TILE__L1-1"
+    ]
+  },
+  {
+    "id": "promote_flat_l1_ge8",
+    "kind": "promote",
+    "kernel": "bicg",
+    "condition": {
+      "type": "and",
+      "subs": [
+        {
+          "type": "slot_value_in",
+          "slot": "__PIPE__L1",
+          "values": [
+            "flatten"
+          ]
+        },
+        {
+          "type": "slot_value_ge",
+          "slot": "__PARA__L1",
+          "value": 8
+        }
+      ]
+    },
+    "rationale": "Within the flatten family, raising L1 from 4 to 8 cut cycles from 2332 to 1462, so untested L1>=8 flatten designs are promising.",
+    "evidence_keys": [
+      "__PARA__L0-1.__PARA__L1-8.__PARA__L2-1.__PIPE__L1-flatten.__TILE__L1-1"
+    ]
+  },
+  {
+    "id": "demote_tile_ge2",
+    "kind": "demote",
+    "kernel": "bicg",
+    "condition": {
+      "type": "slot_value_ge",
+      "slot": "__TILE__L1",
+      "value": 2
+    },
+    "rationale": "TILE=2 and TILE=4 designs near the best structure hit OK_NO_FIXED_LATENCY, while every USABLE low-cycle design has TILE=1, so high TILE should be down-ranked.",
+    "evidence_keys": [
+      "__PARA__L0-16.__PARA__L1-1.__PARA__L2-16.__PIPE__L1-NA.__TILE__L1-2",
+      "__PARA__L0-2.__PARA__L1-2.__PARA__L2-116.__PIPE__L1-off.__TILE__L1-4"
+    ]
+  },
+  {
+    "id": "demote_L0_nonoff",
+    "kind": "demote",
+    "kernel": "doitgen",
+    "condition": {
+      "type": "slot_value_in",
+      "slot": "__PIPE__L0",
+      "values": [
+        "NA",
+        "flatten"
+      ]
+    },
+    "rationale": "Every R0 design with __PIPE__L0=NA or flatten timed out/killed while scheduling the top VITIS_LOOP_11_1 pipeline, while all nontimeout designs kept L0 off.",
+    "evidence_keys": [
+      "__PIPE__L0-NA.__PIPE__L1-off.__PIPE__L2-flatten.__TILE__L0-1.__TILE__L1-2.__TILE__L2-1",
+      "__PIPE__L0-NA.__PIPE__L1-NA.__PIPE__L2-off.__TILE__L0-1.__TILE__L1-2.__TILE__L2-1",
+      "__PIPE__L0-flatten.__PIPE__L1-off.__PIPE__L2-off.__TILE__L0-1.__TILE__L1-1.__TILE__L2-1"
+    ]
+  },
+  {
+    "id": "demote_TILE_L1_gt1",
+    "kind": "demote",
+    "kernel": "doitgen",
+    "condition": {
+      "type": "slot_value_ge",
+      "slot": "__TILE__L1",
+      "value": 2
+    },
+    "rationale": "The only usable R0 point has __TILE__L1=1; all __TILE__L1=2 R0 points either lost fixed latency (OK_NO_FIXED) or timed out when combined with outer non-off PIPE.",
+    "evidence_keys": [
+      "__PIPE__L0-off.__PIPE__L1-off.__PIPE__L2-flatten.__TILE__L0-1.__TILE__L1-2.__TILE__L2-1",
+      "__PIPE__L0-off.__PIPE__L1-NA.__PIPE__L2-off.__TILE__L0-1.__TILE__L1-2.__TILE__L2-1",
+      "__PIPE__L0-off.__PIPE__L1-NA.__PIPE__L2-NA.__TILE__L0-1.__TILE__L1-2.__TILE__L2-1"
+    ]
+  },
+  {
+    "id": "promote_F1_L1_flatten_tile1",
+    "kind": "promote",
+    "kernel": "doitgen",
+    "condition": {
+      "type": "and",
+      "subs": [
+        {
+          "type": "slot_value_in",
+          "slot": "__PIPE__L0",
+          "values": [
+            "off"
+          ]
+        },
+        {
+          "type": "slot_value_in",
+          "slot": "__PIPE__L1",
+          "values": [
+            "flatten"
+          ]
+        },
+        {
+          "type": "slot_value_in",
+          "slot": "__PIPE__L2",
+          "values": [
+            "off"
+          ]
+        },
+        {
+          "type": "slot_value_le",
+          "slot": "__TILE__L0",
+          "value": 1
+        },
+        {
+          "type": "slot_value_le",
+          "slot": "__TILE__L1",
+          "value": 1
+        },
+        {
+          "type": "slot_value_le",
+          "slot": "__TILE__L2",
+          "value": 1
+        }
+      ]
+    },
+    "rationale": "F1 is the only enumerated structural family, avoids the verified L0 timeout and tile-nolat mechanisms, and targets the current best's 100% unpipelined VITIS_LOOP_11_1_VITIS_LOOP_14_2 bottleneck.",
+    "evidence_keys": [
+      "__PIPE__L0-off.__PIPE__L1-off.__PIPE__L2-off.__TILE__L0-1.__TILE__L1-1.__TILE__L2-1"
+    ]
+  },
+  {
+    "id": "promote_N5_L2_flatten_tile1",
+    "kind": "promote",
+    "kernel": "doitgen",
+    "condition": {
+      "type": "and",
+      "subs": [
+        {
+          "type": "slot_value_in",
+          "slot": "__PIPE__L0",
+          "values": [
+            "off"
+          ]
+        },
+        {
+          "type": "slot_value_in",
+          "slot": "__PIPE__L1",
+          "values": [
+            "off"
+          ]
+        },
+        {
+          "type": "slot_value_in",
+          "slot": "__PIPE__L2",
+          "values": [
+            "flatten"
+          ]
+        },
+        {
+          "type": "slot_value_le",
+          "slot": "__TILE__L0",
+          "value": 1
+        },
+        {
+          "type": "slot_value_le",
+          "slot": "__TILE__L1",
+          "value": 1
+        },
+        {
+          "type": "slot_value_le",
+          "slot": "__TILE__L2",
+          "value": 1
+        }
+      ]
+    },
+    "rationale": "This legal neighbour differs from a synthesizable R0 L2-flatten point only by removing the __TILE__L1=2 that caused no fixed latency, so it is a promising compute-bound inner-pipeline design.",
+    "evidence_keys": [
+      "__PIPE__L0-off.__PIPE__L1-off.__PIPE__L2-flatten.__TILE__L0-1.__TILE__L1-2.__TILE__L2-1"
+    ]
+  },
+  {
+    "id": "demote_outer_l0_flatten",
+    "kind": "demote",
+    "kernel": "fdtd-2d",
+    "condition": {
+      "type": "slot_value_in",
+      "slot": "__PIPE__L0",
+      "values": [
+        "flatten"
+      ]
+    },
+    "rationale": "Flattening the top L0 loop produced NO_REPORT even though the identical point with PIPE__L0='off' is the current best usable design.",
+    "evidence_keys": [
+      "__PARA__L0-1.__PARA__L0_0-1.__PARA__L0_1-1.__PARA__L0_1_0-1.__PARA__L0_2-1.__PARA__L0_2_0-1.__PARA__L0_3-1.__PARA__L0_3_0-1.__PIPE__L0-flatten.__PIPE__L0_1-off.__PIPE__L0_2-off.__PIPE__L0_3-off.__TILE__L0-1.__TILE__L0_1-1.__TILE__L0_2-1.__TILE__L0_3-1"
+    ]
+  },
+  {
+    "id": "demote_eff_parallel_gt_80",
+    "kind": "demote",
+    "kernel": "fdtd-2d",
+    "condition": {
+      "type": "eff_parallel_gt",
+      "threshold": 80
+    },
+    "rationale": "All usable designs top out at effective parallelism 80, while the two R0 timeouts sit at effective copies 320 and 4720, so stacked hyper-parallel designs should be ranked below that fence.",
+    "evidence_keys": [
+      "__PARA__L0-1.__PARA__L0_0-1.__PARA__L0_1-59.__PARA__L0_1_0-80.__PARA__L0_2-1.__PARA__L0_2_0-1.__PARA__L0_3-1.__PARA__L0_3_0-1.__PIPE__L0-off.__PIPE__L0_1-off.__PIPE__L0_2-off.__PIPE__L0_3-flatten.__TILE__L0-1.__TILE__L0_1-1.__TILE__L0_2-1.__TILE__L0_3-1",
+      "__PARA__L0-1.__PARA__L0_0-1.__PARA__L0_1-16.__PARA__L0_1_0-20.__PARA__L0_2-1.__PARA__L0_2_0-1.__PARA__L0_3-1.__PARA__L0_3_0-1.__PIPE__L0-off.__PIPE__L0_1-off.__PIPE__L0_2-flatten.__PIPE__L0_3-off.__TILE__L0-1.__TILE__L0_1-1.__TILE__L0_2-1.__TILE__L0_3-1"
+    ]
+  },
+  {
+    "id": "promote_l2flatten_para4",
+    "kind": "promote",
+    "kernel": "gemm-blocked",
+    "condition": {
+      "type": "and",
+      "subs": [
+        {
+          "type": "slot_value_in",
+          "slot": "__PARA__L2",
+          "values": [
+            4
+          ]
+        },
+        {
+          "type": "slot_value_in",
+          "slot": "__PIPE__L2",
+          "values": [
+            "flatten"
+          ]
+        }
+      ]
+    },
+    "rationale": "The exact combination PARA_L2=4 and PIPE_L2=flatten is the only synthesized structure that reaches 102415 cycles, while all structures without that combo are no better than 139273 cycles or time out.",
+    "evidence_keys": [
+      "__PARA__L2-4.__PIPE__L0-off.__PIPE__L1-off.__PIPE__L2-flatten.__PIPE__L3-off.__TILE__L0-8.__TILE__L1-1.__TILE__L2-1.__TILE__L3-1"
+    ]
+  },
+  {
+    "id": "demote_para_l2_64",
+    "kind": "demote",
+    "kernel": "gemm-blocked",
+    "condition": {
+      "type": "slot_value_ge",
+      "slot": "__PARA__L2",
+      "value": 64
+    },
+    "rationale": "Every synthesized PARA_L2=64 design timed out, and pragma_signal reports the usable PARA_L2 range as 1-32 with high->FAIL, so ranking such designs higher would waste synthesis slots.",
+    "evidence_keys": [
+      "__PARA__L2-64.__PIPE__L0-off.__PIPE__L1-off.__PIPE__L2-flatten.__PIPE__L3-off.__TILE__L0-8.__TILE__L1-1.__TILE__L2-1.__TILE__L3-1",
+      "__PARA__L2-64.__PIPE__L0-off.__PIPE__L1-off.__PIPE__L2-off.__PIPE__L3-off.__TILE__L0-1.__TILE__L1-1.__TILE__L2-1.__TILE__L3-1"
+    ]
+  },
+  {
+    "id": "demote_pipe_l0_flatten",
+    "kind": "demote",
+    "kernel": "jacobi-2d",
+    "condition": {
+      "type": "slot_value_in",
+      "slot": "__PIPE__L0",
+      "values": [
+        "flatten"
+      ]
+    },
+    "rationale": "An otherwise-default design with __PIPE__L0=flatten produced NO_REPORT, so top-level flatten does not yield a synthesizable result in this kernel.",
+    "evidence_keys": [
+      "__PARA__L0-1.__PARA__L1-1.__PARA__L2-1.__PARA__L3-1.__PARA__L4-1.__PIPE__L0-flatten.__PIPE__L1-off.__PIPE__L2-off.__TILE__L0-1.__TILE__L1-1.__TILE__L2-1"
+    ]
+  },
+  {
+    "id": "promote_L2_64",
+    "kind": "promote",
+    "kernel": "gemm-ncubed",
+    "condition": {
+      "type": "slot_value_ge",
+      "slot": "__PARA__L2",
+      "value": 64
+    },
+    "rationale": "Every R0 configuration that reaches 4295 cycles either has L2=64 or flattens the outer loop, so L2 depth should be ranked highest among parallel axes.",
+    "evidence_keys": [
+      "R0_L2_64",
+      "R0_L2_64_off"
+    ]
+  },
+  {
+    "id": "promote_flatten_L0",
+    "kind": "promote",
+    "kernel": "gemm-ncubed",
+    "condition": {
+      "type": "slot_value_in",
+      "slot": "__PIPE__L0",
+      "values": [
+        "flatten"
+      ]
+    },
+    "rationale": "The flatten-only R0 design reached 4295 cycles with default PARA values, so PIPE_L0=flatten is a proven fast structure to promote in screening.",
+    "evidence_keys": [
+      "R0_L0_flatten"
+    ]
+  },
+  {
+    "id": "demote_L0_64",
+    "kind": "demote",
+    "kernel": "gemm-ncubed",
+    "condition": {
+      "type": "slot_value_ge",
+      "slot": "__PARA__L0",
+      "value": 64
+    },
+    "rationale": "All R0 designs with L0=64 are above 140k cycles, so large L0 unrolling is reliably wasteful and should not be ranked up.",
+    "evidence_keys": [
+      "R0_L0_64_alone",
+      "R0_L0_64_L1_2"
+    ]
+  },
+  {
+    "id": "demote_L0off_L1flatten",
+    "kind": "demote",
+    "kernel": "gemm-ncubed",
+    "condition": {
+      "type": "and",
+      "subs": [
+        {
+          "type": "slot_value_in",
+          "slot": "__PIPE__L0",
+          "values": [
+            "off"
+          ]
+        },
+        {
+          "type": "slot_value_in",
+          "slot": "__PIPE__L1",
+          "values": [
+            "flatten"
+          ]
+        }
+      ]
+    },
+    "rationale": "Two L1-flatten designs with PIPE_L0=off both synthesize above 131k cycles, whereas the matching fast L1-flatten anchor used PIPE_L0 not off, so this exact combo should be demoted.",
+    "evidence_keys": [
+      "R0_L1flatten_L0off",
+      "R0_L0_64_L1_2_flatten"
+    ]
+  },
+  {
+    "id": "prom_l3deep_low",
+    "kind": "promote",
+    "kernel": "gemm-p",
+    "condition": {
+      "type": "and",
+      "subs": [
+        {
+          "type": "slot_value_ge",
+          "slot": "__PARA__L3",
+          "value": 70
+        },
+        {
+          "type": "slot_value_le",
+          "slot": "__PARA__L0",
+          "value": 1
+        },
+        {
+          "type": "slot_value_le",
+          "slot": "__PARA__L1",
+          "value": 1
+        },
+        {
+          "type": "slot_value_le",
+          "slot": "__PARA__L2",
+          "value": 1
+        },
+        {
+          "type": "slot_value_in",
+          "slot": "__TILE__L0",
+          "values": [
+            1
+          ]
+        },
+        {
+          "type": "slot_value_in",
+          "slot": "__TILE__L2",
+          "values": [
+            1
+          ]
+        }
+      ]
+    },
+    "rationale": "The only measured 9.3x speedup and current best is exactly L3=70 with no upper/sibling PARA and no tiling; preserve that exact winning structure rather than stacking weak L1/L2 levers.",
+    "evidence_keys": [
+      "__PARA__L0-1.__PARA__L1-1.__PARA__L2-1.__PARA__L3-70.__PIPE__L0-off.__PIPE__L2-off.__TILE__L0-1.__TILE__L2-1"
+    ]
+  },
+  {
+    "id": "demote_pipeL0_flatten",
+    "kind": "demote",
+    "kernel": "gemm-p",
+    "condition": {
+      "type": "slot_value_in",
+      "slot": "__PIPE__L0",
+      "values": [
+        "flatten"
+      ]
+    },
+    "rationale": "PIPE_L0=flatten timed out even at all-default PARA settings, so top-level flatten is a scheduling/stage-explosion hazard.",
+    "evidence_keys": [
+      "__PARA__L0-1.__PARA__L1-1.__PARA__L2-1.__PARA__L3-1.__PIPE__L0-flatten.__PIPE__L2-off.__TILE__L0-1.__TILE__L2-1"
+    ]
+  },
+  {
+    "id": "demote_tileL0_ge2",
+    "kind": "demote",
+    "kernel": "gemm-p",
+    "condition": {
+      "type": "slot_value_ge",
+      "slot": "__TILE__L0",
+      "value": 2
+    },
+    "rationale": "Every USABLE design has TILE_L0=1, while TILE_L0=8 appears in every no-fixed-latency failure; demote larger L0 tiling until contradicted.",
+    "evidence_keys": [
+      "__PARA__L0-1.__PARA__L1-14.__PARA__L2-16.__PARA__L3-1.__PIPE__L0-off.__PIPE__L2-flatten.__TILE__L0-8.__TILE__L2-1",
+      "__PARA__L0-6.__PARA__L1-16.__PARA__L2-20.__PARA__L3-1.__PIPE__L0-off.__PIPE__L2-flatten.__TILE__L0-8.__TILE__L2-1",
+      "__PARA__L0-1.__PARA__L1-16.__PARA__L2-16.__PARA__L3-1.__PIPE__L0-off.__PIPE__L2-flatten.__TILE__L0-8.__TILE__L2-1"
+    ]
+  },
+  {
+    "id": "demote_eff_parallel_gt_2048",
+    "kind": "demote",
+    "kernel": "gemm-p",
+    "condition": {
+      "type": "eff_parallel_gt",
+      "threshold": 2048
+    },
+    "rationale": "Combo_cliff shows USABLE designs stop at eff_parallel=2048 and the counted complex failure is at 5600; demote joint stacking beyond the soft synthesis fence.",
+    "evidence_keys": [
+      "__PARA__L0-6.__PARA__L1-16.__PARA__L2-20.__PARA__L3-1.__PIPE__L0-off.__PIPE__L2-flatten.__TILE__L0-8.__TILE__L2-1"
+    ]
+  },
+  {
+    "id": "promote_gemver_allflat_l1_ge20",
+    "kind": "promote",
+    "kernel": "gemver",
+    "condition": {
+      "type": "and",
+      "subs": [
+        {
+          "type": "slot_value_in",
+          "slot": "__PIPE__L0",
+          "values": [
+            "flatten"
+          ]
+        },
+        {
+          "type": "slot_value_in",
+          "slot": "__PIPE__L1",
+          "values": [
+            "flatten"
+          ]
+        },
+        {
+          "type": "slot_value_in",
+          "slot": "__PIPE__L3",
+          "values": [
+            "flatten"
+          ]
+        },
+        {
+          "type": "slot_value_ge",
+          "slot": "__PARA__L1",
+          "value": 20
+        }
+      ]
+    },
+    "rationale": "The 2928-cycle best uses all three flatten pipes plus PARA_L1=20, and within that all-flatten structure L1=6->20 cut cycles from 6294 to 2928; promote that combined ridge.",
+    "evidence_keys": [
+      "__PARA__L0-1.__PARA__L1-20.__PARA__L2-1.__PARA__L3-1.__PARA__L4-1.__PARA__L5-1.__PARA__L6-1.__PIPE__L0-flatten.__PIPE__L1-flatten.__PIPE__L3-flatten.__TILE__L0-1.__TILE__L1-1.__TILE__L3-1",
+      "__PARA__L0-1.__PARA__L1-6.__PARA__L2-1.__PARA__L3-1.__PARA__L4-1.__PARA__L5-1.__PARA__L6-1.__PIPE__L0-flatten.__PIPE__L1-flatten.__PIPE__L3-flatten.__TILE__L0-1.__TILE__L1-1.__TILE__L3-1"
+    ]
+  },
+  {
+    "id": "demote_gemver_l5_high",
+    "kind": "demote",
+    "kernel": "gemver",
+    "condition": {
+      "type": "slot_value_ge",
+      "slot": "__PARA__L5",
+      "value": 30
+    },
+    "rationale": "The only timeout stacks PARA_L5=30 with PARA_L1=30, and pragma_signal labels __PARA__L5 high as FAIL; demote high L5 so the fast all-flatten L1 ridge is not combined with that scheduling-explosion axis.",
+    "evidence_keys": [
+      "__PARA__L0-1.__PARA__L1-30.__PARA__L2-1.__PARA__L3-1.__PARA__L4-1.__PARA__L5-30.__PARA__L6-1.__PIPE__L0-flatten.__PIPE__L1-off.__PIPE__L3-flatten.__TILE__L0-1.__TILE__L1-1.__TILE__L3-1"
+    ]
+  },
+  {
+    "id": "promote_l1_90_low_outer",
+    "kind": "promote",
+    "kernel": "gesummv",
+    "condition": {
+      "type": "and",
+      "subs": [
+        {
+          "type": "slot_value_ge",
+          "slot": "__PARA__L1",
+          "value": 90
+        },
+        {
+          "type": "slot_value_le",
+          "slot": "__PARA__L0",
+          "value": 2
+        },
+        {
+          "type": "slot_value_in",
+          "slot": "__PIPE__L0",
+          "values": [
+            "off",
+            ""
+          ]
+        }
+      ]
+    },
+    "rationale": "The L1=90 point is the fastest usable design by far, and keeping outer parallelism small avoids the collapse seen with large L0 values.",
+    "evidence_keys": [
+      "__PARA__L0-1.__PARA__L1-90.__PIPE__L0-off.__TILE__L0-1"
+    ]
+  },
+  {
+    "id": "demote_tile_ge8",
+    "kind": "demote",
+    "kernel": "gesummv",
+    "condition": {
+      "type": "slot_value_ge",
+      "slot": "__TILE__L0",
+      "value": 8
+    },
+    "rationale": "Both synthesized TILE=8 designs lost fixed latency, so high TILE makes designs unusable regardless of their parallel structure.",
+    "evidence_keys": [
+      "__PARA__L0-1.__PARA__L1-5.__PIPE__L0-NA.__TILE__L0-8",
+      "__PARA__L0-1.__PARA__L1-1.__PIPE__L0-flatten.__TILE__L0-8"
+    ]
+  },
+  {
+    "id": "demote_large_l0_pipe_off",
+    "kind": "demote",
+    "kernel": "gesummv",
+    "condition": {
+      "type": "and",
+      "subs": [
+        {
+          "type": "slot_value_ge",
+          "slot": "__PARA__L0",
+          "value": 32
+        },
+        {
+          "type": "slot_value_in",
+          "slot": "__PIPE__L0",
+          "values": [
+            "off"
+          ]
+        }
+      ]
+    },
+    "rationale": "Large non-pipelined L0 parallelism is much slower than the best L1=90 structure (18k and 25k cycles), so it should not be ranked highly.",
+    "evidence_keys": [
+      "__PARA__L0-32.__PARA__L1-1.__PIPE__L0-off.__TILE__L0-1",
+      "__PARA__L0-32.__PARA__L1-15.__PIPE__L0-off.__TILE__L0-1",
+      "__PARA__L0-90.__PARA__L1-1.__PIPE__L0-off.__TILE__L0-1"
+    ]
+  },
+  {
+    "id": "promote_flatten_l0_15_18",
+    "kind": "promote",
+    "kernel": "gesummv",
+    "condition": {
+      "type": "and",
+      "subs": [
+        {
+          "type": "slot_value_in",
+          "slot": "__PIPE__L0",
+          "values": [
+            "flatten"
+          ]
+        },
+        {
+          "type": "slot_value_ge",
+          "slot": "__PARA__L0",
+          "value": 15
+        },
+        {
+          "type": "slot_value_le",
+          "slot": "__PARA__L0",
+          "value": 18
+        },
+        {
+          "type": "slot_value_le",
+          "slot": "__PARA__L1",
+          "value": 1
+        }
+      ]
+    },
+    "rationale": "The flatten family with L0=15/16 is the only competing fast structure (586/577 cycles), so its legal L0=18 extension is worth promoting.",
+    "evidence_keys": [
+      "__PARA__L0-15.__PARA__L1-1.__PIPE__L0-flatten.__TILE__L0-1",
+      "__PARA__L0-16.__PARA__L1-1.__PIPE__L0-flatten.__TILE__L0-1"
+    ]
+  },
+  {
+    "id": "demote_l0_flatten",
+    "kind": "demote",
+    "kernel": "heat-3d",
+    "condition": {
+      "type": "slot_value_in",
+      "slot": "__PIPE__L0",
+      "values": [
+        "flatten"
+      ]
+    },
+    "rationale": "R0 L0=flatten with all defaults TIMEOUT after 0 submodules; the time loop has two subloops and flattening it is the wrong structural move.",
+    "evidence_keys": [
+      "__PARA__L0-1.__PIPE__L0-flatten.__PIPE__L1-off.__PIPE__L2-off.__PIPE__L3-off.__PIPE__L4-off.__TILE__L0-1.__TILE__L1-1.__TILE__L2-1.__TILE__L3-1.__TILE__L4-1"
+    ]
+  },
+  {
+    "id": "demote_para_flatten_l1_l4_stack",
+    "kind": "demote",
+    "kernel": "heat-3d",
+    "condition": {
+      "type": "and",
+      "subs": [
+        {
+          "type": "slot_value_ge",
+          "slot": "__PARA__L0",
+          "value": 5
+        },
+        {
+          "type": "slot_value_in",
+          "slot": "__PIPE__L1",
+          "values": [
+            "flatten"
+          ]
+        },
+        {
+          "type": "slot_value_in",
+          "slot": "__PIPE__L4",
+          "values": [
+            "flatten"
+          ]
+        }
+      ]
+    },
+    "rationale": "Every R0 probe combining L0 PARA>=5 with both L1 and L4 flatten timed out or lost fixed latency, so demote that joint stack while leaving lower-PARA flatten families eligible.",
+    "evidence_keys": [
+      "__PARA__L0-5.__PIPE__L0-off.__PIPE__L1-flatten.__PIPE__L2-NA.__PIPE__L3-off.__PIPE__L4-flatten.__TILE__L0-1.__TILE__L1-1.__TILE__L2-8.__TILE__L3-1.__TILE__L4-1",
+      "__PARA__L0-5.__PIPE__L0-off.__PIPE__L1-flatten.__PIPE__L2-off.__PIPE__L3-off.__PIPE__L4-flatten.__TILE__L0-1.__TILE__L1-1.__TILE__L2-8.__TILE__L3-1.__TILE__L4-1"
+    ]
+  },
+  {
+    "id": "demote_highpara_tile_l2_l3",
+    "kind": "demote",
+    "kernel": "heat-3d",
+    "condition": {
+      "type": "and",
+      "subs": [
+        {
+          "type": "slot_value_ge",
+          "slot": "__PARA__L0",
+          "value": 20
+        },
+        {
+          "type": "slot_value_ge",
+          "slot": "__TILE__L2",
+          "value": 2
+        },
+        {
+          "type": "slot_value_ge",
+          "slot": "__TILE__L3",
+          "value": 2
+        }
+      ]
+    },
+    "rationale": "R0 PARA20 with TILE_L2=8 and TILE_L3=18 produced NO_REPORT or lost fixed latency even with pipes off, so high outer PARA combined with deep branch tiling is a soft demotion.",
+    "evidence_keys": [
+      "__PARA__L0-20.__PIPE__L0-off.__PIPE__L1-off.__PIPE__L2-off.__PIPE__L3-off.__PIPE__L4-off.__TILE__L0-1.__TILE__L1-1.__TILE__L2-8.__TILE__L3-18.__TILE__L4-1",
+      "__PARA__L0-20.__PIPE__L0-off.__PIPE__L1-off.__PIPE__L2-off.__PIPE__L3-NA.__PIPE__L4-flatten.__TILE__L0-1.__TILE__L1-1.__TILE__L2-8.__TILE__L3-18.__TILE__L4-1"
+    ]
+  },
+  {
+    "id": "promote_flatten_low_l0",
+    "kind": "promote",
+    "kernel": "jacobi-1d",
+    "condition": {
+      "type": "and",
+      "subs": [
+        {
+          "type": "slot_value_in",
+          "slot": "__PIPE__L0",
+          "values": [
+            "flatten"
+          ]
+        },
+        {
+          "type": "slot_value_le",
+          "slot": "__PARA__L0",
+          "value": 8
+        }
+      ]
+    },
+    "rationale": "All PIPE=flatten designs with L0<=8 are USABLE at 603 cycles with 18-22% util, so flatten combined with small L0 is the known fast region.",
+    "evidence_keys": [
+      "__PARA__L0-5.__PARA__L1-1.__PARA__L2-1.__PIPE__L0-flatten.__TILE__L0-1",
+      "__PARA__L0-1.__PARA__L1-1.__PARA__L2-1.__PIPE__L0-flatten.__TILE__L0-1",
+      "__PARA__L0-8.__PARA__L1-1.__PARA__L2-1.__PIPE__L0-flatten.__TILE__L0-1"
+    ]
+  },
+  {
+    "id": "demote_flatten_high_l0",
+    "kind": "demote",
+    "kernel": "jacobi-1d",
+    "condition": {
+      "type": "and",
+      "subs": [
+        {
+          "type": "slot_value_in",
+          "slot": "__PIPE__L0",
+          "values": [
+            "flatten"
+          ]
+        },
+        {
+          "type": "slot_value_ge",
+          "slot": "__PARA__L0",
+          "value": 20
+        }
+      ]
+    },
+    "rationale": "The flatten+L0=20 exact point timed out while the same flatten structure at L0<=8 is usable, so demote this high-L0 flatten combination.",
+    "evidence_keys": [
+      "__PARA__L0-20.__PARA__L1-1.__PARA__L2-1.__PIPE__L0-flatten.__TILE__L0-1"
+    ]
+  },
+  {
+    "id": "promote_both_inner_para",
+    "kind": "promote",
+    "kernel": "jacobi-1d",
+    "condition": {
+      "type": "and",
+      "subs": [
+        {
+          "type": "slot_value_ge",
+          "slot": "__PARA__L1",
+          "value": 118
+        },
+        {
+          "type": "slot_value_ge",
+          "slot": "__PARA__L2",
+          "value": 32
+        }
+      ]
+    },
+    "rationale": "The two no-flatten designs that jointly parallelise L1 and L2 reach 803/806 cycles, whereas either sibling alone stays near 5.8k, so promote the sibling-coupling condition.",
+    "evidence_keys": [
+      "__PARA__L0-40.__PARA__L1-118.__PARA__L2-118.__PIPE__L0-NA.__TILE__L0-1",
+      "__PARA__L0-8.__PARA__L1-118.__PARA__L2-32.__PIPE__L0-NA.__TILE__L0-1"
+    ]
+  },
+  {
+    "id": "promote_best_low_factor_inner_core",
+    "kind": "promote",
+    "kernel": "jacobi-2d",
+    "condition": {
+      "type": "and",
+      "subs": [
+        {
+          "type": "slot_value_ge",
+          "slot": "__PARA__L3",
+          "value": 88
+        },
+        {
+          "type": "slot_value_ge",
+          "slot": "__PARA__L4",
+          "value": 88
+        },
+        {
+          "type": "slot_value_le",
+          "slot": "__PARA__L0",
+          "value": 2
+        },
+        {
+          "type": "slot_value_le",
+          "slot": "__PARA__L1",
+          "value": 1
+        },
+        {
+          "type": "slot_value_le",
+          "slot": "__PARA__L2",
+          "value": 1
+        }
+      ]
+    },
+    "rationale": "The only measured design combining L3=88 and L4=88 with low L0/L1/L2 factors reached 15,681 cycles at 18% util, while adding L2=16/TILE_L2=4 to the inner core timed out.",
+    "evidence_keys": [
+      "__PARA__L0-2.__PARA__L1-1.__PARA__L2-1.__PARA__L3-88.__PARA__L4-88.__PIPE__L0-off.__PIPE__L1-NA.__PIPE__L2-NA.__TILE__L0-1.__TILE__L1-1.__TILE__L2-1"
+    ]
+  },
+  {
+    "id": "demote_double_flatten",
+    "kind": "demote",
+    "kernel": "jacobi-2d",
+    "condition": {
+      "type": "and",
+      "subs": [
+        {
+          "type": "slot_value_in",
+          "slot": "__PIPE__L1",
+          "values": [
+            "flatten"
+          ]
+        },
+        {
+          "type": "slot_value_in",
+          "slot": "__PIPE__L2",
+          "values": [
+            "flatten"
+          ]
+        }
+      ]
+    },
+    "rationale": "Flattening both L1 and L2 together timed out even at only 88 copies, so double-flatten is a synthesis-stability risk despite low apparent parallelism.",
+    "evidence_keys": [
+      "__PARA__L0-1.__PARA__L1-1.__PARA__L2-88.__PARA__L3-1.__PARA__L4-1.__PIPE__L0-off.__PIPE__L1-flatten.__PIPE__L2-flatten.__TILE__L0-1.__TILE__L1-88.__TILE__L2-1"
+    ]
+  },
+  {
+    "id": "demote_eff_parallel_over_178",
+    "kind": "demote",
+    "kernel": "jacobi-2d",
+    "condition": {
+      "type": "eff_parallel_gt",
+      "threshold": 178
+    },
+    "rationale": "Usable designs top out at effective parallelism 178 while a high-parallelism timeout occurs at 1408 copies, so the candidate pool should avoid unguarded stacking far above the observed usable envelope.",
+    "evidence_keys": [
+      "__PARA__L0-1.__PARA__L1-1.__PARA__L2-16.__PARA__L3-88.__PARA__L4-88.__PIPE__L0-off.__PIPE__L1-off.__PIPE__L2-off.__TILE__L0-1.__TILE__L1-1.__TILE__L2-4"
+    ]
+  },
+  {
+    "id": "promote_l2_120",
+    "kind": "promote",
+    "kernel": "mvt",
+    "condition": {
+      "type": "slot_value_ge",
+      "slot": "__PARA__L2",
+      "value": 120
+    },
+    "rationale": "L2=120 is the exact parallelization of the current best (45008, 19% DSP), so preserving it reranks candidates toward the known-usable winning axis.",
+    "evidence_keys": [
+      "__PARA__L0-1.__PARA__L1-1.__PARA__L2-120.__PARA__L3-1.__PIPE__L0-off.__PIPE__L1-off.__TILE__L0-1.__TILE__L1-1"
+    ]
+  },
+  {
+    "id": "promote_l3_120",
+    "kind": "promote",
+    "kernel": "mvt",
+    "condition": {
+      "type": "slot_value_ge",
+      "slot": "__PARA__L3",
+      "value": 120
+    },
+    "rationale": "L3=120 alone is the symmetric twin of the best (45008), so full L3 is also a usable high-value axis.",
+    "evidence_keys": [
+      "__PARA__L0-1.__PARA__L1-1.__PARA__L2-1.__PARA__L3-120.__PIPE__L0-off.__PIPE__L1-off.__TILE__L0-1.__TILE__L1-1"
+    ]
+  },
+  {
+    "id": "demote_para_l1_high",
+    "kind": "demote",
+    "kernel": "mvt",
+    "condition": {
+      "type": "slot_value_ge",
+      "slot": "__PARA__L1",
+      "value": 8
+    },
+    "rationale": "All usable designs keep __PARA__L1 at 1, and every synthesized design with L1=8/10 is NOLAT or OVER_RESOURCE.",
+    "evidence_keys": [
+      "__PARA__L0-1.__PARA__L1-10.__PARA__L2-1.__PARA__L3-1.__PIPE__L0-flatten.__PIPE__L1-off.__TILE__L0-8.__TILE__L1-1",
+      "__PARA__L0-32.__PARA__L1-10.__PARA__L2-1.__PARA__L3-20.__PIPE__L0-flatten.__PIPE__L1-NA.__TILE__L0-1.__TILE__L1-1",
+      "__PARA__L0-1.__PARA__L1-8.__PARA__L2-1.__PARA__L3-1.__PIPE__L0-flatten.__PIPE__L1-off.__TILE__L0-8.__TILE__L1-1"
+    ]
+  },
+  {
+    "id": "demote_flatl0_tile8",
+    "kind": "demote",
+    "kernel": "mvt",
+    "condition": {
+      "type": "and",
+      "subs": [
+        {
+          "type": "slot_value_in",
+          "slot": "__PIPE__L0",
+          "values": [
+            "flatten"
+          ]
+        },
+        {
+          "type": "slot_value_ge",
+          "slot": "__TILE__L0",
+          "value": 8
+        }
+      ]
+    },
+    "rationale": "The two NOLAT failures share PIPE_L0=flatten with TILE_L0=8 and lose fixed latency with II=3, while PIPE_L0=flatten alone is usable.",
+    "evidence_keys": [
+      "__PARA__L0-1.__PARA__L1-10.__PARA__L2-1.__PARA__L3-1.__PIPE__L0-flatten.__PIPE__L1-off.__TILE__L0-8.__TILE__L1-1",
+      "__PARA__L0-1.__PARA__L1-8.__PARA__L2-1.__PARA__L3-1.__PIPE__L0-flatten.__PIPE__L1-off.__TILE__L0-8.__TILE__L1-1"
+    ]
+  },
+  {
+    "id": "r1_promote_l2deep_noflatten_tile1",
+    "kind": "promote",
+    "kernel": "seidel-2d",
+    "condition": {
+      "type": "and",
+      "subs": [
+        {
+          "type": "slot_value_in",
+          "slot": "__PARA__L2",
+          "values": [
+            118
+          ]
+        },
+        {
+          "type": "slot_value_le",
+          "slot": "__PARA__L0",
+          "value": 1
+        },
+        {
+          "type": "slot_value_le",
+          "slot": "__PARA__L1",
+          "value": 1
+        },
+        {
+          "type": "slot_value_in",
+          "slot": "__PIPE__L0",
+          "values": [
+            "off",
+            ""
+          ]
+        },
+        {
+          "type": "slot_value_in",
+          "slot": "__PIPE__L1",
+          "values": [
+            "off",
+            ""
+          ]
+        },
+        {
+          "type": "slot_value_le",
+          "slot": "__TILE__L0",
+          "value": 1
+        }
+      ]
+    },
+    "rationale": "All low-latency usable runs keep the L2=118 unroll, no flatten, and TILE_L0=1, so variants of that exact safe loop group are the strongest known region.",
+    "evidence_keys": [
+      "__PARA__L0-1.__PARA__L1-1.__PARA__L2-118.__PIPE__L0-off.__PIPE__L1-off.__TILE__L0-1.__TILE__L1-1"
+    ]
+  },
+  {
+    "id": "r1_demote_pipe1_flatten",
+    "kind": "demote",
+    "kernel": "seidel-2d",
+    "condition": {
+      "type": "slot_value_in",
+      "slot": "__PIPE__L1",
+      "values": [
+        "flatten"
+      ]
+    },
+    "rationale": "Every PIPE_L1=flatten run timed out even at effective-parallelism below or near the best-OK point, so the flatten schedule itself is a cliff.",
+    "evidence_keys": [
+      "__PARA__L0-1.__PARA__L1-8.__PARA__L2-1.__PIPE__L0-off.__PIPE__L1-flatten.__TILE__L0-2.__TILE__L1-1",
+      "__PARA__L0-2.__PARA__L1-8.__PARA__L2-1.__PIPE__L0-off.__PIPE__L1-flatten.__TILE__L0-1.__TILE__L1-1"
+    ]
+  },
+  {
+    "id": "r1_demote_pipe0_flatten",
+    "kind": "demote",
+    "kernel": "seidel-2d",
+    "condition": {
+      "type": "slot_value_in",
+      "slot": "__PIPE__L0",
+      "values": [
+        "flatten"
+      ]
+    },
+    "rationale": "PIPE_L0=flatten alone timed out at only one copy, so outer flatten is a hard scheduling cliff.",
+    "evidence_keys": [
+      "__PARA__L0-1.__PARA__L1-1.__PARA__L2-1.__PIPE__L0-flatten.__PIPE__L1-off.__TILE__L0-1.__TILE__L1-1"
+    ]
+  },
+  {
+    "id": "r1_demote_tileL0_gt1",
+    "kind": "demote",
+    "kernel": "seidel-2d",
+    "condition": {
+      "type": "slot_value_ge",
+      "slot": "__TILE__L0",
+      "value": 2
+    },
+    "rationale": "No usable design has TILE_L0>1 while every TILE_L0=2 run timed out, so this slot should stay at 1.",
+    "evidence_keys": [
+      "__PARA__L0-16.__PARA__L1-2.__PARA__L2-16.__PIPE__L0-off.__PIPE__L1-off.__TILE__L0-2.__TILE__L1-1"
+    ]
+  },
+  {
+    "id": "r1_demote_eff_gt118",
+    "kind": "demote",
+    "kernel": "seidel-2d",
+    "condition": {
+      "type": "eff_parallel_gt",
+      "threshold": 118
+    },
+    "rationale": "No currently usable run exceeds effective parallelism 118 and measured failures start at 512, so only deliberately chosen low-overstack seed probes should cross that soft fence.",
+    "evidence_keys": [
+      "__PARA__L0-16.__PARA__L1-2.__PARA__L2-16.__PIPE__L0-off.__PIPE__L1-off.__TILE__L0-2.__TILE__L1-1",
+      "__PARA__L0-16.__PARA__L1-16.__PARA__L2-16.__PIPE__L0-off.__PIPE__L1-off.__TILE__L0-2.__TILE__L1-1"
+    ]
+  },
+  {
+    "id": "flatten_untiled_lowlat",
+    "kind": "promote",
+    "kernel": "spmv-ellpack",
+    "condition": {
+      "type": "and",
+      "subs": [
+        {
+          "type": "slot_value_in",
+          "slot": "__PIPE__L0",
+          "values": [
+            "flatten"
+          ]
+        },
+        {
+          "type": "slot_value_le",
+          "slot": "__TILE__L0",
+          "value": 1
+        }
+      ]
+    },
+    "rationale": "The two best/equal usable low-latency designs are both flatten+untiled, and flatten is the difference between 2478 and the 19761 full-para-off design.",
+    "evidence_keys": [
+      "__PARA__L0-494.__PIPE__L0-flatten.__TILE__L0-1",
+      "__PARA__L0-1.__PIPE__L0-flatten.__TILE__L0-1"
+    ]
+  },
+  {
+    "id": "tile8_nolat",
+    "kind": "demote",
+    "kernel": "spmv-ellpack",
+    "condition": {
+      "type": "slot_value_ge",
+      "slot": "__TILE__L0",
+      "value": 8
+    },
+    "rationale": "All six synthesized TILE=8 designs are OK_NO_FIXED_LATENCY with variable-bound/no-flatten diagnostics, and the per-slot signal says TILE high -> FAIL.",
+    "evidence_keys": [
+      "__PARA__L0-16.__PIPE__L0-flatten.__TILE__L0-8",
+      "__PARA__L0-1.__PIPE__L0-NA.__TILE__L0-8",
+      "__PARA__L0-16.__PIPE__L0-off.__TILE__L0-8",
+      "__PARA__L0-32.__PIPE__L0-flatten.__TILE__L0-8",
+      "__PARA__L0-32.__PIPE__L0-NA.__TILE__L0-8",
+      "__PARA__L0-13.__PIPE__L0-flatten.__TILE__L0-8"
+    ]
+  },
+  {
+    "id": "full_para_off_poor",
+    "kind": "demote",
+    "kernel": "spmv-ellpack",
+    "condition": {
+      "type": "and",
+      "subs": [
+        {
+          "type": "slot_value_ge",
+          "slot": "__PARA__L0",
+          "value": 494
+        },
+        {
+          "type": "slot_value_in",
+          "slot": "__PIPE__L0",
+          "values": [
+            "off"
+          ]
+        }
+      ]
+    },
+    "rationale": "At PARAL0=494/TILE=1, disabling flatten gives 19761 cycles while flattening gives 2478, so full unroll should not be paired with PIPE off.",
+    "evidence_keys": [
+      "__PARA__L0-494.__PIPE__L0-off.__TILE__L0-1"
+    ]
+  },
+  {
+    "id": "prom_flatten_l0",
+    "kind": "promote",
+    "kernel": "stencil",
+    "condition": {
+      "type": "slot_value_in",
+      "slot": "__PIPE__L0",
+      "values": [
+        "flatten"
+      ]
+    },
+    "rationale": "PIPE_L0=flatten alone reduced cycles from 39068 to 12106 with only 1% util, so this is the strongest known structural family.",
+    "evidence_keys": [
+      "__PARA__L0-1.__PARA__L1-1.__PIPE__L0-flatten.__PIPE__L1-off.__PIPE__L2-off.__TILE__L0-1.__TILE__L1-1"
+    ]
+  },
+  {
+    "id": "prom_l1_para_off",
+    "kind": "promote",
+    "kernel": "stencil",
+    "condition": {
+      "type": "and",
+      "subs": [
+        {
+          "type": "slot_value_ge",
+          "slot": "__PARA__L1",
+          "value": 31
+        },
+        {
+          "type": "slot_value_in",
+          "slot": "__PIPE__L0",
+          "values": [
+            "off"
+          ]
+        },
+        {
+          "type": "slot_value_in",
+          "slot": "__PIPE__L1",
+          "values": [
+            "off"
+          ]
+        },
+        {
+          "type": "slot_value_in",
+          "slot": "__PIPE__L2",
+          "values": [
+            "off"
+          ]
+        }
+      ]
+    },
+    "rationale": "PAR_L1=62 with all PIPEs off gave 23758 cycles at 1% util, and pragma_signal marks L1 parallelism as a usable axis.",
+    "evidence_keys": [
+      "__PARA__L0-1.__PARA__L1-62.__PIPE__L0-off.__PIPE__L1-off.__PIPE__L2-off.__TILE__L0-1.__TILE__L1-1"
+    ]
+  },
+  {
+    "id": "demote_tile_l0_ge2",
+    "kind": "demote",
+    "kernel": "stencil",
+    "condition": {
+      "type": "slot_value_ge",
+      "slot": "__TILE__L0",
+      "value": 2
+    },
+    "rationale": "Every TILE_L0>1 synthesis in the log is either TIMEOUT or OK_NO_FIXED_LATENCY, while all usable designs use TILE_L0=1.",
+    "evidence_keys": [
+      "__PARA__L0-1.__PARA__L1-1.__PIPE__L0-flatten.__PIPE__L1-off.__PIPE__L2-off.__TILE__L0-126.__TILE__L1-1",
+      "__PARA__L0-1.__PARA__L1-1.__PIPE__L0-flatten.__PIPE__L1-off.__PIPE__L2-off.__TILE__L0-2.__TILE__L1-1"
+    ]
+  },
+  {
+    "id": "demote_tile_l1_ge2",
+    "kind": "demote",
+    "kernel": "stencil",
+    "condition": {
+      "type": "slot_value_ge",
+      "slot": "__TILE__L1",
+      "value": 2
+    },
+    "rationale": "The only TILE_L1>1 synthesis lost fixed latency, and no usable design has TILE_L1>1.",
+    "evidence_keys": [
+      "__PARA__L0-8.__PARA__L1-2.__PIPE__L0-off.__PIPE__L1-NA.__PIPE__L2-NA.__TILE__L0-1.__TILE__L1-2"
+    ]
+  }
+]

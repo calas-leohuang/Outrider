@@ -1,0 +1,35 @@
+[
+ {
+  "kind": "deep-para",
+  "point": {
+   "__PARA__L0": 1,
+   "__PARA__L1": 32,
+   "__PIPE__L0": "NA",
+   "__TILE__L0": 1
+  },
+  "id": "F1",
+  "canonical_key": "__PARA__L0-1.__PARA__L1-32.__PIPE__L0-NA.__TILE__L0-1"
+ },
+ {
+  "kind": "deep-para",
+  "point": {
+   "__PARA__L0": 18,
+   "__PARA__L1": 18,
+   "__PIPE__L0": "NA",
+   "__TILE__L0": 1
+  },
+  "id": "F2",
+  "canonical_key": "__PARA__L0-18.__PARA__L1-18.__PIPE__L0-NA.__TILE__L0-1"
+ },
+ {
+  "kind": "deep-para",
+  "point": {
+   "__PARA__L0": 18,
+   "__PARA__L1": 1,
+   "__PIPE__L0": "off",
+   "__TILE__L0": 1
+  },
+  "id": "F3",
+  "canonical_key": "__PARA__L0-18.__PARA__L1-1.__PIPE__L0-off.__TILE__L0-1"
+ }
+]

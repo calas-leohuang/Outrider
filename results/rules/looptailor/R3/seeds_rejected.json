@@ -1,0 +1,111 @@
+{
+  "2mm": [],
+  "3mm": [],
+  "adi": [],
+  "atax": [],
+  "bicg": [],
+  "doitgen": [],
+  "fdtd-2d": [],
+  "gemm-blocked": [
+    {
+      "point": {
+        "__PARA__L2": 4,
+        "__PIPE__L0": "",
+        "__PIPE__L1": "off",
+        "__PIPE__L2": "flatten",
+        "__PIPE__L3": "off",
+        "__TILE__L0": 8,
+        "__TILE__L1": 1,
+        "__TILE__L2": 1,
+        "__TILE__L3": 1
+      },
+      "strategy": "S4",
+      "rationale": "L0 has a trip-64 envelope around the 102415-cycle bottleneck and only PIPE_L0=off/NA/flatten have been tried; the legal PIPE_L0='' mode is an untested structural lever on the outer loop.",
+      "_rejected_because": [
+        "already synthesized"
+      ]
+    }
+  ],
+  "gemm-ncubed": [],
+  "gemm-p": [],
+  "gemver": [],
+  "gesummv": [],
+  "heat-3d": [
+    {
+      "point": {
+        "__PARA__L0": 1,
+        "__PIPE__L0": "off",
+        "__PIPE__L1": "",
+        "__PIPE__L2": "",
+        "__PIPE__L3": "off",
+        "__PIPE__L4": "off",
+        "__TILE__L0": 1,
+        "__TILE__L1": 1,
+        "__TILE__L2": 1,
+        "__TILE__L3": 1,
+        "__TILE__L4": 1
+      },
+      "strategy": "S4",
+      "rationale": "No empty-pipeline mode has ever been synthesized; keeping the exact winning double-pipe slots but removing explicit flatten tests whether sibling flatten or mere pipelining is the actual mechanism.",
+      "_rejected_because": [
+        "already synthesized"
+      ]
+    }
+  ],
+  "jacobi-1d": [],
+  "jacobi-2d": [],
+  "mvt": [
+    {
+      "neighbour": "N5",
+      "strategy": "S3",
+      "rationale": "Current 849 variants all use PIPE_L1=NA, while PIPE_L1=off collapses to 44763; flatten is the remaining untested pipeline state at this anchor and may change how the L1 body is scheduled.",
+      "_rejected_because": [
+        "__PARA__L3=20 not legal here (allowed [1])"
+      ]
+    }
+  ],
+  "seidel-2d": [
+    {
+      "neighbour": "N1",
+      "strategy": "S3",
+      "rationale": "The best's max_util is only 5%; although no-flatten L0=2 slowed full-L2, with PIPE_L1=flatten the untested outer duplicate may reduce the serial outer overhead.",
+      "_rejected_because": [
+        "__PARA__L2=118 not legal here (allowed [1])"
+      ]
+    },
+    {
+      "neighbour": "N2",
+      "strategy": "S3",
+      "rationale": "L1=2 with no flatten was close to the L2-only island (300730 vs 296010), so adding the best's flatten plus one L1 duplicate is an untested lever against the II=46 bottleneck.",
+      "_rejected_because": [
+        "__PARA__L2=118 not legal here (allowed [1])"
+      ]
+    },
+    {
+      "neighbour": "N5",
+      "strategy": "S3",
+      "rationale": "The best has never been synthesised with TILE_L1=2 under flatten; tiling L1 changes the load pattern of the carried dependency that forces II=46.",
+      "_rejected_because": [
+        "__PARA__L2=118 not legal here (allowed [1])"
+      ]
+    },
+    {
+      "point": {
+        "__PARA__L0": 1,
+        "__PARA__L1": 1,
+        "__PARA__L2": 32,
+        "__PIPE__L0": "off",
+        "__PIPE__L1": "flatten",
+        "__TILE__L0": 1,
+        "__TILE__L1": 1
+      },
+      "strategy": "S3",
+      "rationale": "PIPE_L1=NA with L2=32 already gives 305448; keeping flatten while lowering the unroll from 118 to 32 tests whether flatten's benefit survives at a lower, less scheduling-heavy unroll width.",
+      "_rejected_because": [
+        "__PARA__L2=32 not legal here (allowed [1])"
+      ]
+    }
+  ],
+  "spmv-ellpack": [],
+  "stencil": []
+}

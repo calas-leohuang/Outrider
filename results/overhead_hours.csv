@@ -1,0 +1,6 @@
+method,LLM,generation,combined
+HARP,,7.0,
+ECoGNNs-LLMMHs,,,11.6
+LLM-DSE,70,,
+Outrider,6.9,6.3,
+w/o GNN,7.3,1.1,

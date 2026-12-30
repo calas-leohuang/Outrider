@@ -1,0 +1,154 @@
+{
+  "2mm": [],
+  "3mm": [],
+  "adi": [
+    {
+      "point": {
+        "__PARA__L0": 1,
+        "__PARA__L1": 1,
+        "__PARA__L2": 1,
+        "__PARA__L3": 1,
+        "__PARA__L4": 1,
+        "__PARA__L5": 1,
+        "__PARA__L6": 1,
+        "__PIPE__L0": "",
+        "__PIPE__L1": "off",
+        "__PIPE__L2": "off",
+        "__TILE__L0": 1,
+        "__TILE__L1": 1,
+        "__TILE__L2": 1
+      },
+      "strategy": "S4",
+      "rationale": "The best report pins 100% latency on VITIS_LOOP_41_1 as pipelined:false, and __PIPE__L0='' is the untested legal non-flatten pipeline value, while __PIPE__L0=flatten already timed out at copies=1.",
+      "_rejected_because": [
+        "physical guard: copies>DSP_CAP or IR>IR_MAX"
+      ]
+    }
+  ],
+  "atax": [
+    {
+      "point": {
+        "__PARA__L0": 2,
+        "__PARA__L0_0": 124,
+        "__PARA__L0_1": 124,
+        "__PIPE__L0": "",
+        "__TILE__L0": 1
+      },
+      "strategy": "S4",
+      "rationale": "After R1, L0=2/4/8 are all within 863-865 cycles, so continuing to raise the outer factor is exhausted; PIPE='' is the legal L0-pipeline mode never measured on the proven inner-deep design and targets the carried-II bottleneck directly without additional copies.",
+      "_rejected_because": [
+        "already synthesized"
+      ]
+    },
+    {
+      "point": {
+        "__PARA__L0": 29,
+        "__PARA__L0_0": 1,
+        "__PARA__L0_1": 1,
+        "__PIPE__L0": "flatten",
+        "__TILE__L0": 1
+      },
+      "strategy": "S2",
+      "rationale": "Flatten at L0=16 achieved 962 cycles while L0=32 timed out at Pipeline_VITIS_LOOP_15_2, so L0=29 is the untested near-cliff flatten candidate that could break below 863 without adding inner-loop unroll.",
+      "_rejected_because": [
+        "already synthesized"
+      ]
+    }
+  ],
+  "bicg": [],
+  "doitgen": [],
+  "fdtd-2d": [
+    {
+      "family": "F6",
+      "strategy": "S2",
+      "rationale": "Untested family with only the L0_1 outer factor high: it is the low-copy version of the L0_1=59/L0_1_0=80 attempt that timed out, so it probes the exact non-additive boundary on the same branch as the best.",
+      "_rejected_because": [
+        "dominates a timed-out design of this kernel ({}) — strictly more parallelism with the same pipelining cannot do better"
+      ]
+    }
+  ],
+  "gemm-blocked": [],
+  "gemm-ncubed": [
+    {
+      "point": {
+        "__PARA__L0": 1,
+        "__PARA__L1": 64,
+        "__PARA__L2": 64,
+        "__PIPE__L0": "NA",
+        "__PIPE__L1": "",
+        "__TILE__L0": 1,
+        "__TILE__L1": 1
+      },
+      "strategy": "S3",
+      "rationale": "PIPE_L1 has only been seen as NA/off/flatten in this kernel; the legal empty mode is untested on the best structure, so this is a direct one-coordinate sweep of PIPE_L1 mode at the 4295 anchor.",
+      "_rejected_because": [
+        "already synthesized"
+      ]
+    }
+  ],
+  "gemm-p": [],
+  "gemver": [],
+  "gesummv": [],
+  "heat-3d": [
+    {
+      "point": {
+        "__PARA__L0": 1,
+        "__PIPE__L0": "",
+        "__PIPE__L1": "flatten",
+        "__PIPE__L2": "flatten",
+        "__PIPE__L3": "off",
+        "__PIPE__L4": "off",
+        "__TILE__L0": 1,
+        "__TILE__L1": 1,
+        "__TILE__L2": 1,
+        "__TILE__L3": 1,
+        "__TILE__L4": 1
+      },
+      "strategy": "S2",
+      "rationale": "The best diag shows 100% latency in VITIS_LOOP_12_1 with trip=40 and pipelined=false, so give exactly that L0 bottleneck a pipeline directive without removing the proven L1/L2 flatten pair.",
+      "_rejected_because": [
+        "physical guard: copies>DSP_CAP or IR>IR_MAX"
+      ]
+    }
+  ],
+  "jacobi-1d": [],
+  "jacobi-2d": [
+    {
+      "point": {
+        "__PARA__L0": 2,
+        "__PARA__L1": 2,
+        "__PARA__L2": 1,
+        "__PARA__L3": 88,
+        "__PARA__L4": 88,
+        "__PIPE__L0": "",
+        "__PIPE__L1": "off",
+        "__PIPE__L2": "off",
+        "__TILE__L0": 1,
+        "__TILE__L1": 1,
+        "__TILE__L2": 1
+      },
+      "strategy": "S3",
+      "rationale": "The best diag still reports its bottleneck as pipelined:false; flatten on L0 was fatal but the empty-string pipeline mode on L0 is untested, so this attacks that bottleneck directly.",
+      "_rejected_because": [
+        "physical guard: copies>DSP_CAP or IR>IR_MAX"
+      ]
+    }
+  ],
+  "mvt": [],
+  "seidel-2d": [],
+  "spmv-ellpack": [
+    {
+      "point": {
+        "__PARA__L0": 494,
+        "__PIPE__L0": "",
+        "__TILE__L0": 1
+      },
+      "strategy": "S3",
+      "rationale": "The best point has only been synthesized with PIPE=flatten/NA/off; legal PIPE='' is the last untested neighbour of the 2478-cycle full-unroll design.",
+      "_rejected_because": [
+        "already synthesized"
+      ]
+    }
+  ],
+  "stencil": []
+}

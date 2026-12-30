@@ -1,0 +1,21 @@
+{
+  "2mm": "mixed",
+  "3mm": "mixed",
+  "adi": "mixed",
+  "atax": "refine",
+  "bicg": "mixed",
+  "doitgen": "explore",
+  "fdtd-2d": "explore",
+  "gemm-blocked": "mixed",
+  "gemm-ncubed": "refine",
+  "gemm-p": "mixed",
+  "gemver": "mixed",
+  "gesummv": "refine",
+  "heat-3d": "mixed",
+  "jacobi-1d": "mixed",
+  "jacobi-2d": "refine",
+  "mvt": "explore",
+  "seidel-2d": "mixed",
+  "spmv-ellpack": "explore",
+  "stencil": "mixed"
+}

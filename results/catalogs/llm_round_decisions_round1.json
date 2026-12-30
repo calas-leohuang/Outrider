@@ -1,0 +1,3351 @@
+[
+  {
+    "kernel": "3mm",
+    "canonical_key": "__PARA__L0-1.__PARA__L1-1.__PARA__L2-1.__PARA__L3-1.__PARA__L4-1.__PARA__L5-7.__PARA__L6-1.__PARA__L7-1.__PARA__L8-1.__PIPE__L0-off.__PIPE__L1-off.__PIPE__L2-off.__PIPE__L3-flatten.__PIPE__L4-flatten.__PIPE__L5-flatten.__TILE__L0-1.__TILE__L1-1.__TILE__L2-1.__TILE__L3-1.__TILE__L4-1.__TILE__L5-1",
+    "pragma_dict": {
+      "__PARA__L0": 1,
+      "__PARA__L1": 1,
+      "__PARA__L2": 1,
+      "__PARA__L3": 1,
+      "__PARA__L4": 1,
+      "__PARA__L5": 7,
+      "__PARA__L6": 1,
+      "__PARA__L7": 1,
+      "__PARA__L8": 1,
+      "__PIPE__L0": "off",
+      "__PIPE__L1": "off",
+      "__PIPE__L2": "off",
+      "__PIPE__L3": "flatten",
+      "__PIPE__L4": "flatten",
+      "__PIPE__L5": "flatten",
+      "__TILE__L0": 1,
+      "__TILE__L1": 1,
+      "__TILE__L2": 1,
+      "__TILE__L3": 1,
+      "__TILE__L4": 1,
+      "__TILE__L5": 1
+    },
+    "origin_tag": "pool:near",
+    "pg_rank": 1,
+    "pg_pred_perf": 17929.780757685436
+  },
+  {
+    "kernel": "3mm",
+    "canonical_key": "__PARA__L0-1.__PARA__L1-1.__PARA__L2-1.__PARA__L3-1.__PARA__L4-1.__PARA__L5-8.__PARA__L6-1.__PARA__L7-1.__PARA__L8-1.__PIPE__L0-off.__PIPE__L1-off.__PIPE__L2-off.__PIPE__L3-flatten.__PIPE__L4-flatten.__PIPE__L5-flatten.__TILE__L0-1.__TILE__L1-1.__TILE__L2-1.__TILE__L3-1.__TILE__L4-1.__TILE__L5-1",
+    "pragma_dict": {
+      "__PARA__L0": 1,
+      "__PARA__L1": 1,
+      "__PARA__L2": 1,
+      "__PARA__L3": 1,
+      "__PARA__L4": 1,
+      "__PARA__L5": 8,
+      "__PARA__L6": 1,
+      "__PARA__L7": 1,
+      "__PARA__L8": 1,
+      "__PIPE__L0": "off",
+      "__PIPE__L1": "off",
+      "__PIPE__L2": "off",
+      "__PIPE__L3": "flatten",
+      "__PIPE__L4": "flatten",
+      "__PIPE__L5": "flatten",
+      "__TILE__L0": 1,
+      "__TILE__L1": 1,
+      "__TILE__L2": 1,
+      "__TILE__L3": 1,
+      "__TILE__L4": 1,
+      "__TILE__L5": 1
+    },
+    "origin_tag": "pool:near",
+    "pg_rank": 2,
+    "pg_pred_perf": 18072.19097661137
+  },
+  {
+    "kernel": "3mm",
+    "canonical_key": "__PARA__L0-1.__PARA__L1-1.__PARA__L2-1.__PARA__L3-1.__PARA__L4-1.__PARA__L5-4.__PARA__L6-1.__PARA__L7-1.__PARA__L8-1.__PIPE__L0-off.__PIPE__L1-off.__PIPE__L2-off.__PIPE__L3-flatten.__PIPE__L4-flatten.__PIPE__L5-flatten.__TILE__L0-1.__TILE__L1-1.__TILE__L2-1.__TILE__L3-1.__TILE__L4-1.__TILE__L5-1",
+    "pragma_dict": {
+      "__PARA__L0": 1,
+      "__PARA__L1": 1,
+      "__PARA__L2": 1,
+      "__PARA__L3": 1,
+      "__PARA__L4": 1,
+      "__PARA__L5": 4,
+      "__PARA__L6": 1,
+      "__PARA__L7": 1,
+      "__PARA__L8": 1,
+      "__PIPE__L0": "off",
+      "__PIPE__L1": "off",
+      "__PIPE__L2": "off",
+      "__PIPE__L3": "flatten",
+      "__PIPE__L4": "flatten",
+      "__PIPE__L5": "flatten",
+      "__TILE__L0": 1,
+      "__TILE__L1": 1,
+      "__TILE__L2": 1,
+      "__TILE__L3": 1,
+      "__TILE__L4": 1,
+      "__TILE__L5": 1
+    },
+    "origin_tag": "pool:blind",
+    "pg_rank": 3,
+    "pg_pred_perf": 20361.64785483557
+  },
+  {
+    "kernel": "3mm",
+    "canonical_key": "__PARA__L0-1.__PARA__L1-1.__PARA__L2-1.__PARA__L3-1.__PARA__L4-4.__PARA__L5-1.__PARA__L6-1.__PARA__L7-1.__PARA__L8-1.__PIPE__L0-off.__PIPE__L1-off.__PIPE__L2-off.__PIPE__L3-flatten.__PIPE__L4-flatten.__PIPE__L5-flatten.__TILE__L0-1.__TILE__L1-1.__TILE__L2-1.__TILE__L3-1.__TILE__L4-1.__TILE__L5-1",
+    "pragma_dict": {
+      "__PARA__L0": 1,
+      "__PARA__L1": 1,
+      "__PARA__L2": 1,
+      "__PARA__L3": 1,
+      "__PARA__L4": 4,
+      "__PARA__L5": 1,
+      "__PARA__L6": 1,
+      "__PARA__L7": 1,
+      "__PARA__L8": 1,
+      "__PIPE__L0": "off",
+      "__PIPE__L1": "off",
+      "__PIPE__L2": "off",
+      "__PIPE__L3": "flatten",
+      "__PIPE__L4": "flatten",
+      "__PIPE__L5": "flatten",
+      "__TILE__L0": 1,
+      "__TILE__L1": 1,
+      "__TILE__L2": 1,
+      "__TILE__L3": 1,
+      "__TILE__L4": 1,
+      "__TILE__L5": 1
+    },
+    "origin_tag": "pool:blind",
+    "pg_rank": 4,
+    "pg_pred_perf": 27108.077897030937
+  },
+  {
+    "kernel": "3mm",
+    "canonical_key": "__PARA__L0-1.__PARA__L1-1.__PARA__L2-1.__PARA__L3-1.__PARA__L4-5.__PARA__L5-1.__PARA__L6-1.__PARA__L7-1.__PARA__L8-1.__PIPE__L0-off.__PIPE__L1-off.__PIPE__L2-off.__PIPE__L3-flatten.__PIPE__L4-flatten.__PIPE__L5-flatten.__TILE__L0-1.__TILE__L1-1.__TILE__L2-1.__TILE__L3-1.__TILE__L4-1.__TILE__L5-1",
+    "pragma_dict": {
+      "__PARA__L0": 1,
+      "__PARA__L1": 1,
+      "__PARA__L2": 1,
+      "__PARA__L3": 1,
+      "__PARA__L4": 5,
+      "__PARA__L5": 1,
+      "__PARA__L6": 1,
+      "__PARA__L7": 1,
+      "__PARA__L8": 1,
+      "__PIPE__L0": "off",
+      "__PIPE__L1": "off",
+      "__PIPE__L2": "off",
+      "__PIPE__L3": "flatten",
+      "__PIPE__L4": "flatten",
+      "__PIPE__L5": "flatten",
+      "__TILE__L0": 1,
+      "__TILE__L1": 1,
+      "__TILE__L2": 1,
+      "__TILE__L3": 1,
+      "__TILE__L4": 1,
+      "__TILE__L5": 1
+    },
+    "origin_tag": "pool:blind",
+    "pg_rank": 5,
+    "pg_pred_perf": 28374.48211670692
+  },
+  {
+    "kernel": "3mm",
+    "canonical_key": "__PARA__L0-1.__PARA__L1-1.__PARA__L2-1.__PARA__L3-1.__PARA__L4-1.__PARA__L5-1.__PARA__L6-1.__PARA__L7-80.__PARA__L8-32.__PIPE__L0-off.__PIPE__L1-off.__PIPE__L2-off.__PIPE__L3-off.__PIPE__L4-off.__PIPE__L5-off.__TILE__L0-1.__TILE__L1-1.__TILE__L2-1.__TILE__L3-1.__TILE__L4-1.__TILE__L5-1",
+    "pragma_dict": {
+      "__PARA__L0": 1,
+      "__PARA__L1": 1,
+      "__PARA__L2": 1,
+      "__PARA__L3": 1,
+      "__PARA__L4": 1,
+      "__PARA__L5": 1,
+      "__PARA__L6": 1,
+      "__PARA__L7": 80,
+      "__PARA__L8": 32,
+      "__PIPE__L0": "off",
+      "__PIPE__L1": "off",
+      "__PIPE__L2": "off",
+      "__PIPE__L3": "off",
+      "__PIPE__L4": "off",
+      "__PIPE__L5": "off",
+      "__TILE__L0": 1,
+      "__TILE__L1": 1,
+      "__TILE__L2": 1,
+      "__TILE__L3": 1,
+      "__TILE__L4": 1,
+      "__TILE__L5": 1
+    },
+    "origin_tag": "llm:S1",
+    "pg_rank": 6,
+    "pg_pred_perf": 7458033.091811694
+  },
+  {
+    "kernel": "3mm",
+    "canonical_key": "__PARA__L0-1.__PARA__L1-1.__PARA__L2-1.__PARA__L3-1.__PARA__L4-1.__PARA__L5-1.__PARA__L6-30.__PARA__L7-80.__PARA__L8-1.__PIPE__L0-off.__PIPE__L1-off.__PIPE__L2-off.__PIPE__L3-off.__PIPE__L4-off.__PIPE__L5-off.__TILE__L0-1.__TILE__L1-1.__TILE__L2-1.__TILE__L3-1.__TILE__L4-1.__TILE__L5-1",
+    "pragma_dict": {
+      "__PARA__L0": 1,
+      "__PARA__L1": 1,
+      "__PARA__L2": 1,
+      "__PARA__L3": 1,
+      "__PARA__L4": 1,
+      "__PARA__L5": 1,
+      "__PARA__L6": 30,
+      "__PARA__L7": 80,
+      "__PARA__L8": 1,
+      "__PIPE__L0": "off",
+      "__PIPE__L1": "off",
+      "__PIPE__L2": "off",
+      "__PIPE__L3": "off",
+      "__PIPE__L4": "off",
+      "__PIPE__L5": "off",
+      "__TILE__L0": 1,
+      "__TILE__L1": 1,
+      "__TILE__L2": 1,
+      "__TILE__L3": 1,
+      "__TILE__L4": 1,
+      "__TILE__L5": 1
+    },
+    "origin_tag": "llm:S1",
+    "pg_rank": 7,
+    "pg_pred_perf": 4822253.561062019
+  },
+  {
+    "kernel": "3mm",
+    "canonical_key": "__PARA__L0-1.__PARA__L1-1.__PARA__L2-1.__PARA__L3-1.__PARA__L4-16.__PARA__L5-1.__PARA__L6-1.__PARA__L7-80.__PARA__L8-1.__PIPE__L0-off.__PIPE__L1-off.__PIPE__L2-off.__PIPE__L3-off.__PIPE__L4-off.__PIPE__L5-off.__TILE__L0-1.__TILE__L1-1.__TILE__L2-1.__TILE__L3-1.__TILE__L4-1.__TILE__L5-1",
+    "pragma_dict": {
+      "__PARA__L0": 1,
+      "__PARA__L1": 1,
+      "__PARA__L2": 1,
+      "__PARA__L3": 1,
+      "__PARA__L4": 16,
+      "__PARA__L5": 1,
+      "__PARA__L6": 1,
+      "__PARA__L7": 80,
+      "__PARA__L8": 1,
+      "__PIPE__L0": "off",
+      "__PIPE__L1": "off",
+      "__PIPE__L2": "off",
+      "__PIPE__L3": "off",
+      "__PIPE__L4": "off",
+      "__PIPE__L5": "off",
+      "__TILE__L0": 1,
+      "__TILE__L1": 1,
+      "__TILE__L2": 1,
+      "__TILE__L3": 1,
+      "__TILE__L4": 1,
+      "__TILE__L5": 1
+    },
+    "origin_tag": "llm:S1",
+    "pg_rank": 8,
+    "pg_pred_perf": 7375456.478362458
+  },
+  {
+    "kernel": "3mm",
+    "canonical_key": "__PARA__L0-1.__PARA__L1-1.__PARA__L2-1.__PARA__L3-1.__PARA__L4-10.__PARA__L5-10.__PARA__L6-1.__PARA__L7-1.__PARA__L8-1.__PIPE__L0-off.__PIPE__L1-off.__PIPE__L2-off.__PIPE__L3-flatten.__PIPE__L4-flatten.__PIPE__L5-flatten.__TILE__L0-1.__TILE__L1-1.__TILE__L2-1.__TILE__L3-1.__TILE__L4-1.__TILE__L5-1",
+    "pragma_dict": {
+      "__PARA__L0": 1,
+      "__PARA__L1": 1,
+      "__PARA__L2": 1,
+      "__PARA__L3": 1,
+      "__PARA__L4": 10,
+      "__PARA__L5": 10,
+      "__PARA__L6": 1,
+      "__PARA__L7": 1,
+      "__PARA__L8": 1,
+      "__PIPE__L0": "off",
+      "__PIPE__L1": "off",
+      "__PIPE__L2": "off",
+      "__PIPE__L3": "flatten",
+      "__PIPE__L4": "flatten",
+      "__PIPE__L5": "flatten",
+      "__TILE__L0": 1,
+      "__TILE__L1": 1,
+      "__TILE__L2": 1,
+      "__TILE__L3": 1,
+      "__TILE__L4": 1,
+      "__TILE__L5": 1
+    },
+    "origin_tag": "llm:S2",
+    "pg_rank": 9,
+    "pg_pred_perf": null
+  },
+  {
+    "kernel": "3mm",
+    "canonical_key": "__PARA__L0-1.__PARA__L1-1.__PARA__L2-1.__PARA__L3-1.__PARA__L4-1.__PARA__L5-10.__PARA__L6-1.__PARA__L7-1.__PARA__L8-1.__PIPE__L0-off.__PIPE__L1-off.__PIPE__L2-off.__PIPE__L3-flatten.__PIPE__L4-flatten.__PIPE__L5-flatten.__TILE__L0-1.__TILE__L1-1.__TILE__L2-1.__TILE__L3-1.__TILE__L4-70.__TILE__L5-1",
+    "pragma_dict": {
+      "__PARA__L0": 1,
+      "__PARA__L1": 1,
+      "__PARA__L2": 1,
+      "__PARA__L3": 1,
+      "__PARA__L4": 1,
+      "__PARA__L5": 10,
+      "__PARA__L6": 1,
+      "__PARA__L7": 1,
+      "__PARA__L8": 1,
+      "__PIPE__L0": "off",
+      "__PIPE__L1": "off",
+      "__PIPE__L2": "off",
+      "__PIPE__L3": "flatten",
+      "__PIPE__L4": "flatten",
+      "__PIPE__L5": "flatten",
+      "__TILE__L0": 1,
+      "__TILE__L1": 1,
+      "__TILE__L2": 1,
+      "__TILE__L3": 1,
+      "__TILE__L4": 70,
+      "__TILE__L5": 1
+    },
+    "origin_tag": "llm:S3",
+    "pg_rank": 10,
+    "pg_pred_perf": null
+  },
+  {
+    "kernel": "adi",
+    "canonical_key": "__PARA__L0-1.__PARA__L1-32.__PARA__L2-8.__PARA__L3-1.__PARA__L4-1.__PARA__L5-1.__PARA__L6-1.__PIPE__L0-off.__PIPE__L1-flatten.__PIPE__L2-flatten.__TILE__L0-1.__TILE__L1-1.__TILE__L2-1",
+    "pragma_dict": {
+      "__PARA__L0": 1,
+      "__PARA__L1": 32,
+      "__PARA__L2": 8,
+      "__PARA__L3": 1,
+      "__PARA__L4": 1,
+      "__PARA__L5": 1,
+      "__PARA__L6": 1,
+      "__PIPE__L0": "off",
+      "__PIPE__L1": "flatten",
+      "__PIPE__L2": "flatten",
+      "__TILE__L0": 1,
+      "__TILE__L1": 1,
+      "__TILE__L2": 1
+    },
+    "origin_tag": "pool:blind",
+    "pg_rank": 1,
+    "pg_pred_perf": 8841618.861969331
+  },
+  {
+    "kernel": "adi",
+    "canonical_key": "__PARA__L0-4.__PARA__L1-1.__PARA__L2-8.__PARA__L3-1.__PARA__L4-1.__PARA__L5-1.__PARA__L6-1.__PIPE__L0-off.__PIPE__L1-flatten.__PIPE__L2-flatten.__TILE__L0-1.__TILE__L1-1.__TILE__L2-1",
+    "pragma_dict": {
+      "__PARA__L0": 4,
+      "__PARA__L1": 1,
+      "__PARA__L2": 8,
+      "__PARA__L3": 1,
+      "__PARA__L4": 1,
+      "__PARA__L5": 1,
+      "__PARA__L6": 1,
+      "__PIPE__L0": "off",
+      "__PIPE__L1": "flatten",
+      "__PIPE__L2": "flatten",
+      "__TILE__L0": 1,
+      "__TILE__L1": 1,
+      "__TILE__L2": 1
+    },
+    "origin_tag": "pool:blind",
+    "pg_rank": 2,
+    "pg_pred_perf": 8982581.151382504
+  },
+  {
+    "kernel": "adi",
+    "canonical_key": "__PARA__L0-1.__PARA__L1-29.__PARA__L2-4.__PARA__L3-1.__PARA__L4-1.__PARA__L5-1.__PARA__L6-1.__PIPE__L0-off.__PIPE__L1-flatten.__PIPE__L2-flatten.__TILE__L0-1.__TILE__L1-1.__TILE__L2-4",
+    "pragma_dict": {
+      "__PARA__L0": 1,
+      "__PARA__L1": 29,
+      "__PARA__L2": 4,
+      "__PARA__L3": 1,
+      "__PARA__L4": 1,
+      "__PARA__L5": 1,
+      "__PARA__L6": 1,
+      "__PIPE__L0": "off",
+      "__PIPE__L1": "flatten",
+      "__PIPE__L2": "flatten",
+      "__TILE__L0": 1,
+      "__TILE__L1": 1,
+      "__TILE__L2": 4
+    },
+    "origin_tag": "pool:blind",
+    "pg_rank": 3,
+    "pg_pred_perf": 11002225.129590388
+  },
+  {
+    "kernel": "adi",
+    "canonical_key": "__PARA__L0-1.__PARA__L1-1.__PARA__L2-29.__PARA__L3-1.__PARA__L4-1.__PARA__L5-1.__PARA__L6-1.__PIPE__L0-off.__PIPE__L1-flatten.__PIPE__L2-flatten.__TILE__L0-8.__TILE__L1-1.__TILE__L2-1",
+    "pragma_dict": {
+      "__PARA__L0": 1,
+      "__PARA__L1": 1,
+      "__PARA__L2": 29,
+      "__PARA__L3": 1,
+      "__PARA__L4": 1,
+      "__PARA__L5": 1,
+      "__PARA__L6": 1,
+      "__PIPE__L0": "off",
+      "__PIPE__L1": "flatten",
+      "__PIPE__L2": "flatten",
+      "__TILE__L0": 8,
+      "__TILE__L1": 1,
+      "__TILE__L2": 1
+    },
+    "origin_tag": "pool:blind",
+    "pg_rank": 4,
+    "pg_pred_perf": 11174409.295423025
+  },
+  {
+    "kernel": "adi",
+    "canonical_key": "__PARA__L0-1.__PARA__L1-32.__PARA__L2-4.__PARA__L3-1.__PARA__L4-1.__PARA__L5-1.__PARA__L6-1.__PIPE__L0-off.__PIPE__L1-flatten.__PIPE__L2-flatten.__TILE__L0-1.__TILE__L1-1.__TILE__L2-4",
+    "pragma_dict": {
+      "__PARA__L0": 1,
+      "__PARA__L1": 32,
+      "__PARA__L2": 4,
+      "__PARA__L3": 1,
+      "__PARA__L4": 1,
+      "__PARA__L5": 1,
+      "__PARA__L6": 1,
+      "__PIPE__L0": "off",
+      "__PIPE__L1": "flatten",
+      "__PIPE__L2": "flatten",
+      "__TILE__L0": 1,
+      "__TILE__L1": 1,
+      "__TILE__L2": 4
+    },
+    "origin_tag": "pool:blind",
+    "pg_rank": 5,
+    "pg_pred_perf": 11236068.398987582
+  },
+  {
+    "kernel": "adi",
+    "canonical_key": "__PARA__L0-1.__PARA__L1-1.__PARA__L2-1.__PARA__L3-58.__PARA__L4-58.__PARA__L5-1.__PARA__L6-1.__PIPE__L0-off.__PIPE__L1-off.__PIPE__L2-off.__TILE__L0-1.__TILE__L1-1.__TILE__L2-1",
+    "pragma_dict": {
+      "__PARA__L0": 1,
+      "__PARA__L1": 1,
+      "__PARA__L2": 1,
+      "__PARA__L3": 58,
+      "__PARA__L4": 58,
+      "__PARA__L5": 1,
+      "__PARA__L6": 1,
+      "__PIPE__L0": "off",
+      "__PIPE__L1": "off",
+      "__PIPE__L2": "off",
+      "__TILE__L0": 1,
+      "__TILE__L1": 1,
+      "__TILE__L2": 1
+    },
+    "origin_tag": "llm:S3",
+    "pg_rank": 6,
+    "pg_pred_perf": 45599372.076456115
+  },
+  {
+    "kernel": "adi",
+    "canonical_key": "__PARA__L0-1.__PARA__L1-1.__PARA__L2-1.__PARA__L3-58.__PARA__L4-1.__PARA__L5-1.__PARA__L6-58.__PIPE__L0-off.__PIPE__L1-off.__PIPE__L2-off.__TILE__L0-1.__TILE__L1-1.__TILE__L2-1",
+    "pragma_dict": {
+      "__PARA__L0": 1,
+      "__PARA__L1": 1,
+      "__PARA__L2": 1,
+      "__PARA__L3": 58,
+      "__PARA__L4": 1,
+      "__PARA__L5": 1,
+      "__PARA__L6": 58,
+      "__PIPE__L0": "off",
+      "__PIPE__L1": "off",
+      "__PIPE__L2": "off",
+      "__TILE__L0": 1,
+      "__TILE__L1": 1,
+      "__TILE__L2": 1
+    },
+    "origin_tag": "llm:S1",
+    "pg_rank": 7,
+    "pg_pred_perf": 46057630.4300949
+  },
+  {
+    "kernel": "adi",
+    "canonical_key": "__PARA__L0-1.__PARA__L1-1.__PARA__L2-1.__PARA__L3-58.__PARA__L4-58.__PARA__L5-58.__PARA__L6-58.__PIPE__L0-off.__PIPE__L1-off.__PIPE__L2-off.__TILE__L0-1.__TILE__L1-1.__TILE__L2-1",
+    "pragma_dict": {
+      "__PARA__L0": 1,
+      "__PARA__L1": 1,
+      "__PARA__L2": 1,
+      "__PARA__L3": 58,
+      "__PARA__L4": 58,
+      "__PARA__L5": 58,
+      "__PARA__L6": 58,
+      "__PIPE__L0": "off",
+      "__PIPE__L1": "off",
+      "__PIPE__L2": "off",
+      "__TILE__L0": 1,
+      "__TILE__L1": 1,
+      "__TILE__L2": 1
+    },
+    "origin_tag": "llm:S2",
+    "pg_rank": 8,
+    "pg_pred_perf": 53335365.45713989
+  },
+  {
+    "kernel": "adi",
+    "canonical_key": "__PARA__L0-1.__PARA__L1-1.__PARA__L2-1.__PARA__L3-58.__PARA__L4-1.__PARA__L5-1.__PARA__L6-1.__PIPE__L0-off.__PIPE__L1-NA.__PIPE__L2-off.__TILE__L0-1.__TILE__L1-1.__TILE__L2-1",
+    "pragma_dict": {
+      "__PARA__L0": 1,
+      "__PARA__L1": 1,
+      "__PARA__L2": 1,
+      "__PARA__L3": 58,
+      "__PARA__L4": 1,
+      "__PARA__L5": 1,
+      "__PARA__L6": 1,
+      "__PIPE__L0": "off",
+      "__PIPE__L1": "NA",
+      "__PIPE__L2": "off",
+      "__TILE__L0": 1,
+      "__TILE__L1": 1,
+      "__TILE__L2": 1
+    },
+    "origin_tag": "llm:S2",
+    "pg_rank": 9,
+    "pg_pred_perf": 42229373.14604195
+  },
+  {
+    "kernel": "adi",
+    "canonical_key": "__PARA__L0-1.__PARA__L1-1.__PARA__L2-1.__PARA__L3-1.__PARA__L4-1.__PARA__L5-1.__PARA__L6-1.__PIPE__L0-off.__PIPE__L1-flatten.__PIPE__L2-off.__TILE__L0-1.__TILE__L1-1.__TILE__L2-1",
+    "pragma_dict": {
+      "__PARA__L0": 1,
+      "__PARA__L1": 1,
+      "__PARA__L2": 1,
+      "__PARA__L3": 1,
+      "__PARA__L4": 1,
+      "__PARA__L5": 1,
+      "__PARA__L6": 1,
+      "__PIPE__L0": "off",
+      "__PIPE__L1": "flatten",
+      "__PIPE__L2": "off",
+      "__TILE__L0": 1,
+      "__TILE__L1": 1,
+      "__TILE__L2": 1
+    },
+    "origin_tag": "llm:S4",
+    "pg_rank": 10,
+    "pg_pred_perf": 23510274.564002164
+  },
+  {
+    "kernel": "fdtd-2d",
+    "canonical_key": "__PARA__L0-1.__PARA__L0_0-1.__PARA__L0_1-1.__PARA__L0_1_0-8.__PARA__L0_2-1.__PARA__L0_2_0-1.__PARA__L0_3-1.__PARA__L0_3_0-1.__PIPE__L0-off.__PIPE__L0_1-off.__PIPE__L0_2-flatten.__PIPE__L0_3-off.__TILE__L0-1.__TILE__L0_1-1.__TILE__L0_2-1.__TILE__L0_3-1",
+    "pragma_dict": {
+      "__PARA__L0": 1,
+      "__PARA__L0_0": 1,
+      "__PARA__L0_1": 1,
+      "__PARA__L0_1_0": 8,
+      "__PARA__L0_2": 1,
+      "__PARA__L0_2_0": 1,
+      "__PARA__L0_3": 1,
+      "__PARA__L0_3_0": 1,
+      "__PIPE__L0": "off",
+      "__PIPE__L0_1": "off",
+      "__PIPE__L0_2": "flatten",
+      "__PIPE__L0_3": "off",
+      "__TILE__L0": 1,
+      "__TILE__L0_1": 1,
+      "__TILE__L0_2": 1,
+      "__TILE__L0_3": 1
+    },
+    "origin_tag": "pool:blind",
+    "pg_rank": 1,
+    "pg_pred_perf": 69810.04220793782
+  },
+  {
+    "kernel": "fdtd-2d",
+    "canonical_key": "__PARA__L0-1.__PARA__L0_0-1.__PARA__L0_1-1.__PARA__L0_1_0-20.__PARA__L0_2-1.__PARA__L0_2_0-1.__PARA__L0_3-1.__PARA__L0_3_0-16.__PIPE__L0-off.__PIPE__L0_1-off.__PIPE__L0_2-flatten.__PIPE__L0_3-off.__TILE__L0-1.__TILE__L0_1-1.__TILE__L0_2-1.__TILE__L0_3-1",
+    "pragma_dict": {
+      "__PARA__L0": 1,
+      "__PARA__L0_0": 1,
+      "__PARA__L0_1": 1,
+      "__PARA__L0_1_0": 20,
+      "__PARA__L0_2": 1,
+      "__PARA__L0_2_0": 1,
+      "__PARA__L0_3": 1,
+      "__PARA__L0_3_0": 16,
+      "__PIPE__L0": "off",
+      "__PIPE__L0_1": "off",
+      "__PIPE__L0_2": "flatten",
+      "__PIPE__L0_3": "off",
+      "__TILE__L0": 1,
+      "__TILE__L0_1": 1,
+      "__TILE__L0_2": 1,
+      "__TILE__L0_3": 1
+    },
+    "origin_tag": "pool:blind",
+    "pg_rank": 2,
+    "pg_pred_perf": 52731.3826377892
+  },
+  {
+    "kernel": "fdtd-2d",
+    "canonical_key": "__PARA__L0-1.__PARA__L0_0-1.__PARA__L0_1-1.__PARA__L0_1_0-10.__PARA__L0_2-1.__PARA__L0_2_0-1.__PARA__L0_3-1.__PARA__L0_3_0-1.__PIPE__L0-off.__PIPE__L0_1-off.__PIPE__L0_2-off.__PIPE__L0_3-flatten.__TILE__L0-1.__TILE__L0_1-1.__TILE__L0_2-1.__TILE__L0_3-1",
+    "pragma_dict": {
+      "__PARA__L0": 1,
+      "__PARA__L0_0": 1,
+      "__PARA__L0_1": 1,
+      "__PARA__L0_1_0": 10,
+      "__PARA__L0_2": 1,
+      "__PARA__L0_2_0": 1,
+      "__PARA__L0_3": 1,
+      "__PARA__L0_3_0": 1,
+      "__PIPE__L0": "off",
+      "__PIPE__L0_1": "off",
+      "__PIPE__L0_2": "off",
+      "__PIPE__L0_3": "flatten",
+      "__TILE__L0": 1,
+      "__TILE__L0_1": 1,
+      "__TILE__L0_2": 1,
+      "__TILE__L0_3": 1
+    },
+    "origin_tag": "pool:blind",
+    "pg_rank": 3,
+    "pg_pred_perf": 107862.07881814342
+  },
+  {
+    "kernel": "fdtd-2d",
+    "canonical_key": "__PARA__L0-1.__PARA__L0_0-1.__PARA__L0_1-1.__PARA__L0_1_0-8.__PARA__L0_2-1.__PARA__L0_2_0-1.__PARA__L0_3-1.__PARA__L0_3_0-1.__PIPE__L0-off.__PIPE__L0_1-off.__PIPE__L0_2-off.__PIPE__L0_3-flatten.__TILE__L0-1.__TILE__L0_1-1.__TILE__L0_2-1.__TILE__L0_3-1",
+    "pragma_dict": {
+      "__PARA__L0": 1,
+      "__PARA__L0_0": 1,
+      "__PARA__L0_1": 1,
+      "__PARA__L0_1_0": 8,
+      "__PARA__L0_2": 1,
+      "__PARA__L0_2_0": 1,
+      "__PARA__L0_3": 1,
+      "__PARA__L0_3_0": 1,
+      "__PIPE__L0": "off",
+      "__PIPE__L0_1": "off",
+      "__PIPE__L0_2": "off",
+      "__PIPE__L0_3": "flatten",
+      "__TILE__L0": 1,
+      "__TILE__L0_1": 1,
+      "__TILE__L0_2": 1,
+      "__TILE__L0_3": 1
+    },
+    "origin_tag": "pool:blind",
+    "pg_rank": 4,
+    "pg_pred_perf": 112845.13358085946
+  },
+  {
+    "kernel": "fdtd-2d",
+    "canonical_key": "__PARA__L0-1.__PARA__L0_0-1.__PARA__L0_1-1.__PARA__L0_1_0-5.__PARA__L0_2-1.__PARA__L0_2_0-1.__PARA__L0_3-1.__PARA__L0_3_0-1.__PIPE__L0-off.__PIPE__L0_1-off.__PIPE__L0_2-flatten.__PIPE__L0_3-off.__TILE__L0-1.__TILE__L0_1-1.__TILE__L0_2-1.__TILE__L0_3-1",
+    "pragma_dict": {
+      "__PARA__L0": 1,
+      "__PARA__L0_0": 1,
+      "__PARA__L0_1": 1,
+      "__PARA__L0_1_0": 5,
+      "__PARA__L0_2": 1,
+      "__PARA__L0_2_0": 1,
+      "__PARA__L0_3": 1,
+      "__PARA__L0_3_0": 1,
+      "__PIPE__L0": "off",
+      "__PIPE__L0_1": "off",
+      "__PIPE__L0_2": "flatten",
+      "__PIPE__L0_3": "off",
+      "__TILE__L0": 1,
+      "__TILE__L0_1": 1,
+      "__TILE__L0_2": 1,
+      "__TILE__L0_3": 1
+    },
+    "origin_tag": "pool:blind",
+    "pg_rank": 5,
+    "pg_pred_perf": 127713.34027069672
+  },
+  {
+    "kernel": "fdtd-2d",
+    "canonical_key": "__PARA__L0-1.__PARA__L0_0-1.__PARA__L0_1-1.__PARA__L0_1_0-1.__PARA__L0_2-1.__PARA__L0_2_0-1.__PARA__L0_3-1.__PARA__L0_3_0-1.__PIPE__L0-off.__PIPE__L0_1-flatten.__PIPE__L0_2-off.__PIPE__L0_3-off.__TILE__L0-1.__TILE__L0_1-1.__TILE__L0_2-1.__TILE__L0_3-1",
+    "pragma_dict": {
+      "__PARA__L0": 1,
+      "__PARA__L0_0": 1,
+      "__PARA__L0_1": 1,
+      "__PARA__L0_1_0": 1,
+      "__PARA__L0_2": 1,
+      "__PARA__L0_2_0": 1,
+      "__PARA__L0_3": 1,
+      "__PARA__L0_3_0": 1,
+      "__PIPE__L0": "off",
+      "__PIPE__L0_1": "flatten",
+      "__PIPE__L0_2": "off",
+      "__PIPE__L0_3": "off",
+      "__TILE__L0": 1,
+      "__TILE__L0_1": 1,
+      "__TILE__L0_2": 1,
+      "__TILE__L0_3": 1
+    },
+    "origin_tag": "llm:S3",
+    "pg_rank": 6,
+    "pg_pred_perf": 697537.6215348026
+  },
+  {
+    "kernel": "fdtd-2d",
+    "canonical_key": "__PARA__L0-1.__PARA__L0_0-1.__PARA__L0_1-1.__PARA__L0_1_0-1.__PARA__L0_2-1.__PARA__L0_2_0-1.__PARA__L0_3-1.__PARA__L0_3_0-1.__PIPE__L0-off.__PIPE__L0_1-off.__PIPE__L0_2-flatten.__PIPE__L0_3-off.__TILE__L0-1.__TILE__L0_1-1.__TILE__L0_2-1.__TILE__L0_3-1",
+    "pragma_dict": {
+      "__PARA__L0": 1,
+      "__PARA__L0_0": 1,
+      "__PARA__L0_1": 1,
+      "__PARA__L0_1_0": 1,
+      "__PARA__L0_2": 1,
+      "__PARA__L0_2_0": 1,
+      "__PARA__L0_3": 1,
+      "__PARA__L0_3_0": 1,
+      "__PIPE__L0": "off",
+      "__PIPE__L0_1": "off",
+      "__PIPE__L0_2": "flatten",
+      "__PIPE__L0_3": "off",
+      "__TILE__L0": 1,
+      "__TILE__L0_1": 1,
+      "__TILE__L0_2": 1,
+      "__TILE__L0_3": 1
+    },
+    "origin_tag": "llm:S3",
+    "pg_rank": 7,
+    "pg_pred_perf": 506516.98419522075
+  },
+  {
+    "kernel": "fdtd-2d",
+    "canonical_key": "__PARA__L0-2.__PARA__L0_0-1.__PARA__L0_1-1.__PARA__L0_1_0-1.__PARA__L0_2-1.__PARA__L0_2_0-1.__PARA__L0_3-1.__PARA__L0_3_0-1.__PIPE__L0-off.__PIPE__L0_1-off.__PIPE__L0_2-off.__PIPE__L0_3-off.__TILE__L0-1.__TILE__L0_1-1.__TILE__L0_2-1.__TILE__L0_3-1",
+    "pragma_dict": {
+      "__PARA__L0": 2,
+      "__PARA__L0_0": 1,
+      "__PARA__L0_1": 1,
+      "__PARA__L0_1_0": 1,
+      "__PARA__L0_2": 1,
+      "__PARA__L0_2_0": 1,
+      "__PARA__L0_3": 1,
+      "__PARA__L0_3_0": 1,
+      "__PIPE__L0": "off",
+      "__PIPE__L0_1": "off",
+      "__PIPE__L0_2": "off",
+      "__PIPE__L0_3": "off",
+      "__TILE__L0": 1,
+      "__TILE__L0_1": 1,
+      "__TILE__L0_2": 1,
+      "__TILE__L0_3": 1
+    },
+    "origin_tag": "llm:S4",
+    "pg_rank": 8,
+    "pg_pred_perf": 753514.5631954886
+  },
+  {
+    "kernel": "fdtd-2d",
+    "canonical_key": "__PARA__L0-1.__PARA__L0_0-1.__PARA__L0_1-1.__PARA__L0_1_0-2.__PARA__L0_2-1.__PARA__L0_2_0-1.__PARA__L0_3-1.__PARA__L0_3_0-1.__PIPE__L0-off.__PIPE__L0_1-off.__PIPE__L0_2-off.__PIPE__L0_3-off.__TILE__L0-1.__TILE__L0_1-1.__TILE__L0_2-1.__TILE__L0_3-1",
+    "pragma_dict": {
+      "__PARA__L0": 1,
+      "__PARA__L0_0": 1,
+      "__PARA__L0_1": 1,
+      "__PARA__L0_1_0": 2,
+      "__PARA__L0_2": 1,
+      "__PARA__L0_2_0": 1,
+      "__PARA__L0_3": 1,
+      "__PARA__L0_3_0": 1,
+      "__PIPE__L0": "off",
+      "__PIPE__L0_1": "off",
+      "__PIPE__L0_2": "off",
+      "__PIPE__L0_3": "off",
+      "__TILE__L0": 1,
+      "__TILE__L0_1": 1,
+      "__TILE__L0_2": 1,
+      "__TILE__L0_3": 1
+    },
+    "origin_tag": "llm:S3",
+    "pg_rank": 9,
+    "pg_pred_perf": 752876.766208643
+  },
+  {
+    "kernel": "fdtd-2d",
+    "canonical_key": "__PARA__L0-1.__PARA__L0_0-2.__PARA__L0_1-2.__PARA__L0_1_0-1.__PARA__L0_2-2.__PARA__L0_2_0-1.__PARA__L0_3-2.__PARA__L0_3_0-1.__PIPE__L0-off.__PIPE__L0_1-off.__PIPE__L0_2-off.__PIPE__L0_3-off.__TILE__L0-1.__TILE__L0_1-1.__TILE__L0_2-1.__TILE__L0_3-1",
+    "pragma_dict": {
+      "__PARA__L0": 1,
+      "__PARA__L0_0": 2,
+      "__PARA__L0_1": 2,
+      "__PARA__L0_1_0": 1,
+      "__PARA__L0_2": 2,
+      "__PARA__L0_2_0": 1,
+      "__PARA__L0_3": 2,
+      "__PARA__L0_3_0": 1,
+      "__PIPE__L0": "off",
+      "__PIPE__L0_1": "off",
+      "__PIPE__L0_2": "off",
+      "__PIPE__L0_3": "off",
+      "__TILE__L0": 1,
+      "__TILE__L0_1": 1,
+      "__TILE__L0_2": 1,
+      "__TILE__L0_3": 1
+    },
+    "origin_tag": "llm:S2",
+    "pg_rank": 10,
+    "pg_pred_perf": null
+  },
+  {
+    "kernel": "2mm",
+    "canonical_key": "__PARA__L0-8.__PARA__L1-1.__PARA__L2-1.__PARA__L3-2.__PARA__L4-1.__PARA__L5-1.__PIPE__L0-off.__PIPE__L1-off.__PIPE__L2-flatten.__PIPE__L3-flatten.__TILE__L0-1.__TILE__L1-1.__TILE__L2-1.__TILE__L3-1",
+    "pragma_dict": {
+      "__PARA__L0": 8,
+      "__PARA__L1": 1,
+      "__PARA__L2": 1,
+      "__PARA__L3": 2,
+      "__PARA__L4": 1,
+      "__PARA__L5": 1,
+      "__PIPE__L0": "off",
+      "__PIPE__L1": "off",
+      "__PIPE__L2": "flatten",
+      "__PIPE__L3": "flatten",
+      "__TILE__L0": 1,
+      "__TILE__L1": 1,
+      "__TILE__L2": 1,
+      "__TILE__L3": 1
+    },
+    "origin_tag": "pool:near",
+    "pg_rank": 1,
+    "pg_pred_perf": 4540.817987845244
+  },
+  {
+    "kernel": "2mm",
+    "canonical_key": "__PARA__L0-16.__PARA__L1-1.__PARA__L2-1.__PARA__L3-4.__PARA__L4-1.__PARA__L5-1.__PIPE__L0-off.__PIPE__L1-off.__PIPE__L2-flatten.__PIPE__L3-flatten.__TILE__L0-1.__TILE__L1-1.__TILE__L2-1.__TILE__L3-1",
+    "pragma_dict": {
+      "__PARA__L0": 16,
+      "__PARA__L1": 1,
+      "__PARA__L2": 1,
+      "__PARA__L3": 4,
+      "__PARA__L4": 1,
+      "__PARA__L5": 1,
+      "__PIPE__L0": "off",
+      "__PIPE__L1": "off",
+      "__PIPE__L2": "flatten",
+      "__PIPE__L3": "flatten",
+      "__TILE__L0": 1,
+      "__TILE__L1": 1,
+      "__TILE__L2": 1,
+      "__TILE__L3": 1
+    },
+    "origin_tag": "pool:near",
+    "pg_rank": 2,
+    "pg_pred_perf": 4591.830236693963
+  },
+  {
+    "kernel": "2mm",
+    "canonical_key": "__PARA__L0-4.__PARA__L1-1.__PARA__L2-1.__PARA__L3-4.__PARA__L4-1.__PARA__L5-1.__PIPE__L0-off.__PIPE__L1-off.__PIPE__L2-flatten.__PIPE__L3-flatten.__TILE__L0-1.__TILE__L1-1.__TILE__L2-1.__TILE__L3-1",
+    "pragma_dict": {
+      "__PARA__L0": 4,
+      "__PARA__L1": 1,
+      "__PARA__L2": 1,
+      "__PARA__L3": 4,
+      "__PARA__L4": 1,
+      "__PARA__L5": 1,
+      "__PIPE__L0": "off",
+      "__PIPE__L1": "off",
+      "__PIPE__L2": "flatten",
+      "__PIPE__L3": "flatten",
+      "__TILE__L0": 1,
+      "__TILE__L1": 1,
+      "__TILE__L2": 1,
+      "__TILE__L3": 1
+    },
+    "origin_tag": "pool:blind",
+    "pg_rank": 3,
+    "pg_pred_perf": 4648.209477389934
+  },
+  {
+    "kernel": "2mm",
+    "canonical_key": "__PARA__L0-4.__PARA__L1-1.__PARA__L2-1.__PARA__L3-2.__PARA__L4-1.__PARA__L5-1.__PIPE__L0-off.__PIPE__L1-off.__PIPE__L2-flatten.__PIPE__L3-flatten.__TILE__L0-1.__TILE__L1-1.__TILE__L2-1.__TILE__L3-1",
+    "pragma_dict": {
+      "__PARA__L0": 4,
+      "__PARA__L1": 1,
+      "__PARA__L2": 1,
+      "__PARA__L3": 2,
+      "__PARA__L4": 1,
+      "__PARA__L5": 1,
+      "__PIPE__L0": "off",
+      "__PIPE__L1": "off",
+      "__PIPE__L2": "flatten",
+      "__PIPE__L3": "flatten",
+      "__TILE__L0": 1,
+      "__TILE__L1": 1,
+      "__TILE__L2": 1,
+      "__TILE__L3": 1
+    },
+    "origin_tag": "pool:blind",
+    "pg_rank": 4,
+    "pg_pred_perf": 4821.413589838739
+  },
+  {
+    "kernel": "2mm",
+    "canonical_key": "__PARA__L0-1.__PARA__L1-1.__PARA__L2-1.__PARA__L3-2.__PARA__L4-1.__PARA__L5-1.__PIPE__L0-off.__PIPE__L1-NA.__PIPE__L2-flatten.__PIPE__L3-flatten.__TILE__L0-1.__TILE__L1-1.__TILE__L2-1.__TILE__L3-1",
+    "pragma_dict": {
+      "__PARA__L0": 1,
+      "__PARA__L1": 1,
+      "__PARA__L2": 1,
+      "__PARA__L3": 2,
+      "__PARA__L4": 1,
+      "__PARA__L5": 1,
+      "__PIPE__L0": "off",
+      "__PIPE__L1": "NA",
+      "__PIPE__L2": "flatten",
+      "__PIPE__L3": "flatten",
+      "__TILE__L0": 1,
+      "__TILE__L1": 1,
+      "__TILE__L2": 1,
+      "__TILE__L3": 1
+    },
+    "origin_tag": "pool:blind",
+    "pg_rank": 5,
+    "pg_pred_perf": 6057.164664173851
+  },
+  {
+    "kernel": "2mm",
+    "canonical_key": "__PARA__L0-1.__PARA__L1-1.__PARA__L2-1.__PARA__L3-1.__PARA__L4-1.__PARA__L5-1.__PIPE__L0-flatten.__PIPE__L1-flatten.__PIPE__L2-off.__PIPE__L3-off.__TILE__L0-1.__TILE__L1-1.__TILE__L2-1.__TILE__L3-1",
+    "pragma_dict": {
+      "__PARA__L0": 1,
+      "__PARA__L1": 1,
+      "__PARA__L2": 1,
+      "__PARA__L3": 1,
+      "__PARA__L4": 1,
+      "__PARA__L5": 1,
+      "__PIPE__L0": "flatten",
+      "__PIPE__L1": "flatten",
+      "__PIPE__L2": "off",
+      "__PIPE__L3": "off",
+      "__TILE__L0": 1,
+      "__TILE__L1": 1,
+      "__TILE__L2": 1,
+      "__TILE__L3": 1
+    },
+    "origin_tag": "llm:S2",
+    "pg_rank": 6,
+    "pg_pred_perf": 1733884.273398837
+  },
+  {
+    "kernel": "2mm",
+    "canonical_key": "__PARA__L0-1.__PARA__L1-1.__PARA__L2-1.__PARA__L3-1.__PARA__L4-1.__PARA__L5-1.__PIPE__L0-flatten.__PIPE__L1-off.__PIPE__L2-off.__PIPE__L3-flatten.__TILE__L0-1.__TILE__L1-1.__TILE__L2-1.__TILE__L3-1",
+    "pragma_dict": {
+      "__PARA__L0": 1,
+      "__PARA__L1": 1,
+      "__PARA__L2": 1,
+      "__PARA__L3": 1,
+      "__PARA__L4": 1,
+      "__PARA__L5": 1,
+      "__PIPE__L0": "flatten",
+      "__PIPE__L1": "off",
+      "__PIPE__L2": "off",
+      "__PIPE__L3": "flatten",
+      "__TILE__L0": 1,
+      "__TILE__L1": 1,
+      "__TILE__L2": 1,
+      "__TILE__L3": 1
+    },
+    "origin_tag": "llm:S2",
+    "pg_rank": 7,
+    "pg_pred_perf": 1562524.970834079
+  },
+  {
+    "kernel": "2mm",
+    "canonical_key": "__PARA__L0-1.__PARA__L1-1.__PARA__L2-1.__PARA__L3-80.__PARA__L4-1.__PARA__L5-1.__PIPE__L0-flatten.__PIPE__L1-off.__PIPE__L2-off.__PIPE__L3-off.__TILE__L0-1.__TILE__L1-1.__TILE__L2-1.__TILE__L3-1",
+    "pragma_dict": {
+      "__PARA__L0": 1,
+      "__PARA__L1": 1,
+      "__PARA__L2": 1,
+      "__PARA__L3": 80,
+      "__PARA__L4": 1,
+      "__PARA__L5": 1,
+      "__PIPE__L0": "flatten",
+      "__PIPE__L1": "off",
+      "__PIPE__L2": "off",
+      "__PIPE__L3": "off",
+      "__TILE__L0": 1,
+      "__TILE__L1": 1,
+      "__TILE__L2": 1,
+      "__TILE__L3": 1
+    },
+    "origin_tag": "llm:S1",
+    "pg_rank": 8,
+    "pg_pred_perf": 2176591.4272856214
+  },
+  {
+    "kernel": "2mm",
+    "canonical_key": "__PARA__L0-1.__PARA__L1-1.__PARA__L2-1.__PARA__L3-1.__PARA__L4-1.__PARA__L5-50.__PIPE__L0-flatten.__PIPE__L1-off.__PIPE__L2-off.__PIPE__L3-off.__TILE__L0-1.__TILE__L1-1.__TILE__L2-1.__TILE__L3-1",
+    "pragma_dict": {
+      "__PARA__L0": 1,
+      "__PARA__L1": 1,
+      "__PARA__L2": 1,
+      "__PARA__L3": 1,
+      "__PARA__L4": 1,
+      "__PARA__L5": 50,
+      "__PIPE__L0": "flatten",
+      "__PIPE__L1": "off",
+      "__PIPE__L2": "off",
+      "__PIPE__L3": "off",
+      "__TILE__L0": 1,
+      "__TILE__L1": 1,
+      "__TILE__L2": 1,
+      "__TILE__L3": 1
+    },
+    "origin_tag": "llm:S1",
+    "pg_rank": 9,
+    "pg_pred_perf": 1254054.1704588898
+  },
+  {
+    "kernel": "2mm",
+    "canonical_key": "__PARA__L0-20.__PARA__L1-1.__PARA__L2-1.__PARA__L3-2.__PARA__L4-1.__PARA__L5-1.__PIPE__L0-off.__PIPE__L1-off.__PIPE__L2-flatten.__PIPE__L3-flatten.__TILE__L0-1.__TILE__L1-1.__TILE__L2-1.__TILE__L3-1",
+    "pragma_dict": {
+      "__PARA__L0": 20,
+      "__PARA__L1": 1,
+      "__PARA__L2": 1,
+      "__PARA__L3": 2,
+      "__PARA__L4": 1,
+      "__PARA__L5": 1,
+      "__PIPE__L0": "off",
+      "__PIPE__L1": "off",
+      "__PIPE__L2": "flatten",
+      "__PIPE__L3": "flatten",
+      "__TILE__L0": 1,
+      "__TILE__L1": 1,
+      "__TILE__L2": 1,
+      "__TILE__L3": 1
+    },
+    "origin_tag": "llm:S1",
+    "pg_rank": 10,
+    "pg_pred_perf": 4181.897694274163
+  },
+  {
+    "kernel": "gemver",
+    "canonical_key": "__PARA__L0-1.__PARA__L1-15.__PARA__L2-1.__PARA__L3-1.__PARA__L4-1.__PARA__L5-1.__PARA__L6-1.__PIPE__L0-off.__PIPE__L1-off.__PIPE__L3-flatten.__TILE__L0-1.__TILE__L1-1.__TILE__L3-1",
+    "pragma_dict": {
+      "__PARA__L0": 1,
+      "__PARA__L1": 15,
+      "__PARA__L2": 1,
+      "__PARA__L3": 1,
+      "__PARA__L4": 1,
+      "__PARA__L5": 1,
+      "__PARA__L6": 1,
+      "__PIPE__L0": "off",
+      "__PIPE__L1": "off",
+      "__PIPE__L3": "flatten",
+      "__TILE__L0": 1,
+      "__TILE__L1": 1,
+      "__TILE__L3": 1
+    },
+    "origin_tag": "pool:near",
+    "pg_rank": 1,
+    "pg_pred_perf": 36308.27447036906
+  },
+  {
+    "kernel": "gemver",
+    "canonical_key": "__PARA__L0-16.__PARA__L1-16.__PARA__L2-1.__PARA__L3-1.__PARA__L4-1.__PARA__L5-1.__PARA__L6-1.__PIPE__L0-off.__PIPE__L1-off.__PIPE__L3-off.__TILE__L0-1.__TILE__L1-1.__TILE__L3-1",
+    "pragma_dict": {
+      "__PARA__L0": 16,
+      "__PARA__L1": 16,
+      "__PARA__L2": 1,
+      "__PARA__L3": 1,
+      "__PARA__L4": 1,
+      "__PARA__L5": 1,
+      "__PARA__L6": 1,
+      "__PIPE__L0": "off",
+      "__PIPE__L1": "off",
+      "__PIPE__L3": "off",
+      "__TILE__L0": 1,
+      "__TILE__L1": 1,
+      "__TILE__L3": 1
+    },
+    "origin_tag": "pool:near",
+    "pg_rank": 2,
+    "pg_pred_perf": 59144.401865373075
+  },
+  {
+    "kernel": "gemver",
+    "canonical_key": "__PARA__L0-1.__PARA__L1-8.__PARA__L2-1.__PARA__L3-10.__PARA__L4-1.__PARA__L5-1.__PARA__L6-1.__PIPE__L0-off.__PIPE__L1-off.__PIPE__L3-off.__TILE__L0-1.__TILE__L1-1.__TILE__L3-1",
+    "pragma_dict": {
+      "__PARA__L0": 1,
+      "__PARA__L1": 8,
+      "__PARA__L2": 1,
+      "__PARA__L3": 10,
+      "__PARA__L4": 1,
+      "__PARA__L5": 1,
+      "__PARA__L6": 1,
+      "__PIPE__L0": "off",
+      "__PIPE__L1": "off",
+      "__PIPE__L3": "off",
+      "__TILE__L0": 1,
+      "__TILE__L1": 1,
+      "__TILE__L3": 1
+    },
+    "origin_tag": "pool:near",
+    "pg_rank": 3,
+    "pg_pred_perf": 75588.9293835349
+  },
+  {
+    "kernel": "gemver",
+    "canonical_key": "__PARA__L0-1.__PARA__L1-24.__PARA__L2-1.__PARA__L3-1.__PARA__L4-1.__PARA__L5-1.__PARA__L6-1.__PIPE__L0-flatten.__PIPE__L1-flatten.__PIPE__L3-flatten.__TILE__L0-1.__TILE__L1-1.__TILE__L3-1",
+    "pragma_dict": {
+      "__PARA__L0": 1,
+      "__PARA__L1": 24,
+      "__PARA__L2": 1,
+      "__PARA__L3": 1,
+      "__PARA__L4": 1,
+      "__PARA__L5": 1,
+      "__PARA__L6": 1,
+      "__PIPE__L0": "flatten",
+      "__PIPE__L1": "flatten",
+      "__PIPE__L3": "flatten",
+      "__TILE__L0": 1,
+      "__TILE__L1": 1,
+      "__TILE__L3": 1
+    },
+    "origin_tag": "llm:S1",
+    "pg_rank": 4,
+    "pg_pred_perf": 23759.568989350755
+  },
+  {
+    "kernel": "gemver",
+    "canonical_key": "__PARA__L0-1.__PARA__L1-16.__PARA__L2-1.__PARA__L3-1.__PARA__L4-1.__PARA__L5-1.__PARA__L6-1.__PIPE__L0-off.__PIPE__L1-off.__PIPE__L3-flatten.__TILE__L0-1.__TILE__L1-1.__TILE__L3-1",
+    "pragma_dict": {
+      "__PARA__L0": 1,
+      "__PARA__L1": 16,
+      "__PARA__L2": 1,
+      "__PARA__L3": 1,
+      "__PARA__L4": 1,
+      "__PARA__L5": 1,
+      "__PARA__L6": 1,
+      "__PIPE__L0": "off",
+      "__PIPE__L1": "off",
+      "__PIPE__L3": "flatten",
+      "__TILE__L0": 1,
+      "__TILE__L1": 1,
+      "__TILE__L3": 1
+    },
+    "origin_tag": "pool:near",
+    "pg_rank": 5,
+    "pg_pred_perf": 36662.76194404438
+  },
+  {
+    "kernel": "gemver",
+    "canonical_key": "__PARA__L0-1.__PARA__L1-12.__PARA__L2-1.__PARA__L3-1.__PARA__L4-1.__PARA__L5-1.__PARA__L6-1.__PIPE__L0-off.__PIPE__L1-off.__PIPE__L3-flatten.__TILE__L0-1.__TILE__L1-1.__TILE__L3-1",
+    "pragma_dict": {
+      "__PARA__L0": 1,
+      "__PARA__L1": 12,
+      "__PARA__L2": 1,
+      "__PARA__L3": 1,
+      "__PARA__L4": 1,
+      "__PARA__L5": 1,
+      "__PARA__L6": 1,
+      "__PIPE__L0": "off",
+      "__PIPE__L1": "off",
+      "__PIPE__L3": "flatten",
+      "__TILE__L0": 1,
+      "__TILE__L1": 1,
+      "__TILE__L3": 1
+    },
+    "origin_tag": "pool:near",
+    "pg_rank": 6,
+    "pg_pred_perf": 37574.72627194473
+  },
+  {
+    "kernel": "gemver",
+    "canonical_key": "__PARA__L0-1.__PARA__L1-30.__PARA__L2-1.__PARA__L3-1.__PARA__L4-1.__PARA__L5-1.__PARA__L6-1.__PIPE__L0-flatten.__PIPE__L1-flatten.__PIPE__L3-flatten.__TILE__L0-1.__TILE__L1-1.__TILE__L3-1",
+    "pragma_dict": {
+      "__PARA__L0": 1,
+      "__PARA__L1": 30,
+      "__PARA__L2": 1,
+      "__PARA__L3": 1,
+      "__PARA__L4": 1,
+      "__PARA__L5": 1,
+      "__PARA__L6": 1,
+      "__PIPE__L0": "flatten",
+      "__PIPE__L1": "flatten",
+      "__PIPE__L3": "flatten",
+      "__TILE__L0": 1,
+      "__TILE__L1": 1,
+      "__TILE__L3": 1
+    },
+    "origin_tag": "llm:S1",
+    "pg_rank": 7,
+    "pg_pred_perf": 39443.63001936886
+  },
+  {
+    "kernel": "gemver",
+    "canonical_key": "__PARA__L0-1.__PARA__L1-32.__PARA__L2-1.__PARA__L3-1.__PARA__L4-1.__PARA__L5-1.__PARA__L6-1.__PIPE__L0-flatten.__PIPE__L1-flatten.__PIPE__L3-flatten.__TILE__L0-1.__TILE__L1-1.__TILE__L3-1",
+    "pragma_dict": {
+      "__PARA__L0": 1,
+      "__PARA__L1": 32,
+      "__PARA__L2": 1,
+      "__PARA__L3": 1,
+      "__PARA__L4": 1,
+      "__PARA__L5": 1,
+      "__PARA__L6": 1,
+      "__PIPE__L0": "flatten",
+      "__PIPE__L1": "flatten",
+      "__PIPE__L3": "flatten",
+      "__TILE__L0": 1,
+      "__TILE__L1": 1,
+      "__TILE__L3": 1
+    },
+    "origin_tag": "llm:S1",
+    "pg_rank": 8,
+    "pg_pred_perf": 50082.222756457355
+  },
+  {
+    "kernel": "gemver",
+    "canonical_key": "__PARA__L0-1.__PARA__L1-20.__PARA__L2-1.__PARA__L3-8.__PARA__L4-1.__PARA__L5-1.__PARA__L6-1.__PIPE__L0-flatten.__PIPE__L1-flatten.__PIPE__L3-flatten.__TILE__L0-1.__TILE__L1-1.__TILE__L3-1",
+    "pragma_dict": {
+      "__PARA__L0": 1,
+      "__PARA__L1": 20,
+      "__PARA__L2": 1,
+      "__PARA__L3": 8,
+      "__PARA__L4": 1,
+      "__PARA__L5": 1,
+      "__PARA__L6": 1,
+      "__PIPE__L0": "flatten",
+      "__PIPE__L1": "flatten",
+      "__PIPE__L3": "flatten",
+      "__TILE__L0": 1,
+      "__TILE__L1": 1,
+      "__TILE__L3": 1
+    },
+    "origin_tag": "llm:S4",
+    "pg_rank": 9,
+    "pg_pred_perf": null
+  },
+  {
+    "kernel": "jacobi-2d",
+    "canonical_key": "__PARA__L0-1.__PARA__L1-1.__PARA__L2-1.__PARA__L3-88.__PARA__L4-88.__PIPE__L0-off.__PIPE__L1-NA.__PIPE__L2-NA.__TILE__L0-40.__TILE__L1-1.__TILE__L2-1",
+    "pragma_dict": {
+      "__PARA__L0": 1,
+      "__PARA__L1": 1,
+      "__PARA__L2": 1,
+      "__PARA__L3": 88,
+      "__PARA__L4": 88,
+      "__PIPE__L0": "off",
+      "__PIPE__L1": "NA",
+      "__PIPE__L2": "NA",
+      "__TILE__L0": 40,
+      "__TILE__L1": 1,
+      "__TILE__L2": 1
+    },
+    "origin_tag": "pool:near",
+    "pg_rank": 1,
+    "pg_pred_perf": 175825.02970146964
+  },
+  {
+    "kernel": "jacobi-2d",
+    "canonical_key": "__PARA__L0-1.__PARA__L1-1.__PARA__L2-1.__PARA__L3-88.__PARA__L4-88.__PIPE__L0-off.__PIPE__L1-off.__PIPE__L2-NA.__TILE__L0-40.__TILE__L1-1.__TILE__L2-1",
+    "pragma_dict": {
+      "__PARA__L0": 1,
+      "__PARA__L1": 1,
+      "__PARA__L2": 1,
+      "__PARA__L3": 88,
+      "__PARA__L4": 88,
+      "__PIPE__L0": "off",
+      "__PIPE__L1": "off",
+      "__PIPE__L2": "NA",
+      "__TILE__L0": 40,
+      "__TILE__L1": 1,
+      "__TILE__L2": 1
+    },
+    "origin_tag": "pool:near",
+    "pg_rank": 2,
+    "pg_pred_perf": 190937.16987392283
+  },
+  {
+    "kernel": "jacobi-2d",
+    "canonical_key": "__PARA__L0-1.__PARA__L1-1.__PARA__L2-2.__PARA__L3-1.__PARA__L4-88.__PIPE__L0-off.__PIPE__L1-off.__PIPE__L2-off.__TILE__L0-1.__TILE__L1-88.__TILE__L2-1",
+    "pragma_dict": {
+      "__PARA__L0": 1,
+      "__PARA__L1": 1,
+      "__PARA__L2": 2,
+      "__PARA__L3": 1,
+      "__PARA__L4": 88,
+      "__PIPE__L0": "off",
+      "__PIPE__L1": "off",
+      "__PIPE__L2": "off",
+      "__TILE__L0": 1,
+      "__TILE__L1": 88,
+      "__TILE__L2": 1
+    },
+    "origin_tag": "pool:blind",
+    "pg_rank": 3,
+    "pg_pred_perf": 454301.37790958816
+  },
+  {
+    "kernel": "jacobi-2d",
+    "canonical_key": "__PARA__L0-2.__PARA__L1-1.__PARA__L2-1.__PARA__L3-8.__PARA__L4-8.__PIPE__L0-off.__PIPE__L1-off.__PIPE__L2-off.__TILE__L0-1.__TILE__L1-1.__TILE__L2-1",
+    "pragma_dict": {
+      "__PARA__L0": 2,
+      "__PARA__L1": 1,
+      "__PARA__L2": 1,
+      "__PARA__L3": 8,
+      "__PARA__L4": 8,
+      "__PIPE__L0": "off",
+      "__PIPE__L1": "off",
+      "__PIPE__L2": "off",
+      "__TILE__L0": 1,
+      "__TILE__L1": 1,
+      "__TILE__L2": 1
+    },
+    "origin_tag": "pool:blind",
+    "pg_rank": 4,
+    "pg_pred_perf": 439963.2818557597
+  },
+  {
+    "kernel": "jacobi-2d",
+    "canonical_key": "__PARA__L0-2.__PARA__L1-1.__PARA__L2-1.__PARA__L3-8.__PARA__L4-4.__PIPE__L0-off.__PIPE__L1-off.__PIPE__L2-off.__TILE__L0-1.__TILE__L1-1.__TILE__L2-1",
+    "pragma_dict": {
+      "__PARA__L0": 2,
+      "__PARA__L1": 1,
+      "__PARA__L2": 1,
+      "__PARA__L3": 8,
+      "__PARA__L4": 4,
+      "__PIPE__L0": "off",
+      "__PIPE__L1": "off",
+      "__PIPE__L2": "off",
+      "__TILE__L0": 1,
+      "__TILE__L1": 1,
+      "__TILE__L2": 1
+    },
+    "origin_tag": "pool:blind",
+    "pg_rank": 5,
+    "pg_pred_perf": 459360.2784336705
+  },
+  {
+    "kernel": "jacobi-2d",
+    "canonical_key": "__PARA__L0-5.__PARA__L1-1.__PARA__L2-1.__PARA__L3-32.__PARA__L4-32.__PIPE__L0-off.__PIPE__L1-off.__PIPE__L2-off.__TILE__L0-1.__TILE__L1-1.__TILE__L2-1",
+    "pragma_dict": {
+      "__PARA__L0": 5,
+      "__PARA__L1": 1,
+      "__PARA__L2": 1,
+      "__PARA__L3": 32,
+      "__PARA__L4": 32,
+      "__PIPE__L0": "off",
+      "__PIPE__L1": "off",
+      "__PIPE__L2": "off",
+      "__TILE__L0": 1,
+      "__TILE__L1": 1,
+      "__TILE__L2": 1
+    },
+    "origin_tag": "llm:S4",
+    "pg_rank": 6,
+    "pg_pred_perf": 2224349.2484759376
+  },
+  {
+    "kernel": "jacobi-2d",
+    "canonical_key": "__PARA__L0-40.__PARA__L1-1.__PARA__L2-1.__PARA__L3-4.__PARA__L4-4.__PIPE__L0-off.__PIPE__L1-off.__PIPE__L2-off.__TILE__L0-1.__TILE__L1-1.__TILE__L2-1",
+    "pragma_dict": {
+      "__PARA__L0": 40,
+      "__PARA__L1": 1,
+      "__PARA__L2": 1,
+      "__PARA__L3": 4,
+      "__PARA__L4": 4,
+      "__PIPE__L0": "off",
+      "__PIPE__L1": "off",
+      "__PIPE__L2": "off",
+      "__TILE__L0": 1,
+      "__TILE__L1": 1,
+      "__TILE__L2": 1
+    },
+    "origin_tag": "llm:S4",
+    "pg_rank": 7,
+    "pg_pred_perf": 2188452.055860958
+  },
+  {
+    "kernel": "jacobi-2d",
+    "canonical_key": "__PARA__L0-2.__PARA__L1-1.__PARA__L2-1.__PARA__L3-1.__PARA__L4-1.__PIPE__L0-off.__PIPE__L1-NA.__PIPE__L2-NA.__TILE__L0-1.__TILE__L1-1.__TILE__L2-1",
+    "pragma_dict": {
+      "__PARA__L0": 2,
+      "__PARA__L1": 1,
+      "__PARA__L2": 1,
+      "__PARA__L3": 1,
+      "__PARA__L4": 1,
+      "__PIPE__L0": "off",
+      "__PIPE__L1": "NA",
+      "__PIPE__L2": "NA",
+      "__TILE__L0": 1,
+      "__TILE__L1": 1,
+      "__TILE__L2": 1
+    },
+    "origin_tag": "llm:S2",
+    "pg_rank": 8,
+    "pg_pred_perf": 1350839.0988612056
+  },
+  {
+    "kernel": "jacobi-2d",
+    "canonical_key": "__PARA__L0-2.__PARA__L1-1.__PARA__L2-1.__PARA__L3-1.__PARA__L4-88.__PIPE__L0-off.__PIPE__L1-NA.__PIPE__L2-off.__TILE__L0-1.__TILE__L1-1.__TILE__L2-1",
+    "pragma_dict": {
+      "__PARA__L0": 2,
+      "__PARA__L1": 1,
+      "__PARA__L2": 1,
+      "__PARA__L3": 1,
+      "__PARA__L4": 88,
+      "__PIPE__L0": "off",
+      "__PIPE__L1": "NA",
+      "__PIPE__L2": "off",
+      "__TILE__L0": 1,
+      "__TILE__L1": 1,
+      "__TILE__L2": 1
+    },
+    "origin_tag": "llm:S2",
+    "pg_rank": 9,
+    "pg_pred_perf": 935912.9115083078
+  },
+  {
+    "kernel": "jacobi-2d",
+    "canonical_key": "__PARA__L0-20.__PARA__L1-1.__PARA__L2-1.__PARA__L3-8.__PARA__L4-8.__PIPE__L0-off.__PIPE__L1-off.__PIPE__L2-off.__TILE__L0-1.__TILE__L1-1.__TILE__L2-1",
+    "pragma_dict": {
+      "__PARA__L0": 20,
+      "__PARA__L1": 1,
+      "__PARA__L2": 1,
+      "__PARA__L3": 8,
+      "__PARA__L4": 8,
+      "__PIPE__L0": "off",
+      "__PIPE__L1": "off",
+      "__PIPE__L2": "off",
+      "__TILE__L0": 1,
+      "__TILE__L1": 1,
+      "__TILE__L2": 1
+    },
+    "origin_tag": "llm:S4",
+    "pg_rank": 10,
+    "pg_pred_perf": 1862409.261154207
+  },
+  {
+    "kernel": "mvt",
+    "canonical_key": "__PARA__L0-1.__PARA__L1-10.__PARA__L2-1.__PARA__L3-1.__PIPE__L0-flatten.__PIPE__L1-NA.__TILE__L0-1.__TILE__L1-1",
+    "pragma_dict": {
+      "__PARA__L0": 1,
+      "__PARA__L1": 10,
+      "__PARA__L2": 1,
+      "__PARA__L3": 1,
+      "__PIPE__L0": "flatten",
+      "__PIPE__L1": "NA",
+      "__TILE__L0": 1,
+      "__TILE__L1": 1
+    },
+    "origin_tag": "pool:blind",
+    "pg_rank": 1,
+    "pg_pred_perf": 4503.50557300168
+  },
+  {
+    "kernel": "mvt",
+    "canonical_key": "__PARA__L0-8.__PARA__L1-1.__PARA__L2-2.__PARA__L3-15.__PIPE__L0-off.__PIPE__L1-off.__TILE__L0-1.__TILE__L1-1",
+    "pragma_dict": {
+      "__PARA__L0": 8,
+      "__PARA__L1": 1,
+      "__PARA__L2": 2,
+      "__PARA__L3": 15,
+      "__PIPE__L0": "off",
+      "__PIPE__L1": "off",
+      "__TILE__L0": 1,
+      "__TILE__L1": 1
+    },
+    "origin_tag": "pool:blind",
+    "pg_rank": 2,
+    "pg_pred_perf": 33496.62879254685
+  },
+  {
+    "kernel": "mvt",
+    "canonical_key": "__PARA__L0-6.__PARA__L1-1.__PARA__L2-16.__PARA__L3-1.__PIPE__L0-off.__PIPE__L1-flatten.__TILE__L0-1.__TILE__L1-1",
+    "pragma_dict": {
+      "__PARA__L0": 6,
+      "__PARA__L1": 1,
+      "__PARA__L2": 16,
+      "__PARA__L3": 1,
+      "__PIPE__L0": "off",
+      "__PIPE__L1": "flatten",
+      "__TILE__L0": 1,
+      "__TILE__L1": 1
+    },
+    "origin_tag": "pool:blind",
+    "pg_rank": 3,
+    "pg_pred_perf": 3844.7009229186388
+  },
+  {
+    "kernel": "mvt",
+    "canonical_key": "__PARA__L0-32.__PARA__L1-8.__PARA__L2-1.__PARA__L3-20.__PIPE__L0-flatten.__PIPE__L1-NA.__TILE__L0-1.__TILE__L1-1",
+    "pragma_dict": {
+      "__PARA__L0": 32,
+      "__PARA__L1": 8,
+      "__PARA__L2": 1,
+      "__PARA__L3": 20,
+      "__PIPE__L0": "flatten",
+      "__PIPE__L1": "NA",
+      "__TILE__L0": 1,
+      "__TILE__L1": 1
+    },
+    "origin_tag": "pool:blind",
+    "pg_rank": 4,
+    "pg_pred_perf": 3493.179833622729
+  },
+  {
+    "kernel": "mvt",
+    "canonical_key": "__PARA__L0-1.__PARA__L1-10.__PARA__L2-1.__PARA__L3-1.__PIPE__L0-flatten.__PIPE__L1-off.__TILE__L0-1.__TILE__L1-1",
+    "pragma_dict": {
+      "__PARA__L0": 1,
+      "__PARA__L1": 10,
+      "__PARA__L2": 1,
+      "__PARA__L3": 1,
+      "__PIPE__L0": "flatten",
+      "__PIPE__L1": "off",
+      "__TILE__L0": 1,
+      "__TILE__L1": 1
+    },
+    "origin_tag": "pool:blind",
+    "pg_rank": 5,
+    "pg_pred_perf": 4567.107181159214
+  },
+  {
+    "kernel": "mvt",
+    "canonical_key": "__PARA__L0-1.__PARA__L1-1.__PARA__L2-120.__PARA__L3-120.__PIPE__L0-off.__PIPE__L1-off.__TILE__L0-1.__TILE__L1-1",
+    "pragma_dict": {
+      "__PARA__L0": 1,
+      "__PARA__L1": 1,
+      "__PARA__L2": 120,
+      "__PARA__L3": 120,
+      "__PIPE__L0": "off",
+      "__PIPE__L1": "off",
+      "__TILE__L0": 1,
+      "__TILE__L1": 1
+    },
+    "origin_tag": "llm:S1",
+    "pg_rank": 6,
+    "pg_pred_perf": 32699.526278676818
+  },
+  {
+    "kernel": "mvt",
+    "canonical_key": "__PARA__L0-1.__PARA__L1-1.__PARA__L2-1.__PARA__L3-1.__PIPE__L0-flatten.__PIPE__L1-flatten.__TILE__L0-1.__TILE__L1-1",
+    "pragma_dict": {
+      "__PARA__L0": 1,
+      "__PARA__L1": 1,
+      "__PARA__L2": 1,
+      "__PARA__L3": 1,
+      "__PIPE__L0": "flatten",
+      "__PIPE__L1": "flatten",
+      "__TILE__L0": 1,
+      "__TILE__L1": 1
+    },
+    "origin_tag": "llm:S2",
+    "pg_rank": 7,
+    "pg_pred_perf": 198314.57697437305
+  },
+  {
+    "kernel": "mvt",
+    "canonical_key": "__PARA__L0-1.__PARA__L1-1.__PARA__L2-1.__PARA__L3-120.__PIPE__L0-flatten.__PIPE__L1-off.__TILE__L0-1.__TILE__L1-1",
+    "pragma_dict": {
+      "__PARA__L0": 1,
+      "__PARA__L1": 1,
+      "__PARA__L2": 1,
+      "__PARA__L3": 120,
+      "__PIPE__L0": "flatten",
+      "__PIPE__L1": "off",
+      "__TILE__L0": 1,
+      "__TILE__L1": 1
+    },
+    "origin_tag": "llm:S2",
+    "pg_rank": 8,
+    "pg_pred_perf": 58499.08118869439
+  },
+  {
+    "kernel": "mvt",
+    "canonical_key": "__PARA__L0-1.__PARA__L1-1.__PARA__L2-120.__PARA__L3-1.__PIPE__L0-off.__PIPE__L1-flatten.__TILE__L0-1.__TILE__L1-1",
+    "pragma_dict": {
+      "__PARA__L0": 1,
+      "__PARA__L1": 1,
+      "__PARA__L2": 120,
+      "__PARA__L3": 1,
+      "__PIPE__L0": "off",
+      "__PIPE__L1": "flatten",
+      "__TILE__L0": 1,
+      "__TILE__L1": 1
+    },
+    "origin_tag": "llm:S2",
+    "pg_rank": 9,
+    "pg_pred_perf": 70512.05245760146
+  },
+  {
+    "kernel": "mvt",
+    "canonical_key": "__PARA__L0-1.__PARA__L1-1.__PARA__L2-16.__PARA__L3-120.__PIPE__L0-off.__PIPE__L1-off.__TILE__L0-1.__TILE__L1-1",
+    "pragma_dict": {
+      "__PARA__L0": 1,
+      "__PARA__L1": 1,
+      "__PARA__L2": 16,
+      "__PARA__L3": 120,
+      "__PIPE__L0": "off",
+      "__PIPE__L1": "off",
+      "__TILE__L0": 1,
+      "__TILE__L1": 1
+    },
+    "origin_tag": "llm:S3",
+    "pg_rank": 10,
+    "pg_pred_perf": 33893.832562680254
+  },
+  {
+    "kernel": "gemm-p",
+    "canonical_key": "__PARA__L0-4.__PARA__L1-1.__PARA__L2-1.__PARA__L3-32.__PIPE__L0-off.__PIPE__L2-off.__TILE__L0-8.__TILE__L2-1",
+    "pragma_dict": {
+      "__PARA__L0": 4,
+      "__PARA__L1": 1,
+      "__PARA__L2": 1,
+      "__PARA__L3": 32,
+      "__PIPE__L0": "off",
+      "__PIPE__L2": "off",
+      "__TILE__L0": 8,
+      "__TILE__L2": 1
+    },
+    "origin_tag": "pool:near",
+    "pg_rank": 1,
+    "pg_pred_perf": 22583.1007807536
+  },
+  {
+    "kernel": "gemm-p",
+    "canonical_key": "__PARA__L0-4.__PARA__L1-1.__PARA__L2-1.__PARA__L3-32.__PIPE__L0-off.__PIPE__L2-off.__TILE__L0-4.__TILE__L2-1",
+    "pragma_dict": {
+      "__PARA__L0": 4,
+      "__PARA__L1": 1,
+      "__PARA__L2": 1,
+      "__PARA__L3": 32,
+      "__PIPE__L0": "off",
+      "__PIPE__L2": "off",
+      "__TILE__L0": 4,
+      "__TILE__L2": 1
+    },
+    "origin_tag": "pool:near",
+    "pg_rank": 2,
+    "pg_pred_perf": 23420.23834995176
+  },
+  {
+    "kernel": "gemm-p",
+    "canonical_key": "__PARA__L0-10.__PARA__L1-32.__PARA__L2-5.__PARA__L3-32.__PIPE__L0-off.__PIPE__L2-off.__TILE__L0-1.__TILE__L2-1",
+    "pragma_dict": {
+      "__PARA__L0": 10,
+      "__PARA__L1": 32,
+      "__PARA__L2": 5,
+      "__PARA__L3": 32,
+      "__PIPE__L0": "off",
+      "__PIPE__L2": "off",
+      "__TILE__L0": 1,
+      "__TILE__L2": 1
+    },
+    "origin_tag": "pool:blind",
+    "pg_rank": 3,
+    "pg_pred_perf": 12029.29575168867
+  },
+  {
+    "kernel": "gemm-p",
+    "canonical_key": "__PARA__L0-1.__PARA__L1-16.__PARA__L2-2.__PARA__L3-1.__PIPE__L0-off.__PIPE__L2-flatten.__TILE__L0-8.__TILE__L2-1",
+    "pragma_dict": {
+      "__PARA__L0": 1,
+      "__PARA__L1": 16,
+      "__PARA__L2": 2,
+      "__PARA__L3": 1,
+      "__PIPE__L0": "off",
+      "__PIPE__L2": "flatten",
+      "__TILE__L0": 8,
+      "__TILE__L2": 1
+    },
+    "origin_tag": "pool:blind",
+    "pg_rank": 4,
+    "pg_pred_perf": 15065.850334520648
+  },
+  {
+    "kernel": "gemm-p",
+    "canonical_key": "__PARA__L0-1.__PARA__L1-16.__PARA__L2-10.__PARA__L3-1.__PIPE__L0-off.__PIPE__L2-flatten.__TILE__L0-8.__TILE__L2-1",
+    "pragma_dict": {
+      "__PARA__L0": 1,
+      "__PARA__L1": 16,
+      "__PARA__L2": 10,
+      "__PARA__L3": 1,
+      "__PIPE__L0": "off",
+      "__PIPE__L2": "flatten",
+      "__TILE__L0": 8,
+      "__TILE__L2": 1
+    },
+    "origin_tag": "pool:blind",
+    "pg_rank": 5,
+    "pg_pred_perf": 15216.86476114699
+  },
+  {
+    "kernel": "gemm-p",
+    "canonical_key": "__PARA__L0-1.__PARA__L1-1.__PARA__L2-20.__PARA__L3-70.__PIPE__L0-off.__PIPE__L2-off.__TILE__L0-1.__TILE__L2-1",
+    "pragma_dict": {
+      "__PARA__L0": 1,
+      "__PARA__L1": 1,
+      "__PARA__L2": 20,
+      "__PARA__L3": 70,
+      "__PIPE__L0": "off",
+      "__PIPE__L2": "off",
+      "__TILE__L0": 1,
+      "__TILE__L2": 1
+    },
+    "origin_tag": "llm:S1",
+    "pg_rank": 6,
+    "pg_pred_perf": 60477.02287716997
+  },
+  {
+    "kernel": "gemm-p",
+    "canonical_key": "__PARA__L0-16.__PARA__L1-1.__PARA__L2-1.__PARA__L3-70.__PIPE__L0-off.__PIPE__L2-off.__TILE__L0-1.__TILE__L2-1",
+    "pragma_dict": {
+      "__PARA__L0": 16,
+      "__PARA__L1": 1,
+      "__PARA__L2": 1,
+      "__PARA__L3": 70,
+      "__PIPE__L0": "off",
+      "__PIPE__L2": "off",
+      "__TILE__L0": 1,
+      "__TILE__L2": 1
+    },
+    "origin_tag": "llm:S1",
+    "pg_rank": 7,
+    "pg_pred_perf": 36755.36108659261
+  },
+  {
+    "kernel": "gemm-p",
+    "canonical_key": "__PARA__L0-8.__PARA__L1-1.__PARA__L2-2.__PARA__L3-70.__PIPE__L0-off.__PIPE__L2-off.__TILE__L0-1.__TILE__L2-1",
+    "pragma_dict": {
+      "__PARA__L0": 8,
+      "__PARA__L1": 1,
+      "__PARA__L2": 2,
+      "__PARA__L3": 70,
+      "__PIPE__L0": "off",
+      "__PIPE__L2": "off",
+      "__TILE__L0": 1,
+      "__TILE__L2": 1
+    },
+    "origin_tag": "llm:S2",
+    "pg_rank": 8,
+    "pg_pred_perf": 40558.98785183636
+  },
+  {
+    "kernel": "gemm-p",
+    "canonical_key": "__PARA__L0-1.__PARA__L1-1.__PARA__L2-1.__PARA__L3-1.__PIPE__L0-off.__PIPE__L2-flatten.__TILE__L0-1.__TILE__L2-1",
+    "pragma_dict": {
+      "__PARA__L0": 1,
+      "__PARA__L1": 1,
+      "__PARA__L2": 1,
+      "__PARA__L3": 1,
+      "__PIPE__L0": "off",
+      "__PIPE__L2": "flatten",
+      "__TILE__L0": 1,
+      "__TILE__L2": 1
+    },
+    "origin_tag": "llm:S2",
+    "pg_rank": 9,
+    "pg_pred_perf": 143334.74223315102
+  },
+  {
+    "kernel": "gemm-p",
+    "canonical_key": "__PARA__L0-1.__PARA__L1-1.__PARA__L2-1.__PARA__L3-70.__PIPE__L0-off.__PIPE__L2-off.__TILE__L0-1.__TILE__L2-2",
+    "pragma_dict": {
+      "__PARA__L0": 1,
+      "__PARA__L1": 1,
+      "__PARA__L2": 1,
+      "__PARA__L3": 70,
+      "__PIPE__L0": "off",
+      "__PIPE__L2": "off",
+      "__TILE__L0": 1,
+      "__TILE__L2": 2
+    },
+    "origin_tag": "llm:S3",
+    "pg_rank": 10,
+    "pg_pred_perf": 71100.88783048018
+  },
+  {
+    "kernel": "heat-3d",
+    "canonical_key": "__PARA__L0-20.__PIPE__L0-off.__PIPE__L1-off.__PIPE__L2-off.__PIPE__L3-off.__PIPE__L4-flatten.__TILE__L0-1.__TILE__L1-1.__TILE__L2-8.__TILE__L3-18.__TILE__L4-1",
+    "pragma_dict": {
+      "__PARA__L0": 20,
+      "__PIPE__L0": "off",
+      "__PIPE__L1": "off",
+      "__PIPE__L2": "off",
+      "__PIPE__L3": "off",
+      "__PIPE__L4": "flatten",
+      "__TILE__L0": 1,
+      "__TILE__L1": 1,
+      "__TILE__L2": 8,
+      "__TILE__L3": 18,
+      "__TILE__L4": 1
+    },
+    "origin_tag": "pool:blind",
+    "pg_rank": 1,
+    "pg_pred_perf": 419323.41728390957
+  },
+  {
+    "kernel": "heat-3d",
+    "canonical_key": "__PARA__L0-20.__PIPE__L0-off.__PIPE__L1-off.__PIPE__L2-off.__PIPE__L3-NA.__PIPE__L4-flatten.__TILE__L0-1.__TILE__L1-1.__TILE__L2-18.__TILE__L3-18.__TILE__L4-1",
+    "pragma_dict": {
+      "__PARA__L0": 20,
+      "__PIPE__L0": "off",
+      "__PIPE__L1": "off",
+      "__PIPE__L2": "off",
+      "__PIPE__L3": "NA",
+      "__PIPE__L4": "flatten",
+      "__TILE__L0": 1,
+      "__TILE__L1": 1,
+      "__TILE__L2": 18,
+      "__TILE__L3": 18,
+      "__TILE__L4": 1
+    },
+    "origin_tag": "pool:blind",
+    "pg_rank": 2,
+    "pg_pred_perf": 446458.6498244958
+  },
+  {
+    "kernel": "heat-3d",
+    "canonical_key": "__PARA__L0-20.__PIPE__L0-off.__PIPE__L1-off.__PIPE__L2-off.__PIPE__L3-NA.__PIPE__L4-flatten.__TILE__L0-1.__TILE__L1-1.__TILE__L2-8.__TILE__L3-8.__TILE__L4-1",
+    "pragma_dict": {
+      "__PARA__L0": 20,
+      "__PIPE__L0": "off",
+      "__PIPE__L1": "off",
+      "__PIPE__L2": "off",
+      "__PIPE__L3": "NA",
+      "__PIPE__L4": "flatten",
+      "__TILE__L0": 1,
+      "__TILE__L1": 1,
+      "__TILE__L2": 8,
+      "__TILE__L3": 8,
+      "__TILE__L4": 1
+    },
+    "origin_tag": "pool:blind",
+    "pg_rank": 3,
+    "pg_pred_perf": 460110.46019293356
+  },
+  {
+    "kernel": "heat-3d",
+    "canonical_key": "__PARA__L0-20.__PIPE__L0-off.__PIPE__L1-off.__PIPE__L2-off.__PIPE__L3-off.__PIPE__L4-flatten.__TILE__L0-1.__TILE__L1-1.__TILE__L2-18.__TILE__L3-18.__TILE__L4-1",
+    "pragma_dict": {
+      "__PARA__L0": 20,
+      "__PIPE__L0": "off",
+      "__PIPE__L1": "off",
+      "__PIPE__L2": "off",
+      "__PIPE__L3": "off",
+      "__PIPE__L4": "flatten",
+      "__TILE__L0": 1,
+      "__TILE__L1": 1,
+      "__TILE__L2": 18,
+      "__TILE__L3": 18,
+      "__TILE__L4": 1
+    },
+    "origin_tag": "pool:blind",
+    "pg_rank": 4,
+    "pg_pred_perf": 496350.6035686899
+  },
+  {
+    "kernel": "heat-3d",
+    "canonical_key": "__PARA__L0-20.__PIPE__L0-off.__PIPE__L1-off.__PIPE__L2-off.__PIPE__L3-off.__PIPE__L4-flatten.__TILE__L0-1.__TILE__L1-1.__TILE__L2-8.__TILE__L3-8.__TILE__L4-1",
+    "pragma_dict": {
+      "__PARA__L0": 20,
+      "__PIPE__L0": "off",
+      "__PIPE__L1": "off",
+      "__PIPE__L2": "off",
+      "__PIPE__L3": "off",
+      "__PIPE__L4": "flatten",
+      "__TILE__L0": 1,
+      "__TILE__L1": 1,
+      "__TILE__L2": 8,
+      "__TILE__L3": 8,
+      "__TILE__L4": 1
+    },
+    "origin_tag": "pool:blind",
+    "pg_rank": 5,
+    "pg_pred_perf": 509703.12551021983
+  },
+  {
+    "kernel": "heat-3d",
+    "canonical_key": "__PARA__L0-32.__PIPE__L0-off.__PIPE__L1-off.__PIPE__L2-off.__PIPE__L3-off.__PIPE__L4-flatten.__TILE__L0-1.__TILE__L1-1.__TILE__L2-8.__TILE__L3-18.__TILE__L4-1",
+    "pragma_dict": {
+      "__PARA__L0": 32,
+      "__PIPE__L0": "off",
+      "__PIPE__L1": "off",
+      "__PIPE__L2": "off",
+      "__PIPE__L3": "off",
+      "__PIPE__L4": "flatten",
+      "__TILE__L0": 1,
+      "__TILE__L1": 1,
+      "__TILE__L2": 8,
+      "__TILE__L3": 18,
+      "__TILE__L4": 1
+    },
+    "origin_tag": "pool:blind",
+    "pg_rank": 6,
+    "pg_pred_perf": 518599.24360633385
+  },
+  {
+    "kernel": "heat-3d",
+    "canonical_key": "__PARA__L0-1.__PIPE__L0-off.__PIPE__L1-NA.__PIPE__L2-NA.__PIPE__L3-off.__PIPE__L4-off.__TILE__L0-1.__TILE__L1-1.__TILE__L2-1.__TILE__L3-1.__TILE__L4-1",
+    "pragma_dict": {
+      "__PARA__L0": 1,
+      "__PIPE__L0": "off",
+      "__PIPE__L1": "NA",
+      "__PIPE__L2": "NA",
+      "__PIPE__L3": "off",
+      "__PIPE__L4": "off",
+      "__TILE__L0": 1,
+      "__TILE__L1": 1,
+      "__TILE__L2": 1,
+      "__TILE__L3": 1,
+      "__TILE__L4": 1
+    },
+    "origin_tag": "llm:S2",
+    "pg_rank": 7,
+    "pg_pred_perf": 1779878.8849226432
+  },
+  {
+    "kernel": "heat-3d",
+    "canonical_key": "__PARA__L0-1.__PIPE__L0-off.__PIPE__L1-off.__PIPE__L2-off.__PIPE__L3-NA.__PIPE__L4-NA.__TILE__L0-1.__TILE__L1-1.__TILE__L2-1.__TILE__L3-1.__TILE__L4-1",
+    "pragma_dict": {
+      "__PARA__L0": 1,
+      "__PIPE__L0": "off",
+      "__PIPE__L1": "off",
+      "__PIPE__L2": "off",
+      "__PIPE__L3": "NA",
+      "__PIPE__L4": "NA",
+      "__TILE__L0": 1,
+      "__TILE__L1": 1,
+      "__TILE__L2": 1,
+      "__TILE__L3": 1,
+      "__TILE__L4": 1
+    },
+    "origin_tag": "llm:S2",
+    "pg_rank": 8,
+    "pg_pred_perf": 2684754.581145575
+  },
+  {
+    "kernel": "heat-3d",
+    "canonical_key": "__PARA__L0-40.__PIPE__L0-off.__PIPE__L1-off.__PIPE__L2-off.__PIPE__L3-NA.__PIPE__L4-NA.__TILE__L0-1.__TILE__L1-1.__TILE__L2-1.__TILE__L3-1.__TILE__L4-1",
+    "pragma_dict": {
+      "__PARA__L0": 40,
+      "__PIPE__L0": "off",
+      "__PIPE__L1": "off",
+      "__PIPE__L2": "off",
+      "__PIPE__L3": "NA",
+      "__PIPE__L4": "NA",
+      "__TILE__L0": 1,
+      "__TILE__L1": 1,
+      "__TILE__L2": 1,
+      "__TILE__L3": 1,
+      "__TILE__L4": 1
+    },
+    "origin_tag": "llm:S1",
+    "pg_rank": 9,
+    "pg_pred_perf": 4983272.416937907
+  },
+  {
+    "kernel": "heat-3d",
+    "canonical_key": "__PARA__L0-20.__PIPE__L0-off.__PIPE__L1-off.__PIPE__L2-off.__PIPE__L3-off.__PIPE__L4-off.__TILE__L0-2.__TILE__L1-1.__TILE__L2-1.__TILE__L3-1.__TILE__L4-1",
+    "pragma_dict": {
+      "__PARA__L0": 20,
+      "__PIPE__L0": "off",
+      "__PIPE__L1": "off",
+      "__PIPE__L2": "off",
+      "__PIPE__L3": "off",
+      "__PIPE__L4": "off",
+      "__TILE__L0": 2,
+      "__TILE__L1": 1,
+      "__TILE__L2": 1,
+      "__TILE__L3": 1,
+      "__TILE__L4": 1
+    },
+    "origin_tag": "llm:S4",
+    "pg_rank": 10,
+    "pg_pred_perf": 2749742.7499304395
+  },
+  {
+    "kernel": "seidel-2d",
+    "canonical_key": "__PARA__L0-1.__PARA__L1-1.__PARA__L2-118.__PIPE__L0-off.__PIPE__L1-off.__TILE__L0-1.__TILE__L1-4",
+    "pragma_dict": {
+      "__PARA__L0": 1,
+      "__PARA__L1": 1,
+      "__PARA__L2": 118,
+      "__PIPE__L0": "off",
+      "__PIPE__L1": "off",
+      "__TILE__L0": 1,
+      "__TILE__L1": 4
+    },
+    "origin_tag": "llm:S4",
+    "pg_rank": 1,
+    "pg_pred_perf": 93814734.49013457
+  },
+  {
+    "kernel": "seidel-2d",
+    "canonical_key": "__PARA__L0-1.__PARA__L1-1.__PARA__L2-118.__PIPE__L0-off.__PIPE__L1-off.__TILE__L0-1.__TILE__L1-2",
+    "pragma_dict": {
+      "__PARA__L0": 1,
+      "__PARA__L1": 1,
+      "__PARA__L2": 118,
+      "__PIPE__L0": "off",
+      "__PIPE__L1": "off",
+      "__TILE__L0": 1,
+      "__TILE__L1": 2
+    },
+    "origin_tag": "pool:near",
+    "pg_rank": 2,
+    "pg_pred_perf": 94105367.33562334
+  },
+  {
+    "kernel": "seidel-2d",
+    "canonical_key": "__PARA__L0-5.__PARA__L1-2.__PARA__L2-16.__PIPE__L0-off.__PIPE__L1-off.__TILE__L0-1.__TILE__L1-1",
+    "pragma_dict": {
+      "__PARA__L0": 5,
+      "__PARA__L1": 2,
+      "__PARA__L2": 16,
+      "__PIPE__L0": "off",
+      "__PIPE__L1": "off",
+      "__TILE__L0": 1,
+      "__TILE__L1": 1
+    },
+    "origin_tag": "pool:blind",
+    "pg_rank": 3,
+    "pg_pred_perf": 84638054.00952725
+  },
+  {
+    "kernel": "seidel-2d",
+    "canonical_key": "__PARA__L0-1.__PARA__L1-1.__PARA__L2-2.__PIPE__L0-off.__PIPE__L1-off.__TILE__L0-1.__TILE__L1-1",
+    "pragma_dict": {
+      "__PARA__L0": 1,
+      "__PARA__L1": 1,
+      "__PARA__L2": 2,
+      "__PIPE__L0": "off",
+      "__PIPE__L1": "off",
+      "__TILE__L0": 1,
+      "__TILE__L1": 1
+    },
+    "origin_tag": "pool:blind",
+    "pg_rank": 4,
+    "pg_pred_perf": 82224260.7696919
+  },
+  {
+    "kernel": "seidel-2d",
+    "canonical_key": "__PARA__L0-2.__PARA__L1-1.__PARA__L2-2.__PIPE__L0-off.__PIPE__L1-off.__TILE__L0-1.__TILE__L1-1",
+    "pragma_dict": {
+      "__PARA__L0": 2,
+      "__PARA__L1": 1,
+      "__PARA__L2": 2,
+      "__PIPE__L0": "off",
+      "__PIPE__L1": "off",
+      "__TILE__L0": 1,
+      "__TILE__L1": 1
+    },
+    "origin_tag": "pool:blind",
+    "pg_rank": 5,
+    "pg_pred_perf": 82224260.7696919
+  },
+  {
+    "kernel": "seidel-2d",
+    "canonical_key": "__PARA__L0-1.__PARA__L1-1.__PARA__L2-1.__PIPE__L0-off.__PIPE__L1-NA.__TILE__L0-1.__TILE__L1-1",
+    "pragma_dict": {
+      "__PARA__L0": 1,
+      "__PARA__L1": 1,
+      "__PARA__L2": 1,
+      "__PIPE__L0": "off",
+      "__PIPE__L1": "NA",
+      "__TILE__L0": 1,
+      "__TILE__L1": 1
+    },
+    "origin_tag": "llm:S2",
+    "pg_rank": 6,
+    "pg_pred_perf": 84774427.19822766
+  },
+  {
+    "kernel": "seidel-2d",
+    "canonical_key": "__PARA__L0-1.__PARA__L1-4.__PARA__L2-118.__PIPE__L0-off.__PIPE__L1-off.__TILE__L0-1.__TILE__L1-1",
+    "pragma_dict": {
+      "__PARA__L0": 1,
+      "__PARA__L1": 4,
+      "__PARA__L2": 118,
+      "__PIPE__L0": "off",
+      "__PIPE__L1": "off",
+      "__TILE__L0": 1,
+      "__TILE__L1": 1
+    },
+    "origin_tag": "llm:S3",
+    "pg_rank": 7,
+    "pg_pred_perf": 104458268.7714926
+  },
+  {
+    "kernel": "seidel-2d",
+    "canonical_key": "__PARA__L0-2.__PARA__L1-1.__PARA__L2-118.__PIPE__L0-off.__PIPE__L1-off.__TILE__L0-1.__TILE__L1-1",
+    "pragma_dict": {
+      "__PARA__L0": 2,
+      "__PARA__L1": 1,
+      "__PARA__L2": 118,
+      "__PIPE__L0": "off",
+      "__PIPE__L1": "off",
+      "__TILE__L0": 1,
+      "__TILE__L1": 1
+    },
+    "origin_tag": "llm:S3",
+    "pg_rank": 8,
+    "pg_pred_perf": 93782507.74120663
+  },
+  {
+    "kernel": "seidel-2d",
+    "canonical_key": "__PARA__L0-1.__PARA__L1-2.__PARA__L2-1.__PIPE__L0-off.__PIPE__L1-NA.__TILE__L0-1.__TILE__L1-1",
+    "pragma_dict": {
+      "__PARA__L0": 1,
+      "__PARA__L1": 2,
+      "__PARA__L2": 1,
+      "__PIPE__L0": "off",
+      "__PIPE__L1": "NA",
+      "__TILE__L0": 1,
+      "__TILE__L1": 1
+    },
+    "origin_tag": "llm:S2",
+    "pg_rank": 9,
+    "pg_pred_perf": 91882341.14141338
+  },
+  {
+    "kernel": "gemm-ncubed",
+    "canonical_key": "__PARA__L0-1.__PARA__L1-64.__PARA__L2-64.__PIPE__L0-NA.__PIPE__L1-off.__TILE__L0-1.__TILE__L1-1",
+    "pragma_dict": {
+      "__PARA__L0": 1,
+      "__PARA__L1": 64,
+      "__PARA__L2": 64,
+      "__PIPE__L0": "NA",
+      "__PIPE__L1": "off",
+      "__TILE__L0": 1,
+      "__TILE__L1": 1
+    },
+    "origin_tag": "pool:near",
+    "pg_rank": 1,
+    "pg_pred_perf": 5552.036379974994
+  },
+  {
+    "kernel": "gemm-ncubed",
+    "canonical_key": "__PARA__L0-1.__PARA__L1-4.__PARA__L2-1.__PIPE__L0-off.__PIPE__L1-flatten.__TILE__L0-8.__TILE__L1-1",
+    "pragma_dict": {
+      "__PARA__L0": 1,
+      "__PARA__L1": 4,
+      "__PARA__L2": 1,
+      "__PIPE__L0": "off",
+      "__PIPE__L1": "flatten",
+      "__TILE__L0": 8,
+      "__TILE__L1": 1
+    },
+    "origin_tag": "pool:near",
+    "pg_rank": 2,
+    "pg_pred_perf": 4374.8155710459305
+  },
+  {
+    "kernel": "gemm-ncubed",
+    "canonical_key": "__PARA__L0-1.__PARA__L1-2.__PARA__L2-1.__PIPE__L0-off.__PIPE__L1-flatten.__TILE__L0-1.__TILE__L1-1",
+    "pragma_dict": {
+      "__PARA__L0": 1,
+      "__PARA__L1": 2,
+      "__PARA__L2": 1,
+      "__PIPE__L0": "off",
+      "__PIPE__L1": "flatten",
+      "__TILE__L0": 1,
+      "__TILE__L1": 1
+    },
+    "origin_tag": "pool:near",
+    "pg_rank": 3,
+    "pg_pred_perf": 4382.555386195252
+  },
+  {
+    "kernel": "gemm-ncubed",
+    "canonical_key": "__PARA__L0-32.__PARA__L1-1.__PARA__L2-64.__PIPE__L0-off.__PIPE__L1-NA.__TILE__L0-1.__TILE__L1-1",
+    "pragma_dict": {
+      "__PARA__L0": 32,
+      "__PARA__L1": 1,
+      "__PARA__L2": 64,
+      "__PIPE__L0": "off",
+      "__PIPE__L1": "NA",
+      "__TILE__L0": 1,
+      "__TILE__L1": 1
+    },
+    "origin_tag": "pool:blind",
+    "pg_rank": 4,
+    "pg_pred_perf": 7745.77437126213
+  },
+  {
+    "kernel": "gemm-ncubed",
+    "canonical_key": "__PARA__L0-16.__PARA__L1-1.__PARA__L2-1.__PIPE__L0-off.__PIPE__L1-flatten.__TILE__L0-2.__TILE__L1-1",
+    "pragma_dict": {
+      "__PARA__L0": 16,
+      "__PARA__L1": 1,
+      "__PARA__L2": 1,
+      "__PIPE__L0": "off",
+      "__PIPE__L1": "flatten",
+      "__TILE__L0": 2,
+      "__TILE__L1": 1
+    },
+    "origin_tag": "pool:blind",
+    "pg_rank": 5,
+    "pg_pred_perf": 6994.497123111603
+  },
+  {
+    "kernel": "gemm-ncubed",
+    "canonical_key": "__PARA__L0-16.__PARA__L1-1.__PARA__L2-1.__PIPE__L0-off.__PIPE__L1-flatten.__TILE__L0-4.__TILE__L1-1",
+    "pragma_dict": {
+      "__PARA__L0": 16,
+      "__PARA__L1": 1,
+      "__PARA__L2": 1,
+      "__PIPE__L0": "off",
+      "__PIPE__L1": "flatten",
+      "__TILE__L0": 4,
+      "__TILE__L1": 1
+    },
+    "origin_tag": "pool:blind",
+    "pg_rank": 6,
+    "pg_pred_perf": 7406.0074421165555
+  },
+  {
+    "kernel": "gemm-ncubed",
+    "canonical_key": "__PARA__L0-2.__PARA__L1-1.__PARA__L2-1.__PIPE__L0-flatten.__PIPE__L1-off.__TILE__L0-1.__TILE__L1-1",
+    "pragma_dict": {
+      "__PARA__L0": 2,
+      "__PARA__L1": 1,
+      "__PARA__L2": 1,
+      "__PIPE__L0": "flatten",
+      "__PIPE__L1": "off",
+      "__TILE__L0": 1,
+      "__TILE__L1": 1
+    },
+    "origin_tag": "llm:S2",
+    "pg_rank": 7,
+    "pg_pred_perf": 922145.3090881669
+  },
+  {
+    "kernel": "gemm-ncubed",
+    "canonical_key": "__PARA__L0-1.__PARA__L1-1.__PARA__L2-64.__PIPE__L0-off.__PIPE__L1-NA.__TILE__L0-1.__TILE__L1-1",
+    "pragma_dict": {
+      "__PARA__L0": 1,
+      "__PARA__L1": 1,
+      "__PARA__L2": 64,
+      "__PIPE__L0": "off",
+      "__PIPE__L1": "NA",
+      "__TILE__L0": 1,
+      "__TILE__L1": 1
+    },
+    "origin_tag": "llm:S2",
+    "pg_rank": 8,
+    "pg_pred_perf": 4902.269113848485
+  },
+  {
+    "kernel": "gemm-ncubed",
+    "canonical_key": "__PARA__L0-1.__PARA__L1-1.__PARA__L2-64.__PIPE__L0-NA.__PIPE__L1-off.__TILE__L0-1.__TILE__L1-1",
+    "pragma_dict": {
+      "__PARA__L0": 1,
+      "__PARA__L1": 1,
+      "__PARA__L2": 64,
+      "__PIPE__L0": "NA",
+      "__PIPE__L1": "off",
+      "__TILE__L0": 1,
+      "__TILE__L1": 1
+    },
+    "origin_tag": "llm:S2",
+    "pg_rank": 9,
+    "pg_pred_perf": 5169.425593009711
+  },
+  {
+    "kernel": "gemm-ncubed",
+    "canonical_key": "__PARA__L0-1.__PARA__L1-64.__PARA__L2-64.__PIPE__L0-off.__PIPE__L1-off.__TILE__L0-2.__TILE__L1-1",
+    "pragma_dict": {
+      "__PARA__L0": 1,
+      "__PARA__L1": 64,
+      "__PARA__L2": 64,
+      "__PIPE__L0": "off",
+      "__PIPE__L1": "off",
+      "__TILE__L0": 2,
+      "__TILE__L1": 1
+    },
+    "origin_tag": "llm:S4",
+    "pg_rank": 10,
+    "pg_pred_perf": 21341.640183165997
+  },
+  {
+    "kernel": "stencil",
+    "canonical_key": "__PARA__L0-1.__PARA__L1-8.__PIPE__L0-off.__PIPE__L1-flatten.__PIPE__L2-off.__TILE__L0-126.__TILE__L1-1",
+    "pragma_dict": {
+      "__PARA__L0": 1,
+      "__PARA__L1": 8,
+      "__PIPE__L0": "off",
+      "__PIPE__L1": "flatten",
+      "__PIPE__L2": "off",
+      "__TILE__L0": 126,
+      "__TILE__L1": 1
+    },
+    "origin_tag": "pool:blind",
+    "pg_rank": 1,
+    "pg_pred_perf": 4867.611065985821
+  },
+  {
+    "kernel": "stencil",
+    "canonical_key": "__PARA__L0-2.__PARA__L1-1.__PIPE__L0-off.__PIPE__L1-NA.__PIPE__L2-off.__TILE__L0-1.__TILE__L1-1",
+    "pragma_dict": {
+      "__PARA__L0": 2,
+      "__PARA__L1": 1,
+      "__PIPE__L0": "off",
+      "__PIPE__L1": "NA",
+      "__PIPE__L2": "off",
+      "__TILE__L0": 1,
+      "__TILE__L1": 1
+    },
+    "origin_tag": "pool:blind",
+    "pg_rank": 2,
+    "pg_pred_perf": 156772.7299034946
+  },
+  {
+    "kernel": "stencil",
+    "canonical_key": "__PARA__L0-1.__PARA__L1-31.__PIPE__L0-off.__PIPE__L1-flatten.__PIPE__L2-off.__TILE__L0-1.__TILE__L1-2",
+    "pragma_dict": {
+      "__PARA__L0": 1,
+      "__PARA__L1": 31,
+      "__PIPE__L0": "off",
+      "__PIPE__L1": "flatten",
+      "__PIPE__L2": "off",
+      "__TILE__L0": 1,
+      "__TILE__L1": 2
+    },
+    "origin_tag": "pool:blind",
+    "pg_rank": 3,
+    "pg_pred_perf": 2333.0833830939237
+  },
+  {
+    "kernel": "stencil",
+    "canonical_key": "__PARA__L0-9.__PARA__L1-16.__PIPE__L0-off.__PIPE__L1-flatten.__PIPE__L2-off.__TILE__L0-1.__TILE__L1-1",
+    "pragma_dict": {
+      "__PARA__L0": 9,
+      "__PARA__L1": 16,
+      "__PIPE__L0": "off",
+      "__PIPE__L1": "flatten",
+      "__PIPE__L2": "off",
+      "__TILE__L0": 1,
+      "__TILE__L1": 1
+    },
+    "origin_tag": "pool:blind",
+    "pg_rank": 4,
+    "pg_pred_perf": 9566.897895491176
+  },
+  {
+    "kernel": "stencil",
+    "canonical_key": "__PARA__L0-1.__PARA__L1-2.__PIPE__L0-NA.__PIPE__L1-flatten.__PIPE__L2-off.__TILE__L0-126.__TILE__L1-1",
+    "pragma_dict": {
+      "__PARA__L0": 1,
+      "__PARA__L1": 2,
+      "__PIPE__L0": "NA",
+      "__PIPE__L1": "flatten",
+      "__PIPE__L2": "off",
+      "__TILE__L0": 126,
+      "__TILE__L1": 1
+    },
+    "origin_tag": "pool:blind",
+    "pg_rank": 5,
+    "pg_pred_perf": 5055.640112438982
+  },
+  {
+    "kernel": "stencil",
+    "canonical_key": "__PARA__L0-1.__PARA__L1-1.__PIPE__L0-NA.__PIPE__L1-off.__PIPE__L2-off.__TILE__L0-1.__TILE__L1-1",
+    "pragma_dict": {
+      "__PARA__L0": 1,
+      "__PARA__L1": 1,
+      "__PIPE__L0": "NA",
+      "__PIPE__L1": "off",
+      "__PIPE__L2": "off",
+      "__TILE__L0": 1,
+      "__TILE__L1": 1
+    },
+    "origin_tag": "llm:S3",
+    "pg_rank": 6,
+    "pg_pred_perf": 69220.86877212871
+  },
+  {
+    "kernel": "stencil",
+    "canonical_key": "__PARA__L0-4.__PARA__L1-1.__PIPE__L0-flatten.__PIPE__L1-off.__PIPE__L2-off.__TILE__L0-1.__TILE__L1-1",
+    "pragma_dict": {
+      "__PARA__L0": 4,
+      "__PARA__L1": 1,
+      "__PIPE__L0": "flatten",
+      "__PIPE__L1": "off",
+      "__PIPE__L2": "off",
+      "__TILE__L0": 1,
+      "__TILE__L1": 1
+    },
+    "origin_tag": "llm:S1",
+    "pg_rank": 7,
+    "pg_pred_perf": 1306.1209687775429
+  },
+  {
+    "kernel": "stencil",
+    "canonical_key": "__PARA__L0-1.__PARA__L1-62.__PIPE__L0-off.__PIPE__L1-NA.__PIPE__L2-off.__TILE__L0-1.__TILE__L1-1",
+    "pragma_dict": {
+      "__PARA__L0": 1,
+      "__PARA__L1": 62,
+      "__PIPE__L0": "off",
+      "__PIPE__L1": "NA",
+      "__PIPE__L2": "off",
+      "__TILE__L0": 1,
+      "__TILE__L1": 1
+    },
+    "origin_tag": "llm:S4",
+    "pg_rank": 8,
+    "pg_pred_perf": 459864.7727059242
+  },
+  {
+    "kernel": "stencil",
+    "canonical_key": "__PARA__L0-1.__PARA__L1-62.__PIPE__L0-off.__PIPE__L1-off.__PIPE__L2-flatten.__TILE__L0-1.__TILE__L1-1",
+    "pragma_dict": {
+      "__PARA__L0": 1,
+      "__PARA__L1": 62,
+      "__PIPE__L0": "off",
+      "__PIPE__L1": "off",
+      "__PIPE__L2": "flatten",
+      "__TILE__L0": 1,
+      "__TILE__L1": 1
+    },
+    "origin_tag": "llm:S4",
+    "pg_rank": 9,
+    "pg_pred_perf": 703485.6412293601
+  },
+  {
+    "kernel": "stencil",
+    "canonical_key": "__PARA__L0-1.__PARA__L1-62.__PIPE__L0-NA.__PIPE__L1-off.__PIPE__L2-off.__TILE__L0-1.__TILE__L1-1",
+    "pragma_dict": {
+      "__PARA__L0": 1,
+      "__PARA__L1": 62,
+      "__PIPE__L0": "NA",
+      "__PIPE__L1": "off",
+      "__PIPE__L2": "off",
+      "__TILE__L0": 1,
+      "__TILE__L1": 1
+    },
+    "origin_tag": "llm:S4",
+    "pg_rank": 10,
+    "pg_pred_perf": 584466.4593440051
+  },
+  {
+    "kernel": "atax",
+    "canonical_key": "__PARA__L0-8.__PARA__L0_0-1.__PARA__L0_1-1.__PIPE__L0-flatten.__TILE__L0-8",
+    "pragma_dict": {
+      "__PARA__L0": 8,
+      "__PARA__L0_0": 1,
+      "__PARA__L0_1": 1,
+      "__PIPE__L0": "flatten",
+      "__TILE__L0": 8
+    },
+    "origin_tag": "pool:near",
+    "pg_rank": 1,
+    "pg_pred_perf": 14401.266947088634
+  },
+  {
+    "kernel": "atax",
+    "canonical_key": "__PARA__L0-16.__PARA__L0_0-1.__PARA__L0_1-1.__PIPE__L0-flatten.__TILE__L0-4",
+    "pragma_dict": {
+      "__PARA__L0": 16,
+      "__PARA__L0_0": 1,
+      "__PARA__L0_1": 1,
+      "__PIPE__L0": "flatten",
+      "__TILE__L0": 4
+    },
+    "origin_tag": "pool:near",
+    "pg_rank": 2,
+    "pg_pred_perf": 17038.78993784253
+  },
+  {
+    "kernel": "atax",
+    "canonical_key": "__PARA__L0-8.__PARA__L0_0-1.__PARA__L0_1-1.__PIPE__L0-flatten.__TILE__L0-4",
+    "pragma_dict": {
+      "__PARA__L0": 8,
+      "__PARA__L0_0": 1,
+      "__PARA__L0_1": 1,
+      "__PIPE__L0": "flatten",
+      "__TILE__L0": 4
+    },
+    "origin_tag": "pool:near",
+    "pg_rank": 3,
+    "pg_pred_perf": 17372.67481980619
+  },
+  {
+    "kernel": "atax",
+    "canonical_key": "__PARA__L0-4.__PARA__L0_0-1.__PARA__L0_1-1.__PIPE__L0-flatten.__TILE__L0-8",
+    "pragma_dict": {
+      "__PARA__L0": 4,
+      "__PARA__L0_0": 1,
+      "__PARA__L0_1": 1,
+      "__PIPE__L0": "flatten",
+      "__TILE__L0": 8
+    },
+    "origin_tag": "pool:blind",
+    "pg_rank": 4,
+    "pg_pred_perf": 14769.679237941345
+  },
+  {
+    "kernel": "atax",
+    "canonical_key": "__PARA__L0-4.__PARA__L0_0-1.__PARA__L0_1-1.__PIPE__L0-flatten.__TILE__L0-4",
+    "pragma_dict": {
+      "__PARA__L0": 4,
+      "__PARA__L0_0": 1,
+      "__PARA__L0_1": 1,
+      "__PIPE__L0": "flatten",
+      "__TILE__L0": 4
+    },
+    "origin_tag": "pool:blind",
+    "pg_rank": 5,
+    "pg_pred_perf": 18563.732117241958
+  },
+  {
+    "kernel": "atax",
+    "canonical_key": "__PARA__L0-2.__PARA__L0_0-1.__PARA__L0_1-1.__PIPE__L0-flatten.__TILE__L0-8",
+    "pragma_dict": {
+      "__PARA__L0": 2,
+      "__PARA__L0_0": 1,
+      "__PARA__L0_1": 1,
+      "__PIPE__L0": "flatten",
+      "__TILE__L0": 8
+    },
+    "origin_tag": "pool:blind",
+    "pg_rank": 6,
+    "pg_pred_perf": 22419.411424000245
+  },
+  {
+    "kernel": "atax",
+    "canonical_key": "__PARA__L0-4.__PARA__L0_0-124.__PARA__L0_1-124.__PIPE__L0-NA.__TILE__L0-1",
+    "pragma_dict": {
+      "__PARA__L0": 4,
+      "__PARA__L0_0": 124,
+      "__PARA__L0_1": 124,
+      "__PIPE__L0": "NA",
+      "__TILE__L0": 1
+    },
+    "origin_tag": "llm:S2",
+    "pg_rank": 7,
+    "pg_pred_perf": 5714.894719492138
+  },
+  {
+    "kernel": "atax",
+    "canonical_key": "__PARA__L0-4.__PARA__L0_0-124.__PARA__L0_1-124.__PIPE__L0-off.__TILE__L0-1",
+    "pragma_dict": {
+      "__PARA__L0": 4,
+      "__PARA__L0_0": 124,
+      "__PARA__L0_1": 124,
+      "__PIPE__L0": "off",
+      "__TILE__L0": 1
+    },
+    "origin_tag": "llm:S3",
+    "pg_rank": 8,
+    "pg_pred_perf": 6051.889679973708
+  },
+  {
+    "kernel": "atax",
+    "canonical_key": "__PARA__L0-8.__PARA__L0_0-124.__PARA__L0_1-124.__PIPE__L0-off.__TILE__L0-1",
+    "pragma_dict": {
+      "__PARA__L0": 8,
+      "__PARA__L0_0": 124,
+      "__PARA__L0_1": 124,
+      "__PIPE__L0": "off",
+      "__TILE__L0": 1
+    },
+    "origin_tag": "llm:S4",
+    "pg_rank": 9,
+    "pg_pred_perf": 6482.861539581638
+  },
+  {
+    "kernel": "atax",
+    "canonical_key": "__PARA__L0-8.__PARA__L0_0-1.__PARA__L0_1-1.__PIPE__L0-flatten.__TILE__L0-1",
+    "pragma_dict": {
+      "__PARA__L0": 8,
+      "__PARA__L0_0": 1,
+      "__PARA__L0_1": 1,
+      "__PIPE__L0": "flatten",
+      "__TILE__L0": 1
+    },
+    "origin_tag": "llm:S2",
+    "pg_rank": 10,
+    "pg_pred_perf": 8662.162892599628
+  },
+  {
+    "kernel": "bicg",
+    "canonical_key": "__PARA__L0-29.__PARA__L1-1.__PARA__L2-116.__PIPE__L1-off.__TILE__L1-1",
+    "pragma_dict": {
+      "__PARA__L0": 29,
+      "__PARA__L1": 1,
+      "__PARA__L2": 116,
+      "__PIPE__L1": "off",
+      "__TILE__L1": 1
+    },
+    "origin_tag": "pool:near",
+    "pg_rank": 1,
+    "pg_pred_perf": 122016.89351089128
+  },
+  {
+    "kernel": "bicg",
+    "canonical_key": "__PARA__L0-32.__PARA__L1-1.__PARA__L2-116.__PIPE__L1-off.__TILE__L1-1",
+    "pragma_dict": {
+      "__PARA__L0": 32,
+      "__PARA__L1": 1,
+      "__PARA__L2": 116,
+      "__PIPE__L1": "off",
+      "__TILE__L1": 1
+    },
+    "origin_tag": "pool:near",
+    "pg_rank": 2,
+    "pg_pred_perf": 123547.00614962267
+  },
+  {
+    "kernel": "bicg",
+    "canonical_key": "__PARA__L0-16.__PARA__L1-4.__PARA__L2-1.__PIPE__L1-flatten.__TILE__L1-1",
+    "pragma_dict": {
+      "__PARA__L0": 16,
+      "__PARA__L1": 4,
+      "__PARA__L2": 1,
+      "__PIPE__L1": "flatten",
+      "__TILE__L1": 1
+    },
+    "origin_tag": "pool:blind",
+    "pg_rank": 3,
+    "pg_pred_perf": 5559.888600380297
+  },
+  {
+    "kernel": "bicg",
+    "canonical_key": "__PARA__L0-2.__PARA__L1-4.__PARA__L2-1.__PIPE__L1-flatten.__TILE__L1-1",
+    "pragma_dict": {
+      "__PARA__L0": 2,
+      "__PARA__L1": 4,
+      "__PARA__L2": 1,
+      "__PIPE__L1": "flatten",
+      "__TILE__L1": 1
+    },
+    "origin_tag": "pool:blind",
+    "pg_rank": 4,
+    "pg_pred_perf": 5570.689730483741
+  },
+  {
+    "kernel": "bicg",
+    "canonical_key": "__PARA__L0-8.__PARA__L1-8.__PARA__L2-1.__PIPE__L1-flatten.__TILE__L1-1",
+    "pragma_dict": {
+      "__PARA__L0": 8,
+      "__PARA__L1": 8,
+      "__PARA__L2": 1,
+      "__PIPE__L1": "flatten",
+      "__TILE__L1": 1
+    },
+    "origin_tag": "pool:blind",
+    "pg_rank": 5,
+    "pg_pred_perf": 5673.94769775023
+  },
+  {
+    "kernel": "bicg",
+    "canonical_key": "__PARA__L0-1.__PARA__L1-4.__PARA__L2-116.__PIPE__L1-off.__TILE__L1-1",
+    "pragma_dict": {
+      "__PARA__L0": 1,
+      "__PARA__L1": 4,
+      "__PARA__L2": 116,
+      "__PIPE__L1": "off",
+      "__TILE__L1": 1
+    },
+    "origin_tag": "llm:S1",
+    "pg_rank": 6,
+    "pg_pred_perf": 120304.80040376194
+  },
+  {
+    "kernel": "bicg",
+    "canonical_key": "__PARA__L0-4.__PARA__L1-1.__PARA__L2-116.__PIPE__L1-off.__TILE__L1-1",
+    "pragma_dict": {
+      "__PARA__L0": 4,
+      "__PARA__L1": 1,
+      "__PARA__L2": 116,
+      "__PIPE__L1": "off",
+      "__TILE__L1": 1
+    },
+    "origin_tag": "llm:S1",
+    "pg_rank": 7,
+    "pg_pred_perf": 147327.17056080274
+  },
+  {
+    "kernel": "bicg",
+    "canonical_key": "__PARA__L0-2.__PARA__L1-2.__PARA__L2-116.__PIPE__L1-off.__TILE__L1-1",
+    "pragma_dict": {
+      "__PARA__L0": 2,
+      "__PARA__L1": 2,
+      "__PARA__L2": 116,
+      "__PIPE__L1": "off",
+      "__TILE__L1": 1
+    },
+    "origin_tag": "llm:S1",
+    "pg_rank": 8,
+    "pg_pred_perf": 138838.7030858231
+  },
+  {
+    "kernel": "bicg",
+    "canonical_key": "__PARA__L0-2.__PARA__L1-8.__PARA__L2-1.__PIPE__L1-flatten.__TILE__L1-1",
+    "pragma_dict": {
+      "__PARA__L0": 2,
+      "__PARA__L1": 8,
+      "__PARA__L2": 1,
+      "__PIPE__L1": "flatten",
+      "__TILE__L1": 1
+    },
+    "origin_tag": "llm:S2",
+    "pg_rank": 9,
+    "pg_pred_perf": 5251.828069037796
+  },
+  {
+    "kernel": "bicg",
+    "canonical_key": "__PARA__L0-1.__PARA__L1-1.__PARA__L2-116.__PIPE__L1-NA.__TILE__L1-1",
+    "pragma_dict": {
+      "__PARA__L0": 1,
+      "__PARA__L1": 1,
+      "__PARA__L2": 116,
+      "__PIPE__L1": "NA",
+      "__TILE__L1": 1
+    },
+    "origin_tag": "llm:S2",
+    "pg_rank": 10,
+    "pg_pred_perf": 153471.3814254513
+  },
+  {
+    "kernel": "jacobi-1d",
+    "canonical_key": "__PARA__L0-40.__PARA__L1-118.__PARA__L2-118.__PIPE__L0-off.__TILE__L0-1",
+    "pragma_dict": {
+      "__PARA__L0": 40,
+      "__PARA__L1": 118,
+      "__PARA__L2": 118,
+      "__PIPE__L0": "off",
+      "__TILE__L0": 1
+    },
+    "origin_tag": "pool:near",
+    "pg_rank": 1,
+    "pg_pred_perf": 3328.6561724294934
+  },
+  {
+    "kernel": "jacobi-1d",
+    "canonical_key": "__PARA__L0-4.__PARA__L1-1.__PARA__L2-1.__PIPE__L0-flatten.__TILE__L0-1",
+    "pragma_dict": {
+      "__PARA__L0": 4,
+      "__PARA__L1": 1,
+      "__PARA__L2": 1,
+      "__PIPE__L0": "flatten",
+      "__TILE__L0": 1
+    },
+    "origin_tag": "pool:near",
+    "pg_rank": 2,
+    "pg_pred_perf": 2898.0684740191405
+  },
+  {
+    "kernel": "jacobi-1d",
+    "canonical_key": "__PARA__L0-10.__PARA__L1-1.__PARA__L2-1.__PIPE__L0-flatten.__TILE__L0-1",
+    "pragma_dict": {
+      "__PARA__L0": 10,
+      "__PARA__L1": 1,
+      "__PARA__L2": 1,
+      "__PIPE__L0": "flatten",
+      "__TILE__L0": 1
+    },
+    "origin_tag": "llm:S3",
+    "pg_rank": 3,
+    "pg_pred_perf": 2776.4604722188883
+  },
+  {
+    "kernel": "jacobi-1d",
+    "canonical_key": "__PARA__L0-2.__PARA__L1-118.__PARA__L2-32.__PIPE__L0-NA.__TILE__L0-1",
+    "pragma_dict": {
+      "__PARA__L0": 2,
+      "__PARA__L1": 118,
+      "__PARA__L2": 32,
+      "__PIPE__L0": "NA",
+      "__TILE__L0": 1
+    },
+    "origin_tag": "pool:blind",
+    "pg_rank": 4,
+    "pg_pred_perf": 4273.263115564273
+  },
+  {
+    "kernel": "jacobi-1d",
+    "canonical_key": "__PARA__L0-2.__PARA__L1-1.__PARA__L2-1.__PIPE__L0-flatten.__TILE__L0-1",
+    "pragma_dict": {
+      "__PARA__L0": 2,
+      "__PARA__L1": 1,
+      "__PARA__L2": 1,
+      "__PIPE__L0": "flatten",
+      "__TILE__L0": 1
+    },
+    "origin_tag": "llm:S3",
+    "pg_rank": 5,
+    "pg_pred_perf": 3268.744699793339
+  },
+  {
+    "kernel": "jacobi-1d",
+    "canonical_key": "__PARA__L0-2.__PARA__L1-1.__PARA__L2-1.__PIPE__L0-flatten.__TILE__L0-8",
+    "pragma_dict": {
+      "__PARA__L0": 2,
+      "__PARA__L1": 1,
+      "__PARA__L2": 1,
+      "__PIPE__L0": "flatten",
+      "__TILE__L0": 8
+    },
+    "origin_tag": "pool:blind",
+    "pg_rank": 6,
+    "pg_pred_perf": 4255.48429256167
+  },
+  {
+    "kernel": "jacobi-1d",
+    "canonical_key": "__PARA__L0-1.__PARA__L1-1.__PARA__L2-1.__PIPE__L0-NA.__TILE__L0-1",
+    "pragma_dict": {
+      "__PARA__L0": 1,
+      "__PARA__L1": 1,
+      "__PARA__L2": 1,
+      "__PIPE__L0": "NA",
+      "__TILE__L0": 1
+    },
+    "origin_tag": "llm:S2",
+    "pg_rank": 7,
+    "pg_pred_perf": 10912.607362876224
+  },
+  {
+    "kernel": "jacobi-1d",
+    "canonical_key": "__PARA__L0-8.__PARA__L1-118.__PARA__L2-118.__PIPE__L0-NA.__TILE__L0-1",
+    "pragma_dict": {
+      "__PARA__L0": 8,
+      "__PARA__L1": 118,
+      "__PARA__L2": 118,
+      "__PIPE__L0": "NA",
+      "__TILE__L0": 1
+    },
+    "origin_tag": "llm:S2",
+    "pg_rank": 8,
+    "pg_pred_perf": 4745.318972267662
+  },
+  {
+    "kernel": "gemm-blocked",
+    "canonical_key": "__PARA__L2-4.__PIPE__L0-off.__PIPE__L1-off.__PIPE__L2-flatten.__PIPE__L3-off.__TILE__L0-1.__TILE__L1-1.__TILE__L2-1.__TILE__L3-1",
+    "pragma_dict": {
+      "__PARA__L2": 4,
+      "__PIPE__L0": "off",
+      "__PIPE__L1": "off",
+      "__PIPE__L2": "flatten",
+      "__PIPE__L3": "off",
+      "__TILE__L0": 1,
+      "__TILE__L1": 1,
+      "__TILE__L2": 1,
+      "__TILE__L3": 1
+    },
+    "origin_tag": "pool:near",
+    "pg_rank": 1,
+    "pg_pred_perf": 2648.424686988673
+  },
+  {
+    "kernel": "gemm-blocked",
+    "canonical_key": "__PARA__L2-4.__PIPE__L0-off.__PIPE__L1-off.__PIPE__L2-flatten.__PIPE__L3-off.__TILE__L0-1.__TILE__L1-8.__TILE__L2-1.__TILE__L3-1",
+    "pragma_dict": {
+      "__PARA__L2": 4,
+      "__PIPE__L0": "off",
+      "__PIPE__L1": "off",
+      "__PIPE__L2": "flatten",
+      "__PIPE__L3": "off",
+      "__TILE__L0": 1,
+      "__TILE__L1": 8,
+      "__TILE__L2": 1,
+      "__TILE__L3": 1
+    },
+    "origin_tag": "pool:near",
+    "pg_rank": 2,
+    "pg_pred_perf": 2853.3552063822513
+  },
+  {
+    "kernel": "gemm-blocked",
+    "canonical_key": "__PARA__L2-16.__PIPE__L0-off.__PIPE__L1-off.__PIPE__L2-flatten.__PIPE__L3-off.__TILE__L0-1.__TILE__L1-1.__TILE__L2-2.__TILE__L3-1",
+    "pragma_dict": {
+      "__PARA__L2": 16,
+      "__PIPE__L0": "off",
+      "__PIPE__L1": "off",
+      "__PIPE__L2": "flatten",
+      "__PIPE__L3": "off",
+      "__TILE__L0": 1,
+      "__TILE__L1": 1,
+      "__TILE__L2": 2,
+      "__TILE__L3": 1
+    },
+    "origin_tag": "pool:blind",
+    "pg_rank": 3,
+    "pg_pred_perf": 44431.94310171805
+  },
+  {
+    "kernel": "gemm-blocked",
+    "canonical_key": "__PARA__L2-16.__PIPE__L0-off.__PIPE__L1-NA.__PIPE__L2-flatten.__PIPE__L3-off.__TILE__L0-1.__TILE__L1-1.__TILE__L2-2.__TILE__L3-1",
+    "pragma_dict": {
+      "__PARA__L2": 16,
+      "__PIPE__L0": "off",
+      "__PIPE__L1": "NA",
+      "__PIPE__L2": "flatten",
+      "__PIPE__L3": "off",
+      "__TILE__L0": 1,
+      "__TILE__L1": 1,
+      "__TILE__L2": 2,
+      "__TILE__L3": 1
+    },
+    "origin_tag": "pool:blind",
+    "pg_rank": 4,
+    "pg_pred_perf": 48050.27536539118
+  },
+  {
+    "kernel": "gemm-blocked",
+    "canonical_key": "__PARA__L2-16.__PIPE__L0-NA.__PIPE__L1-NA.__PIPE__L2-off.__PIPE__L3-flatten.__TILE__L0-2.__TILE__L1-1.__TILE__L2-1.__TILE__L3-1",
+    "pragma_dict": {
+      "__PARA__L2": 16,
+      "__PIPE__L0": "NA",
+      "__PIPE__L1": "NA",
+      "__PIPE__L2": "off",
+      "__PIPE__L3": "flatten",
+      "__TILE__L0": 2,
+      "__TILE__L1": 1,
+      "__TILE__L2": 1,
+      "__TILE__L3": 1
+    },
+    "origin_tag": "pool:blind",
+    "pg_rank": 5,
+    "pg_pred_perf": 287438.078833733
+  },
+  {
+    "kernel": "gemm-blocked",
+    "canonical_key": "__PARA__L2-16.__PIPE__L0-off.__PIPE__L1-off.__PIPE__L2-flatten.__PIPE__L3-off.__TILE__L0-1.__TILE__L1-1.__TILE__L2-1.__TILE__L3-1",
+    "pragma_dict": {
+      "__PARA__L2": 16,
+      "__PIPE__L0": "off",
+      "__PIPE__L1": "off",
+      "__PIPE__L2": "flatten",
+      "__PIPE__L3": "off",
+      "__TILE__L0": 1,
+      "__TILE__L1": 1,
+      "__TILE__L2": 1,
+      "__TILE__L3": 1
+    },
+    "origin_tag": "llm:S1",
+    "pg_rank": 6,
+    "pg_pred_perf": 2385.1564756456514
+  },
+  {
+    "kernel": "gemm-blocked",
+    "canonical_key": "__PARA__L2-32.__PIPE__L0-off.__PIPE__L1-off.__PIPE__L2-flatten.__PIPE__L3-off.__TILE__L0-1.__TILE__L1-1.__TILE__L2-1.__TILE__L3-1",
+    "pragma_dict": {
+      "__PARA__L2": 32,
+      "__PIPE__L0": "off",
+      "__PIPE__L1": "off",
+      "__PIPE__L2": "flatten",
+      "__PIPE__L3": "off",
+      "__TILE__L0": 1,
+      "__TILE__L1": 1,
+      "__TILE__L2": 1,
+      "__TILE__L3": 1
+    },
+    "origin_tag": "llm:S1",
+    "pg_rank": 7,
+    "pg_pred_perf": 1973.7929573971307
+  },
+  {
+    "kernel": "gemm-blocked",
+    "canonical_key": "__PARA__L2-4.__PIPE__L0-off.__PIPE__L1-off.__PIPE__L2-off.__PIPE__L3-flatten.__TILE__L0-1.__TILE__L1-1.__TILE__L2-1.__TILE__L3-1",
+    "pragma_dict": {
+      "__PARA__L2": 4,
+      "__PIPE__L0": "off",
+      "__PIPE__L1": "off",
+      "__PIPE__L2": "off",
+      "__PIPE__L3": "flatten",
+      "__TILE__L0": 1,
+      "__TILE__L1": 1,
+      "__TILE__L2": 1,
+      "__TILE__L3": 1
+    },
+    "origin_tag": "llm:S2",
+    "pg_rank": 8,
+    "pg_pred_perf": 872098.0838015334
+  },
+  {
+    "kernel": "gemm-blocked",
+    "canonical_key": "__PARA__L2-4.__PIPE__L0-off.__PIPE__L1-off.__PIPE__L2-flatten.__PIPE__L3-off.__TILE__L0-2.__TILE__L1-1.__TILE__L2-1.__TILE__L3-1",
+    "pragma_dict": {
+      "__PARA__L2": 4,
+      "__PIPE__L0": "off",
+      "__PIPE__L1": "off",
+      "__PIPE__L2": "flatten",
+      "__PIPE__L3": "off",
+      "__TILE__L0": 2,
+      "__TILE__L1": 1,
+      "__TILE__L2": 1,
+      "__TILE__L3": 1
+    },
+    "origin_tag": "llm:S3",
+    "pg_rank": 9,
+    "pg_pred_perf": 15718.506269797097
+  },
+  {
+    "kernel": "gemm-blocked",
+    "canonical_key": "__PARA__L2-4.__PIPE__L0-off.__PIPE__L1-off.__PIPE__L2-off.__PIPE__L3-flatten.__TILE__L0-2.__TILE__L1-1.__TILE__L2-1.__TILE__L3-1",
+    "pragma_dict": {
+      "__PARA__L2": 4,
+      "__PIPE__L0": "off",
+      "__PIPE__L1": "off",
+      "__PIPE__L2": "off",
+      "__PIPE__L3": "flatten",
+      "__TILE__L0": 2,
+      "__TILE__L1": 1,
+      "__TILE__L2": 1,
+      "__TILE__L3": 1
+    },
+    "origin_tag": "llm:S4",
+    "pg_rank": 10,
+    "pg_pred_perf": 632259.1131038368
+  },
+  {
+    "kernel": "gesummv",
+    "canonical_key": "__PARA__L0-32.__PARA__L1-2.__PIPE__L0-NA.__TILE__L0-1",
+    "pragma_dict": {
+      "__PARA__L0": 32,
+      "__PARA__L1": 2,
+      "__PIPE__L0": "NA",
+      "__TILE__L0": 1
+    },
+    "origin_tag": "pool:near",
+    "pg_rank": 1,
+    "pg_pred_perf": 7073.714962317633
+  },
+  {
+    "kernel": "gesummv",
+    "canonical_key": "__PARA__L0-1.__PARA__L1-90.__PIPE__L0-NA.__TILE__L0-1",
+    "pragma_dict": {
+      "__PARA__L0": 1,
+      "__PARA__L1": 90,
+      "__PIPE__L0": "NA",
+      "__TILE__L0": 1
+    },
+    "origin_tag": "pool:near",
+    "pg_rank": 2,
+    "pg_pred_perf": 10545.328965528357
+  },
+  {
+    "kernel": "gesummv",
+    "canonical_key": "__PARA__L0-2.__PARA__L1-90.__PIPE__L0-off.__TILE__L0-1",
+    "pragma_dict": {
+      "__PARA__L0": 2,
+      "__PARA__L1": 90,
+      "__PIPE__L0": "off",
+      "__TILE__L0": 1
+    },
+    "origin_tag": "llm:S1",
+    "pg_rank": 3,
+    "pg_pred_perf": 10919.491339684064
+  },
+  {
+    "kernel": "gesummv",
+    "canonical_key": "__PARA__L0-32.__PARA__L1-2.__PIPE__L0-off.__TILE__L0-1",
+    "pragma_dict": {
+      "__PARA__L0": 32,
+      "__PARA__L1": 2,
+      "__PIPE__L0": "off",
+      "__TILE__L0": 1
+    },
+    "origin_tag": "pool:near",
+    "pg_rank": 4,
+    "pg_pred_perf": 6740.740477514355
+  },
+  {
+    "kernel": "gesummv",
+    "canonical_key": "__PARA__L0-30.__PARA__L1-2.__PIPE__L0-off.__TILE__L0-1",
+    "pragma_dict": {
+      "__PARA__L0": 30,
+      "__PARA__L1": 2,
+      "__PIPE__L0": "off",
+      "__TILE__L0": 1
+    },
+    "origin_tag": "pool:near",
+    "pg_rank": 5,
+    "pg_pred_perf": 7103.061362179952
+  },
+  {
+    "kernel": "gesummv",
+    "canonical_key": "__PARA__L0-30.__PARA__L1-2.__PIPE__L0-NA.__TILE__L0-1",
+    "pragma_dict": {
+      "__PARA__L0": 30,
+      "__PARA__L1": 2,
+      "__PIPE__L0": "NA",
+      "__TILE__L0": 1
+    },
+    "origin_tag": "pool:near",
+    "pg_rank": 6,
+    "pg_pred_perf": 7376.443076807107
+  },
+  {
+    "kernel": "gesummv",
+    "canonical_key": "__PARA__L0-32.__PARA__L1-3.__PIPE__L0-off.__TILE__L0-1",
+    "pragma_dict": {
+      "__PARA__L0": 32,
+      "__PARA__L1": 3,
+      "__PIPE__L0": "off",
+      "__TILE__L0": 1
+    },
+    "origin_tag": "pool:near",
+    "pg_rank": 7,
+    "pg_pred_perf": 8228.093247219686
+  },
+  {
+    "kernel": "gesummv",
+    "canonical_key": "__PARA__L0-30.__PARA__L1-3.__PIPE__L0-off.__TILE__L0-1",
+    "pragma_dict": {
+      "__PARA__L0": 30,
+      "__PARA__L1": 3,
+      "__PIPE__L0": "off",
+      "__TILE__L0": 1
+    },
+    "origin_tag": "pool:near",
+    "pg_rank": 8,
+    "pg_pred_perf": 8370.786681033816
+  },
+  {
+    "kernel": "gesummv",
+    "canonical_key": "__PARA__L0-3.__PARA__L1-90.__PIPE__L0-off.__TILE__L0-1",
+    "pragma_dict": {
+      "__PARA__L0": 3,
+      "__PARA__L1": 90,
+      "__PIPE__L0": "off",
+      "__TILE__L0": 1
+    },
+    "origin_tag": "llm:S1",
+    "pg_rank": 9,
+    "pg_pred_perf": 10072.314681229667
+  },
+  {
+    "kernel": "doitgen",
+    "canonical_key": "__PIPE__L0-off.__PIPE__L1-off.__PIPE__L2-NA.__TILE__L0-1.__TILE__L1-2.__TILE__L2-1",
+    "pragma_dict": {
+      "__PIPE__L0": "off",
+      "__PIPE__L1": "off",
+      "__PIPE__L2": "NA",
+      "__TILE__L0": 1,
+      "__TILE__L1": 2,
+      "__TILE__L2": 1
+    },
+    "origin_tag": "pool:blind",
+    "pg_rank": 1,
+    "pg_pred_perf": 389208.90726154053
+  },
+  {
+    "kernel": "doitgen",
+    "canonical_key": "__PIPE__L0-NA.__PIPE__L1-off.__PIPE__L2-NA.__TILE__L0-1.__TILE__L1-2.__TILE__L2-1",
+    "pragma_dict": {
+      "__PIPE__L0": "NA",
+      "__PIPE__L1": "off",
+      "__PIPE__L2": "NA",
+      "__TILE__L0": 1,
+      "__TILE__L1": 2,
+      "__TILE__L2": 1
+    },
+    "origin_tag": "pool:blind",
+    "pg_rank": 2,
+    "pg_pred_perf": 389209.03590224055
+  },
+  {
+    "kernel": "doitgen",
+    "canonical_key": "__PIPE__L0-off.__PIPE__L1-off.__PIPE__L2-off.__TILE__L0-1.__TILE__L1-2.__TILE__L2-1",
+    "pragma_dict": {
+      "__PIPE__L0": "off",
+      "__PIPE__L1": "off",
+      "__PIPE__L2": "off",
+      "__TILE__L0": 1,
+      "__TILE__L1": 2,
+      "__TILE__L2": 1
+    },
+    "origin_tag": "pool:blind",
+    "pg_rank": 3,
+    "pg_pred_perf": 394188.9192246661
+  },
+  {
+    "kernel": "doitgen",
+    "canonical_key": "__PIPE__L0-NA.__PIPE__L1-off.__PIPE__L2-off.__TILE__L0-1.__TILE__L1-2.__TILE__L2-1",
+    "pragma_dict": {
+      "__PIPE__L0": "NA",
+      "__PIPE__L1": "off",
+      "__PIPE__L2": "off",
+      "__TILE__L0": 1,
+      "__TILE__L1": 2,
+      "__TILE__L2": 1
+    },
+    "origin_tag": "pool:blind",
+    "pg_rank": 4,
+    "pg_pred_perf": 394188.9192246661
+  },
+  {
+    "kernel": "doitgen",
+    "canonical_key": "__PIPE__L0-off.__PIPE__L1-off.__PIPE__L2-flatten.__TILE__L0-1.__TILE__L1-1.__TILE__L2-8",
+    "pragma_dict": {
+      "__PIPE__L0": "off",
+      "__PIPE__L1": "off",
+      "__PIPE__L2": "flatten",
+      "__TILE__L0": 1,
+      "__TILE__L1": 1,
+      "__TILE__L2": 8
+    },
+    "origin_tag": "pool:blind",
+    "pg_rank": 5,
+    "pg_pred_perf": 1758168.563557359
+  },
+  {
+    "kernel": "doitgen",
+    "canonical_key": "__PIPE__L0-off.__PIPE__L1-off.__PIPE__L2-flatten.__TILE__L0-1.__TILE__L1-1.__TILE__L2-1",
+    "pragma_dict": {
+      "__PIPE__L0": "off",
+      "__PIPE__L1": "off",
+      "__PIPE__L2": "flatten",
+      "__TILE__L0": 1,
+      "__TILE__L1": 1,
+      "__TILE__L2": 1
+    },
+    "origin_tag": "llm:S3",
+    "pg_rank": 6,
+    "pg_pred_perf": 7058216.593527121
+  },
+  {
+    "kernel": "doitgen",
+    "canonical_key": "__PIPE__L0-off.__PIPE__L1-off.__PIPE__L2-off.__TILE__L0-2.__TILE__L1-1.__TILE__L2-1",
+    "pragma_dict": {
+      "__PIPE__L0": "off",
+      "__PIPE__L1": "off",
+      "__PIPE__L2": "off",
+      "__TILE__L0": 2,
+      "__TILE__L1": 1,
+      "__TILE__L2": 1
+    },
+    "origin_tag": "llm:S4",
+    "pg_rank": 7,
+    "pg_pred_perf": 7151580.692666837
+  },
+  {
+    "kernel": "doitgen",
+    "canonical_key": "__PIPE__L0-off.__PIPE__L1-off.__PIPE__L2-off.__TILE__L0-1.__TILE__L1-1.__TILE__L2-2",
+    "pragma_dict": {
+      "__PIPE__L0": "off",
+      "__PIPE__L1": "off",
+      "__PIPE__L2": "off",
+      "__TILE__L0": 1,
+      "__TILE__L1": 1,
+      "__TILE__L2": 2
+    },
+    "origin_tag": "llm:S4",
+    "pg_rank": 8,
+    "pg_pred_perf": 7399766.429959305
+  },
+  {
+    "kernel": "doitgen",
+    "canonical_key": "__PIPE__L0-off.__PIPE__L1-off.__PIPE__L2-flatten.__TILE__L0-2.__TILE__L1-1.__TILE__L2-1",
+    "pragma_dict": {
+      "__PIPE__L0": "off",
+      "__PIPE__L1": "off",
+      "__PIPE__L2": "flatten",
+      "__TILE__L0": 2,
+      "__TILE__L1": 1,
+      "__TILE__L2": 1
+    },
+    "origin_tag": "llm:S2",
+    "pg_rank": 9,
+    "pg_pred_perf": 7061946.671456359
+  },
+  {
+    "kernel": "doitgen",
+    "canonical_key": "__PIPE__L0-off.__PIPE__L1-off.__PIPE__L2-off.__TILE__L0-4.__TILE__L1-1.__TILE__L2-1",
+    "pragma_dict": {
+      "__PIPE__L0": "off",
+      "__PIPE__L1": "off",
+      "__PIPE__L2": "off",
+      "__TILE__L0": 4,
+      "__TILE__L1": 1,
+      "__TILE__L2": 1
+    },
+    "origin_tag": "llm:S4",
+    "pg_rank": 10,
+    "pg_pred_perf": 6644251.285426877
+  },
+  {
+    "kernel": "spmv-ellpack",
+    "canonical_key": "__PARA__L0-16.__PIPE__L0-flatten.__TILE__L0-4",
+    "pragma_dict": {
+      "__PARA__L0": 16,
+      "__PIPE__L0": "flatten",
+      "__TILE__L0": 4
+    },
+    "origin_tag": "pool:blind",
+    "pg_rank": 1,
+    "pg_pred_perf": 4772.353606231955
+  },
+  {
+    "kernel": "spmv-ellpack",
+    "canonical_key": "__PARA__L0-16.__PIPE__L0-off.__TILE__L0-4",
+    "pragma_dict": {
+      "__PARA__L0": 16,
+      "__PIPE__L0": "off",
+      "__TILE__L0": 4
+    },
+    "origin_tag": "pool:blind",
+    "pg_rank": 2,
+    "pg_pred_perf": 5216.519100474803
+  },
+  {
+    "kernel": "spmv-ellpack",
+    "canonical_key": "__PARA__L0-32.__PIPE__L0-flatten.__TILE__L0-4",
+    "pragma_dict": {
+      "__PARA__L0": 32,
+      "__PIPE__L0": "flatten",
+      "__TILE__L0": 4
+    },
+    "origin_tag": "pool:blind",
+    "pg_rank": 3,
+    "pg_pred_perf": 4070.682624358875
+  },
+  {
+    "kernel": "spmv-ellpack",
+    "canonical_key": "__PARA__L0-494.__PIPE__L0-NA.__TILE__L0-1",
+    "pragma_dict": {
+      "__PARA__L0": 494,
+      "__PIPE__L0": "NA",
+      "__TILE__L0": 1
+    },
+    "origin_tag": "llm:S3",
+    "pg_rank": 4,
+    "pg_pred_perf": 13351.245003372576
+  },
+  {
+    "kernel": "spmv-ellpack",
+    "canonical_key": "__PARA__L0-16.__PIPE__L0-NA.__TILE__L0-8",
+    "pragma_dict": {
+      "__PARA__L0": 16,
+      "__PIPE__L0": "NA",
+      "__TILE__L0": 8
+    },
+    "origin_tag": "pool:blind",
+    "pg_rank": 5,
+    "pg_pred_perf": 4829.886045607258
+  },
+  {
+    "kernel": "spmv-ellpack",
+    "canonical_key": "__PARA__L0-32.__PIPE__L0-flatten.__TILE__L0-1",
+    "pragma_dict": {
+      "__PARA__L0": 32,
+      "__PIPE__L0": "flatten",
+      "__TILE__L0": 1
+    },
+    "origin_tag": "llm:S3",
+    "pg_rank": 6,
+    "pg_pred_perf": 4659.050071414063
+  },
+  {
+    "kernel": "spmv-ellpack",
+    "canonical_key": "__PARA__L0-32.__PIPE__L0-flatten.__TILE__L0-2",
+    "pragma_dict": {
+      "__PARA__L0": 32,
+      "__PIPE__L0": "flatten",
+      "__TILE__L0": 2
+    },
+    "origin_tag": "llm:S2",
+    "pg_rank": 7,
+    "pg_pred_perf": 4203.2849783905485
+  },
+  {
+    "kernel": "spmv-ellpack",
+    "canonical_key": "__PARA__L0-32.__PIPE__L0-NA.__TILE__L0-2",
+    "pragma_dict": {
+      "__PARA__L0": 32,
+      "__PIPE__L0": "NA",
+      "__TILE__L0": 2
+    },
+    "origin_tag": "llm:S2",
+    "pg_rank": 8,
+    "pg_pred_perf": 4686.336644127368
+  },
+  {
+    "kernel": "spmv-ellpack",
+    "canonical_key": "__PARA__L0-16.__PIPE__L0-flatten.__TILE__L0-2",
+    "pragma_dict": {
+      "__PARA__L0": 16,
+      "__PIPE__L0": "flatten",
+      "__TILE__L0": 2
+    },
+    "origin_tag": "llm:S3",
+    "pg_rank": 9,
+    "pg_pred_perf": 5071.1203452560585
+  }
+]

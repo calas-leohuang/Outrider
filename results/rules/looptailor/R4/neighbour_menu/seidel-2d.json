@@ -1,0 +1,258 @@
+[
+ {
+  "slot": "__PARA__L0",
+  "change": "1->2",
+  "point": {
+   "__PARA__L0": 2,
+   "__PARA__L1": 1,
+   "__PARA__L2": 118,
+   "__PIPE__L0": "off",
+   "__PIPE__L1": "flatten",
+   "__TILE__L0": 1,
+   "__TILE__L1": 1
+  },
+  "canonical_key": "__PARA__L0-2.__PARA__L1-1.__PARA__L2-118.__PIPE__L0-off.__PIPE__L1-flatten.__TILE__L0-1.__TILE__L1-1",
+  "id": "N1",
+  "anchor": "best"
+ },
+ {
+  "slot": "__PARA__L1",
+  "change": "1->2",
+  "point": {
+   "__PARA__L0": 1,
+   "__PARA__L1": 2,
+   "__PARA__L2": 118,
+   "__PIPE__L0": "off",
+   "__PIPE__L1": "flatten",
+   "__TILE__L0": 1,
+   "__TILE__L1": 1
+  },
+  "canonical_key": "__PARA__L0-1.__PARA__L1-2.__PARA__L2-118.__PIPE__L0-off.__PIPE__L1-flatten.__TILE__L0-1.__TILE__L1-1",
+  "id": "N2",
+  "anchor": "best"
+ },
+ {
+  "slot": "__PARA__L2",
+  "change": "118->1",
+  "point": {
+   "__PARA__L0": 1,
+   "__PARA__L1": 1,
+   "__PARA__L2": 1,
+   "__PIPE__L0": "off",
+   "__PIPE__L1": "flatten",
+   "__TILE__L0": 1,
+   "__TILE__L1": 1
+  },
+  "canonical_key": "__PARA__L0-1.__PARA__L1-1.__PARA__L2-1.__PIPE__L0-off.__PIPE__L1-flatten.__TILE__L0-1.__TILE__L1-1",
+  "id": "N3",
+  "anchor": "best"
+ },
+ {
+  "slot": "__TILE__L0",
+  "change": "1->2",
+  "point": {
+   "__PARA__L0": 1,
+   "__PARA__L1": 1,
+   "__PARA__L2": 118,
+   "__PIPE__L0": "off",
+   "__PIPE__L1": "flatten",
+   "__TILE__L0": 2,
+   "__TILE__L1": 1
+  },
+  "canonical_key": "__PARA__L0-1.__PARA__L1-1.__PARA__L2-118.__PIPE__L0-off.__PIPE__L1-flatten.__TILE__L0-2.__TILE__L1-1",
+  "id": "N4",
+  "anchor": "best"
+ },
+ {
+  "slot": "__TILE__L1",
+  "change": "1->2",
+  "point": {
+   "__PARA__L0": 1,
+   "__PARA__L1": 1,
+   "__PARA__L2": 118,
+   "__PIPE__L0": "off",
+   "__PIPE__L1": "flatten",
+   "__TILE__L0": 1,
+   "__TILE__L1": 2
+  },
+  "canonical_key": "__PARA__L0-1.__PARA__L1-1.__PARA__L2-118.__PIPE__L0-off.__PIPE__L1-flatten.__TILE__L0-1.__TILE__L1-2",
+  "id": "N5",
+  "anchor": "best"
+ },
+ {
+  "slot": "__PARA__L0",
+  "change": "1->2",
+  "point": {
+   "__PARA__L0": 2,
+   "__PARA__L1": 2,
+   "__PARA__L2": 118,
+   "__PIPE__L0": "off",
+   "__PIPE__L1": "off",
+   "__TILE__L0": 1,
+   "__TILE__L1": 1
+  },
+  "canonical_key": "__PARA__L0-2.__PARA__L1-2.__PARA__L2-118.__PIPE__L0-off.__PIPE__L1-off.__TILE__L0-1.__TILE__L1-1",
+  "id": "N6",
+  "anchor": "alt-structure"
+ },
+ {
+  "slot": "__PARA__L1",
+  "change": "2->4",
+  "point": {
+   "__PARA__L0": 1,
+   "__PARA__L1": 4,
+   "__PARA__L2": 118,
+   "__PIPE__L0": "off",
+   "__PIPE__L1": "off",
+   "__TILE__L0": 1,
+   "__TILE__L1": 1
+  },
+  "canonical_key": "__PARA__L0-1.__PARA__L1-4.__PARA__L2-118.__PIPE__L0-off.__PIPE__L1-off.__TILE__L0-1.__TILE__L1-1",
+  "id": "N7",
+  "anchor": "alt-structure"
+ },
+ {
+  "slot": "__PARA__L2",
+  "change": "118->32",
+  "point": {
+   "__PARA__L0": 1,
+   "__PARA__L1": 2,
+   "__PARA__L2": 32,
+   "__PIPE__L0": "off",
+   "__PIPE__L1": "off",
+   "__TILE__L0": 1,
+   "__TILE__L1": 1
+  },
+  "canonical_key": "__PARA__L0-1.__PARA__L1-2.__PARA__L2-32.__PIPE__L0-off.__PIPE__L1-off.__TILE__L0-1.__TILE__L1-1",
+  "id": "N8",
+  "anchor": "alt-structure"
+ },
+ {
+  "slot": "__PIPE__L1",
+  "change": "off->NA",
+  "point": {
+   "__PARA__L0": 1,
+   "__PARA__L1": 2,
+   "__PARA__L2": 118,
+   "__PIPE__L0": "off",
+   "__PIPE__L1": "NA",
+   "__TILE__L0": 1,
+   "__TILE__L1": 1
+  },
+  "canonical_key": "__PARA__L0-1.__PARA__L1-2.__PARA__L2-118.__PIPE__L0-off.__PIPE__L1-NA.__TILE__L0-1.__TILE__L1-1",
+  "id": "N9",
+  "anchor": "alt-structure"
+ },
+ {
+  "slot": "__TILE__L0",
+  "change": "1->2",
+  "point": {
+   "__PARA__L0": 1,
+   "__PARA__L1": 2,
+   "__PARA__L2": 118,
+   "__PIPE__L0": "off",
+   "__PIPE__L1": "off",
+   "__TILE__L0": 2,
+   "__TILE__L1": 1
+  },
+  "canonical_key": "__PARA__L0-1.__PARA__L1-2.__PARA__L2-118.__PIPE__L0-off.__PIPE__L1-off.__TILE__L0-2.__TILE__L1-1",
+  "id": "N10",
+  "anchor": "alt-structure"
+ },
+ {
+  "slot": "__TILE__L1",
+  "change": "1->2",
+  "point": {
+   "__PARA__L0": 1,
+   "__PARA__L1": 2,
+   "__PARA__L2": 118,
+   "__PIPE__L0": "off",
+   "__PIPE__L1": "off",
+   "__TILE__L0": 1,
+   "__TILE__L1": 2
+  },
+  "canonical_key": "__PARA__L0-1.__PARA__L1-2.__PARA__L2-118.__PIPE__L0-off.__PIPE__L1-off.__TILE__L0-1.__TILE__L1-2",
+  "id": "N11",
+  "anchor": "alt-structure"
+ },
+ {
+  "slot": "__PARA__L0",
+  "change": "2->4",
+  "point": {
+   "__PARA__L0": 4,
+   "__PARA__L1": 1,
+   "__PARA__L2": 118,
+   "__PIPE__L0": "off",
+   "__PIPE__L1": "off",
+   "__TILE__L0": 1,
+   "__TILE__L1": 1
+  },
+  "canonical_key": "__PARA__L0-4.__PARA__L1-1.__PARA__L2-118.__PIPE__L0-off.__PIPE__L1-off.__TILE__L0-1.__TILE__L1-1",
+  "id": "N12",
+  "anchor": "alt-structure"
+ },
+ {
+  "slot": "__PARA__L2",
+  "change": "118->32",
+  "point": {
+   "__PARA__L0": 2,
+   "__PARA__L1": 1,
+   "__PARA__L2": 32,
+   "__PIPE__L0": "off",
+   "__PIPE__L1": "off",
+   "__TILE__L0": 1,
+   "__TILE__L1": 1
+  },
+  "canonical_key": "__PARA__L0-2.__PARA__L1-1.__PARA__L2-32.__PIPE__L0-off.__PIPE__L1-off.__TILE__L0-1.__TILE__L1-1",
+  "id": "N13",
+  "anchor": "alt-structure"
+ },
+ {
+  "slot": "__PIPE__L1",
+  "change": "off->NA",
+  "point": {
+   "__PARA__L0": 2,
+   "__PARA__L1": 1,
+   "__PARA__L2": 118,
+   "__PIPE__L0": "off",
+   "__PIPE__L1": "NA",
+   "__TILE__L0": 1,
+   "__TILE__L1": 1
+  },
+  "canonical_key": "__PARA__L0-2.__PARA__L1-1.__PARA__L2-118.__PIPE__L0-off.__PIPE__L1-NA.__TILE__L0-1.__TILE__L1-1",
+  "id": "N14",
+  "anchor": "alt-structure"
+ },
+ {
+  "slot": "__TILE__L0",
+  "change": "1->2",
+  "point": {
+   "__PARA__L0": 2,
+   "__PARA__L1": 1,
+   "__PARA__L2": 118,
+   "__PIPE__L0": "off",
+   "__PIPE__L1": "off",
+   "__TILE__L0": 2,
+   "__TILE__L1": 1
+  },
+  "canonical_key": "__PARA__L0-2.__PARA__L1-1.__PARA__L2-118.__PIPE__L0-off.__PIPE__L1-off.__TILE__L0-2.__TILE__L1-1",
+  "id": "N15",
+  "anchor": "alt-structure"
+ },
+ {
+  "slot": "__TILE__L1",
+  "change": "1->2",
+  "point": {
+   "__PARA__L0": 2,
+   "__PARA__L1": 1,
+   "__PARA__L2": 118,
+   "__PIPE__L0": "off",
+   "__PIPE__L1": "off",
+   "__TILE__L0": 1,
+   "__TILE__L1": 2
+  },
+  "canonical_key": "__PARA__L0-2.__PARA__L1-1.__PARA__L2-118.__PIPE__L0-off.__PIPE__L1-off.__TILE__L0-1.__TILE__L1-2",
+  "id": "N16",
+  "anchor": "alt-structure"
+ }
+]

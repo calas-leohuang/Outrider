@@ -1,0 +1,83 @@
+{
+  "2mm": [],
+  "3mm": [],
+  "adi": [],
+  "atax": [],
+  "bicg": [],
+  "doitgen": [],
+  "fdtd-2d": [],
+  "gemm-blocked": [],
+  "gemm-ncubed": [
+    {
+      "family": "F3",
+      "strategy": "S2",
+      "rationale": "F3 is the menu's untried multi-axis structural family: same 4096 copies as the best but distributed 16x16x16 across the three loops, testing a coupling that R0 never sampled.",
+      "_rejected_because": [
+        "physical guard: copies>DSP_CAP or IR>IR_MAX"
+      ]
+    }
+  ],
+  "gemm-p": [],
+  "gemver": [],
+  "gesummv": [],
+  "heat-3d": [
+    {
+      "point": {
+        "__PARA__L0": 1,
+        "__PIPE__L0": "",
+        "__PIPE__L1": "off",
+        "__PIPE__L2": "off",
+        "__PIPE__L3": "off",
+        "__PIPE__L4": "off",
+        "__TILE__L0": 1,
+        "__TILE__L1": 1,
+        "__TILE__L2": 1,
+        "__TILE__L3": 1,
+        "__TILE__L4": 1
+      },
+      "strategy": "S4",
+      "rationale": "R0 only tested L0=flatten and it timed out, so the untested plain-pipeline L0 mode is the missing high-level candidate that can attack the 250x headroom without flatten's stage explosion.",
+      "_rejected_because": [
+        "physical guard: copies>DSP_CAP or IR>IR_MAX"
+      ]
+    }
+  ],
+  "jacobi-1d": [
+    {
+      "point": {
+        "__PARA__L0": 40,
+        "__PARA__L1": 118,
+        "__PARA__L2": 118,
+        "__PIPE__L0": "",
+        "__TILE__L0": 1
+      },
+      "strategy": "S4",
+      "rationale": "The 803-cycle 40/118/118 point used PIPE=NA; the untested legal PIPE='' state is the remaining one-pragma toggle that could make the strongest no-flatten family pipeline below the flatten plateau.",
+      "_rejected_because": [
+        "already synthesized"
+      ]
+    }
+  ],
+  "jacobi-2d": [],
+  "mvt": [],
+  "seidel-2d": [
+    {
+      "point": {
+        "__PARA__L0": 1,
+        "__PARA__L1": 1,
+        "__PARA__L2": 118,
+        "__PIPE__L0": "",
+        "__PIPE__L1": "off",
+        "__TILE__L0": 1,
+        "__TILE__L1": 1
+      },
+      "strategy": "S3",
+      "rationale": "PIPE_L0=flatten timed out by itself, so the empty non-flatten legal pipe is a distinct scheduling probe on the same L0/L1 fused loop with no added copies.",
+      "_rejected_because": [
+        "physical guard: copies>DSP_CAP or IR>IR_MAX"
+      ]
+    }
+  ],
+  "spmv-ellpack": [],
+  "stencil": []
+}

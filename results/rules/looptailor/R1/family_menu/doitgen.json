@@ -1,0 +1,15 @@
+[
+ {
+  "kind": "flatten",
+  "point": {
+   "__PIPE__L0": "off",
+   "__PIPE__L1": "flatten",
+   "__PIPE__L2": "off",
+   "__TILE__L0": 1,
+   "__TILE__L1": 1,
+   "__TILE__L2": 1
+  },
+  "id": "F1",
+  "canonical_key": "__PIPE__L0-off.__PIPE__L1-flatten.__PIPE__L2-off.__TILE__L0-1.__TILE__L1-1.__TILE__L2-1"
+ }
+]

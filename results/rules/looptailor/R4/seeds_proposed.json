@@ -1,0 +1,736 @@
+{
+  "2mm": [
+    {
+      "neighbour": "N4",
+      "strategy": "S3",
+      "rationale": "L3 2->4 already improved the L2=1/deep-L4-L5 anchor from 3979 to 3179; apply the same one-step L3 increase to the best L2=2 anchor to attack its second-nest bottleneck."
+    },
+    {
+      "neighbour": "N3",
+      "strategy": "S3",
+      "rationale": "L2 showed a non-additive joint benefit with L3 (4579 with L2=2 alone, 3979 with L3=2 alone, 2979 with both); test the next L2 step while keeping L3=2."
+    },
+    {
+      "neighbour": "N31",
+      "strategy": "S3",
+      "rationale": "Coverage of L3=5 on the 3179 alternative anchor without PIPE_L3 flatten; the only prior L3=5 timeout had PIPE_L3 flatten, while this legal neighbor omits that flatten mechanism."
+    }
+  ],
+  "3mm": [
+    {
+      "neighbour": "N1",
+      "strategy": "S3",
+      "rationale": "L0=2 has never been synthesized with the exact winning L4=2,L5=2 pair, so this is the highest-value untouched first-nest outer-loop sweep of the best."
+    },
+    {
+      "neighbour": "N4",
+      "strategy": "S3",
+      "rationale": "L3=2 was neutral on the full L6/L7/L8 family without L4/L5, but it is untested with the exact winning pair and targets the first-nest pipeline that is still 58% of 3745 cycles."
+    },
+    {
+      "neighbour": "N15",
+      "strategy": "S3",
+      "rationale": "PIPE L3 flatten has never been combined with full innermost PARA; it is a legal pipeline toggle that attacks the src_line-22 bottleneck in the best design."
+    },
+    {
+      "neighbour": "N17",
+      "strategy": "S3",
+      "rationale": "PIPE L4 flatten on the exact winning combo is untested and targets the L4/L7 second-nest residual that L4=2 partially opened."
+    }
+  ],
+  "adi": [
+    {
+      "point": {
+        "__PARA__L0": 1,
+        "__PARA__L1": 1,
+        "__PARA__L2": 1,
+        "__PARA__L3": 16,
+        "__PARA__L4": 16,
+        "__PARA__L5": 16,
+        "__PARA__L6": 16,
+        "__PIPE__L0": "",
+        "__PIPE__L1": "off",
+        "__PIPE__L2": "off",
+        "__TILE__L0": 1,
+        "__TILE__L1": 1,
+        "__TILE__L2": 1
+      },
+      "strategy": "S4",
+      "rationale": "Fastest usable design's bottleneck is 100% on a non-pipelined trip-40 loop, and only L0 flatten has been tried (TIMEOUT), never a plain L0 pipeline; probe the untried way to attack that outer bottleneck."
+    },
+    {
+      "point": {
+        "__PARA__L0": 1,
+        "__PARA__L1": 1,
+        "__PARA__L2": 1,
+        "__PARA__L3": 8,
+        "__PARA__L4": 8,
+        "__PARA__L5": 8,
+        "__PARA__L6": 8,
+        "__PIPE__L0": "off",
+        "__PIPE__L1": "off",
+        "__PIPE__L2": "off",
+        "__TILE__L0": 1,
+        "__TILE__L1": 1,
+        "__TILE__L2": 1
+      },
+      "strategy": "S4",
+      "rationale": "All-inner-16 and all-inner-29 are nearly tied while all-inner-32 times out, so sweep the low side of the valley to see whether the unpipelined-outer bound can be reached with less scheduling pressure."
+    },
+    {
+      "point": {
+        "__PARA__L0": 1,
+        "__PARA__L1": 1,
+        "__PARA__L2": 1,
+        "__PARA__L3": 16,
+        "__PARA__L4": 16,
+        "__PARA__L5": 32,
+        "__PARA__L6": 16,
+        "__PIPE__L0": "off",
+        "__PIPE__L1": "off",
+        "__PIPE__L2": "off",
+        "__TILE__L0": 1,
+        "__TILE__L1": 1,
+        "__TILE__L2": 1
+      },
+      "strategy": "S3",
+      "rationale": "Pragma signal marks L4/L5 parallelism as USABLE, and the only OK higher-L5 trials include L5=32; raise L5 alone from the proven 16 to 32 without jointly overstacking all inner loops."
+    },
+    {
+      "family": "F6",
+      "strategy": "S2",
+      "rationale": "L6 is an untested second-path rung: L3+L6=58 reached 442801 vs L3-only 447881, but no isolated L6=58 design has been synthesized, so use this systematic family coverage probe."
+    }
+  ],
+  "atax": [
+    {
+      "family": "F1",
+      "strategy": "S2",
+      "rationale": "F1 is the untested exact-divisor 31/31 inner coupling between the known 32/32 plateau points (866/867) and the 124/124 valley floor (864)."
+    },
+    {
+      "point": {
+        "__PARA__L0": 8,
+        "__PARA__L0_0": 31,
+        "__PARA__L0_1": 124,
+        "__PIPE__L0": "off",
+        "__TILE__L0": 1
+      },
+      "strategy": "S3",
+      "rationale": "R2 showed L0=8 with L0_1=124 and L0_0=32 ties the 863 best, so stepping L0_0 to the untested divisor 31 tests whether fewer L0_0 copies preserve the same memory-limited latency."
+    },
+    {
+      "point": {
+        "__PARA__L0": 8,
+        "__PARA__L0_0": 1,
+        "__PARA__L0_1": 1,
+        "__PIPE__L0": "flatten",
+        "__TILE__L0": 1
+      },
+      "strategy": "S4",
+      "rationale": "Flatten P8 has only been tried with TILE>1 and produced no-fixed-latency, while flatten P16 with TILE=1 is usable at 962 cycles, so TILE=1 fills the missing flatten/P8 fixed-latency cell."
+    },
+    {
+      "point": {
+        "__PARA__L0": 4,
+        "__PARA__L0_0": 32,
+        "__PARA__L0_1": 32,
+        "__PIPE__L0": "off",
+        "__TILE__L0": 1
+      },
+      "strategy": "S3",
+      "rationale": "P4 is the safe outer level whose 124/124 no-flatten design is already 865, and the symmetric 32/32 inner coupling is untested at this outer level."
+    }
+  ],
+  "bicg": [
+    {
+      "point": {
+        "__PARA__L0": 4,
+        "__PARA__L1": 2,
+        "__PARA__L2": 116,
+        "__PIPE__L1": "flatten",
+        "__TILE__L1": 1
+      },
+      "strategy": "S3",
+      "rationale": "In the PIPE-off full-L2 basin, raising L1 from 1 to 2 never regressed (761→757 at L0=4), so apply the same one-step L1 refinement to the PIPE-flatten best."
+    },
+    {
+      "point": {
+        "__PARA__L0": 4,
+        "__PARA__L1": 4,
+        "__PARA__L2": 116,
+        "__PIPE__L1": "flatten",
+        "__TILE__L1": 1
+      },
+      "strategy": "S3",
+      "rationale": "Keep probing the same confirmed full-L2/flatten valley one more legal L1 rung up; copies stay well below the 1856 cliff and the resource headroom at 636 is only 19%."
+    },
+    {
+      "family": "F2",
+      "strategy": "S2",
+      "rationale": "The only strong non-full-L2 point is the 818-cycle L1=16/L2=32 structural outlier, so cover the untested mild L1=8/L2=29 bridge of that partial-L2 family without approaching the timeout cliff."
+    }
+  ],
+  "doitgen": [
+    {
+      "point": {
+        "__PIPE__L0": "off",
+        "__PIPE__L1": "flatten",
+        "__PIPE__L2": "off",
+        "__TILE__L0": 1,
+        "__TILE__L1": 20,
+        "__TILE__L2": 1
+      },
+      "strategy": "S1",
+      "rationale": "The best L0-off/L1-flatten point has never been tried with the full legal __TILE__L1=20 trip; the measured TILE_L1=2 neighbour lost fixed latency, so this tests whether a full non-partial tile behaves differently in that family."
+    },
+    {
+      "point": {
+        "__PIPE__L0": "off",
+        "__PIPE__L1": "",
+        "__PIPE__L2": "flatten",
+        "__TILE__L0": 1,
+        "__TILE__L1": 1,
+        "__TILE__L2": 4
+      },
+      "strategy": "S4",
+      "rationale": "The L1-empty/L2-flatten family also ties at 15557 cycles, but only T_L2=1/8/30 have been synthesized; sample the legal mid-tile 4 to test whether tile granularity can attack the persistent II=30 bottleneck without adding copies."
+    }
+  ],
+  "fdtd-2d": [
+    {
+      "neighbour": "N2",
+      "strategy": "S3",
+      "rationale": "R3 showed the only successful extra factor on the full-leaf fast island was L0_0=2 (12561 to 10961); legal headroom on the same slot is next at 4, so test that coordinate before adding other changes."
+    },
+    {
+      "neighbour": "N5",
+      "strategy": "S3",
+      "rationale": "On the previous full-leaf anchor, L0_2=2 was the best non-L0_0 small-middle move (11361); combine that confirmed positive axis with the current L0_0=2."
+    },
+    {
+      "neighbour": "N7",
+      "strategy": "S3",
+      "rationale": "L0_3=2 independently gave 11401 on the previous anchor, so with L0_0=2 it is the second clean untested coordinate of the same fast island."
+    },
+    {
+      "neighbour": "N1",
+      "strategy": "S3",
+      "rationale": "Outer L0=2 was nearly neutral on the previous anchor (12541 vs 12561) and is legal at eff_parallel 160; with L0_0=2 it tests the final structural axis without crossing the >160 fence."
+    },
+    {
+      "neighbour": "N3",
+      "strategy": "S3",
+      "rationale": "L0_1=2 was only slightly negative on the previous anchor (12841) while high L0_1 values time out; the low-factor value combined with L0_0=2 remains a legal coverage probe of the fast island."
+    }
+  ],
+  "gemm-blocked": [
+    {
+      "point": {
+        "__PARA__L2": 4,
+        "__PIPE__L0": "off",
+        "__PIPE__L1": "off",
+        "__PIPE__L2": "flatten",
+        "__PIPE__L3": "off",
+        "__TILE__L0": 1,
+        "__TILE__L1": 1,
+        "__TILE__L2": 8,
+        "__TILE__L3": 1
+      },
+      "strategy": "S1",
+      "rationale": "R1 proved TILE_L2 is synthesizable under the L2-flatten family, and max TILE_L2=8 with PARA=4 stays at the safe product/copy level while adding an untouched tiling axis to the 102415 plateau."
+    },
+    {
+      "point": {
+        "__PARA__L2": 32,
+        "__PIPE__L0": "off",
+        "__PIPE__L1": "off",
+        "__PIPE__L2": "",
+        "__PIPE__L3": "off",
+        "__TILE__L0": 1,
+        "__TILE__L1": 1,
+        "__TILE__L2": 1,
+        "__TILE__L3": 1
+      },
+      "strategy": "S2",
+      "rationale": "The all-off/PARA32 family is usable but unpipelined at 124161, and the legal empty-string PIPE_L2 mode has never been sampled, so this probes the missing middle pipeline mode without forcing flatten's saturated dependence wall."
+    },
+    {
+      "point": {
+        "__PARA__L2": 32,
+        "__PIPE__L0": "off",
+        "__PIPE__L1": "off",
+        "__PIPE__L2": "off",
+        "__PIPE__L3": "off",
+        "__TILE__L0": 1,
+        "__TILE__L1": 1,
+        "__TILE__L2": 1,
+        "__TILE__L3": 2
+      },
+      "strategy": "S4",
+      "rationale": "The best unpipelined no-flatten family (PARA32/all-off, 124161) has never been combined with the legal innermost L3 tile axis, which could shorten the non-pipelined bottleneck trip without adding flatten."
+    },
+    {
+      "point": {
+        "__PARA__L2": 8,
+        "__PIPE__L0": "off",
+        "__PIPE__L1": "off",
+        "__PIPE__L2": "off",
+        "__PIPE__L3": "off",
+        "__TILE__L0": 1,
+        "__TILE__L1": 1,
+        "__TILE__L2": 1,
+        "__TILE__L3": 4
+      },
+      "strategy": "S4",
+      "rationale": "No design has tiled L3 at all; this moderate-PARA/L3-tile split sweeps the deepest inner trip axis more safely than the PARA32 version, testing whether L3/_U5 controls the barrier."
+    }
+  ],
+  "gemm-ncubed": [
+    {
+      "point": {
+        "__PARA__L0": 2,
+        "__PARA__L1": 1,
+        "__PARA__L2": 64,
+        "__PIPE__L0": "",
+        "__PIPE__L1": "off",
+        "__TILE__L0": 1,
+        "__TILE__L1": 1
+      },
+      "strategy": "S3",
+      "rationale": "R3 showed L0=2,L1=1,L2=64 with PIPE_L0=off gives the 6343/81%-util outlier; toggling only PIPE_L0 from off to the no-pragma mode that upgrades the L0=1 analogue from 131239 to 4295 tests the exact cliff below 6343."
+    },
+    {
+      "point": {
+        "__PARA__L0": 4,
+        "__PARA__L1": 16,
+        "__PARA__L2": 64,
+        "__PIPE__L0": "",
+        "__PIPE__L1": "",
+        "__TILE__L0": 1,
+        "__TILE__L1": 1
+      },
+      "strategy": "S4",
+      "rationale": "This unsynthesized balanced design keeps total copies at best-OK's 4096 (4*16*64) while shifting parallelism from the fully-deep L1=64/L2=64 plateau to a shallower L0, probing whether the memory-port bottleneck can be scheduled better with a different unroll owner."
+    },
+    {
+      "point": {
+        "__PARA__L0": 2,
+        "__PARA__L1": 32,
+        "__PARA__L2": 64,
+        "__PIPE__L0": "",
+        "__PIPE__L1": "",
+        "__TILE__L0": 1,
+        "__TILE__L1": 1
+      },
+      "strategy": "S4",
+      "rationale": "Another legal 4096-copy rebalance from the known 4295 L1=32/L2=64 point: moving one L1 factor into L0 retains deep-L2 utility while making the copied path less one-sided."
+    }
+  ],
+  "gemm-p": [
+    {
+      "point": {
+        "__PARA__L0": 16,
+        "__PARA__L1": 1,
+        "__PARA__L2": 1,
+        "__PARA__L3": 70,
+        "__PIPE__L0": "off",
+        "__PIPE__L2": "off",
+        "__TILE__L0": 1,
+        "__TILE__L2": 1
+      },
+      "strategy": "S3",
+      "rationale": "Only legal downward step from best's L0=20 to 16, testing whether L0=20 is at the top of a shallow plateau while avoiding the failing +L1/L2 variants."
+    },
+    {
+      "point": {
+        "__PARA__L0": 20,
+        "__PARA__L1": 1,
+        "__PARA__L2": 1,
+        "__PARA__L3": 70,
+        "__PIPE__L0": "",
+        "__PIPE__L2": "off",
+        "__TILE__L0": 1,
+        "__TILE__L2": 1
+      },
+      "strategy": "S3",
+      "rationale": "The best's bottleneck is an unpipelined L0 trip-3 loop; flatten on L0 timed out, so test the untested non-flatten PIPE_L0 value on the exact winning para combo."
+    },
+    {
+      "point": {
+        "__PARA__L0": 8,
+        "__PARA__L1": 16,
+        "__PARA__L2": 1,
+        "__PARA__L3": 32,
+        "__PIPE__L0": "off",
+        "__PIPE__L2": "",
+        "__TILE__L0": 1,
+        "__TILE__L2": 1
+      },
+      "strategy": "S4",
+      "rationale": "R3 proved the L0=4/L1=16/L2=1/L3=32/PIPE_L2=NA pocket reaches 17056 with only 5% util; double L0 to 8 in that pocket while keeping L2=1 to exploit the unused resource room without stacking the collapsed best combo."
+    },
+    {
+      "point": {
+        "__PARA__L0": 4,
+        "__PARA__L1": 16,
+        "__PARA__L2": 1,
+        "__PARA__L3": 70,
+        "__PIPE__L0": "off",
+        "__PIPE__L2": "",
+        "__TILE__L0": 1,
+        "__TILE__L2": 1
+      },
+      "strategy": "S3",
+      "rationale": "From that same 17056 pocket, raise only L3 from 32 to 70 — the axis with the largest measured single-lever gain — while keeping L0=4 and L1=16 low-complexity anchors."
+    },
+    {
+      "point": {
+        "__PARA__L0": 4,
+        "__PARA__L1": 32,
+        "__PARA__L2": 1,
+        "__PARA__L3": 32,
+        "__PIPE__L0": "off",
+        "__PIPE__L2": "",
+        "__TILE__L0": 1,
+        "__TILE__L2": 1
+      },
+      "strategy": "S3",
+      "rationale": "From the same 17056 pocket, raise L1 from 16 to 32 because max_util is only about 5%, so this structurally distinct sibling axis has resource headroom."
+    }
+  ],
+  "gemver": [
+    {
+      "point": {
+        "__PARA__L0": 2,
+        "__PARA__L1": 30,
+        "__PARA__L2": 2,
+        "__PARA__L3": 2,
+        "__PARA__L4": 1,
+        "__PARA__L5": 1,
+        "__PARA__L6": 1,
+        "__PIPE__L0": "flatten",
+        "__PIPE__L1": "flatten",
+        "__PIPE__L3": "flatten",
+        "__TILE__L0": 1,
+        "__TILE__L1": 1,
+        "__TILE__L3": 1
+      },
+      "strategy": "S3",
+      "rationale": "L2=2 improved the L0=1 member of this family (2236→2124) and is untested combined with the best's L0=2."
+    },
+    {
+      "point": {
+        "__PARA__L0": 3,
+        "__PARA__L1": 30,
+        "__PARA__L2": 1,
+        "__PARA__L3": 2,
+        "__PARA__L4": 1,
+        "__PARA__L5": 1,
+        "__PARA__L6": 1,
+        "__PIPE__L0": "flatten",
+        "__PIPE__L1": "flatten",
+        "__PIPE__L3": "flatten",
+        "__TILE__L0": 1,
+        "__TILE__L1": 1,
+        "__TILE__L3": 1
+      },
+      "strategy": "S3",
+      "rationale": "L0 1→2 gained 240 cycles in this exact L1=30/L3=2 family, so take the next legal L0 step to see whether the ladder continues."
+    },
+    {
+      "point": {
+        "__PARA__L0": 2,
+        "__PARA__L1": 30,
+        "__PARA__L2": 1,
+        "__PARA__L3": 3,
+        "__PARA__L4": 1,
+        "__PARA__L5": 1,
+        "__PARA__L6": 1,
+        "__PIPE__L0": "flatten",
+        "__PIPE__L1": "flatten",
+        "__PIPE__L3": "flatten",
+        "__TILE__L0": 1,
+        "__TILE__L1": 1,
+        "__TILE__L3": 1
+      },
+      "strategy": "S3",
+      "rationale": "L3 2→3 lowered the L0=1 family from 2236 to 2163 and is untested at the best L0=2 point, so it may attack the remaining L3-side bottleneck."
+    },
+    {
+      "point": {
+        "__PARA__L0": 4,
+        "__PARA__L1": 30,
+        "__PARA__L2": 1,
+        "__PARA__L3": 2,
+        "__PARA__L4": 1,
+        "__PARA__L5": 1,
+        "__PARA__L6": 1,
+        "__PIPE__L0": "flatten",
+        "__PIPE__L1": "flatten",
+        "__PIPE__L3": "flatten",
+        "__TILE__L0": 1,
+        "__TILE__L1": 1,
+        "__TILE__L3": 1
+      },
+      "strategy": "S3",
+      "rationale": "Since L0 doubling already improved this compound by 240 cycles and 4 divides the 120-trip loop exactly, test a stronger L0 push while holding the rest of the best point."
+    }
+  ],
+  "gesummv": [
+    {
+      "point": {
+        "__PARA__L0": 1,
+        "__PARA__L1": 18,
+        "__PIPE__L0": "",
+        "__TILE__L0": 1
+      },
+      "strategy": "S2",
+      "rationale": "Deep-partial L1=18 is a legal divisor of the 90-trip inner loop and lower-copy than the saturated L1=90 plateau; the related 466-cycle moderate-unroll probe shows this structural family is the main untested path to cut the 311-cycle bottleneck without hitting the L0=4 resource overflow."
+    },
+    {
+      "neighbour": "N1",
+      "strategy": "S3",
+      "rationale": "N1 removes PIPE flatten from the flat-family anchor, isolating whether flattening is essential for the 547-cycle L0=18 result or whether the same unroll with PIPE off avoids the stage-explosion seen when flatten is pushed to L0=30."
+    }
+  ],
+  "heat-3d": [
+    {
+      "point": {
+        "__PARA__L0": 4,
+        "__PIPE__L0": "",
+        "__PIPE__L1": "flatten",
+        "__PIPE__L2": "flatten",
+        "__PIPE__L3": "off",
+        "__PIPE__L4": "off",
+        "__TILE__L0": 1,
+        "__TILE__L1": 1,
+        "__TILE__L2": 1,
+        "__TILE__L3": 1,
+        "__TILE__L4": 1
+      },
+      "strategy": "S1",
+      "rationale": "The 777841 winner's diag attributes 100% latency to the unpipelined L0 trip40, and R2 showed PARA_L0=2 is USABLE on this combo, so stack the next L0 unroll step with the never-tried L0 pipeline option to attack exactly that bottleneck."
+    },
+    {
+      "point": {
+        "__PARA__L0": 2,
+        "__PIPE__L0": "",
+        "__PIPE__L1": "off",
+        "__PIPE__L2": "off",
+        "__PIPE__L3": "flatten",
+        "__PIPE__L4": "flatten",
+        "__TILE__L0": 1,
+        "__TILE__L1": 1,
+        "__TILE__L2": 1,
+        "__TILE__L3": 1,
+        "__TILE__L4": 1
+      },
+      "strategy": "S2",
+      "rationale": "R1's L3+L4 flatten is the only other complete two-nest flatten family and gave 1195041; adding the L0 pipeline option with the R2-proven USABLE PARA_L0=2 explores a structurally different route out of the exhausted double-flatten valley."
+    }
+  ],
+  "jacobi-1d": [
+    {
+      "family": "F4",
+      "strategy": "S2",
+      "rationale": "F4 is an untested legal sibling-couple family with L0=20 and L2=32; the all-deep no-flatten family is flat at 801-806 and flatten is a narrow plateau/timeout cliff, so this probes a missing off-flatten structural region."
+    },
+    {
+      "point": {
+        "__PARA__L0": 20,
+        "__PARA__L1": 118,
+        "__PARA__L2": 118,
+        "__PIPE__L0": "off",
+        "__TILE__L0": 1
+      },
+      "strategy": "S4",
+      "rationale": "P0=20 with both inner loops at 118 is the untested midpoint of the 16/32/40 deep-para 803 plateau; it tests whether moderate outer parallelism has any slope on the no-flatten path."
+    },
+    {
+      "neighbour": "N7",
+      "strategy": "S3",
+      "rationale": "The fastest no-flatten usable structure reached 801 at TILE=2 with only 19% max util; stepping TILE 2->4 tests whether tiling can move the no-flatten family below 801 or hits the no-fixed-latency tile cliff."
+    }
+  ],
+  "jacobi-2d": [
+    {
+      "neighbour": "N2",
+      "strategy": "S3",
+      "rationale": "Tests the single untried upward L1 step from the 6921 design; if L1=8 preserves the all-off L3=L4=88 core it may use the remaining LUT headroom, and if not it maps the copies=704 roof."
+    },
+    {
+      "neighbour": "N3",
+      "strategy": "S3",
+      "rationale": "Fills the L1=2 lower neighbour so the 6921 best's L1=4 optimum is confirmed as a real local minimum rather than an artifact of the sparse sampled grid."
+    },
+    {
+      "family": "F9",
+      "strategy": "S2",
+      "rationale": "All previous flatten timeouts occurred with high PARALLEL/tile factors; F9 is the clean low-parallelism flatten coupling and is the one structural-family item not actually synthesized in this form."
+    }
+  ],
+  "mvt": [
+    {
+      "point": {
+        "__PARA__L0": 32,
+        "__PARA__L1": 10,
+        "__PARA__L2": 1,
+        "__PARA__L3": 10,
+        "__PIPE__L0": "flatten",
+        "__PIPE__L1": "NA",
+        "__TILE__L0": 1,
+        "__TILE__L1": 1
+      },
+      "strategy": "S3",
+      "rationale": "Keep known-good L3=10 but step L1 from 8 to 10 so the product is 100, just below the L1=10/L3=12 overflow boundary, testing whether a shorter outer trip can break the 849 plateau."
+    },
+    {
+      "point": {
+        "__PARA__L0": 32,
+        "__PARA__L1": 8,
+        "__PARA__L2": 2,
+        "__PARA__L3": 20,
+        "__PIPE__L0": "NA",
+        "__PIPE__L1": "NA",
+        "__TILE__L0": 1,
+        "__TILE__L1": 1
+      },
+      "strategy": "S3",
+      "rationale": "R3 proved PIPE_L0=NA/PIPE_L1=NA with L2=1 is also 849; adding a small L2=2 on the first nest exercises an untested low-L2 refinement while keeping phase2 at its proven 849 shape."
+    },
+    {
+      "point": {
+        "__PARA__L0": 32,
+        "__PARA__L1": 12,
+        "__PARA__L2": 1,
+        "__PARA__L3": 16,
+        "__PIPE__L0": "flatten",
+        "__PIPE__L1": "NA",
+        "__TILE__L0": 1,
+        "__TILE__L1": 1
+      },
+      "strategy": "S3",
+      "rationale": "L1=8 leaves a phase2 outer trip of 15; L1=12 with L3=16 keeps the same 192 effective copies as a known-OK 849 shape while shortening that trip, and is deliberately outside the L1=10 high-L3 overflow demote."
+    },
+    {
+      "family": "F9",
+      "strategy": "S2",
+      "rationale": "F9 is the only structural-menu entry that flattens the second nest without also flattening the first or adding a large inner factor, so this one coverage probe tests whether a pure PIPE_L1=flatten path is a structurally different fast route."
+    }
+  ],
+  "seidel-2d": [
+    {
+      "neighbour": "N1",
+      "strategy": "S3",
+      "rationale": "Current best with one legal outer-para step has never been synthesized, and L0=2 was usable near L2=32, so it directly tests whether the flatten/full-L2 combo can absorb outer parallelism."
+    },
+    {
+      "neighbour": "N5",
+      "strategy": "S3",
+      "rationale": "All TILE_L1=2/4 attempts near L2=118 were only OK/no-latency, but the exact flatten+full-L2+TILE_L1=2 variant is missing, so sweep it before declaring tile dead."
+    },
+    {
+      "neighbour": "N8",
+      "strategy": "S3",
+      "rationale": "Lowering one alt-anchor's L2 from 118 to 32 probes the 305k L2=32 island with a different outer/L1 structure without going over the moderate copy-count fence."
+    },
+    {
+      "neighbour": "N13",
+      "strategy": "S3",
+      "rationale": "The second alt-anchor L2 reduction gives a structurally distinct cross-check against N8 before treating 118 as the only useful L2 factor."
+    },
+    {
+      "point": {
+        "__PARA__L0": 1,
+        "__PARA__L1": 1,
+        "__PARA__L2": 118,
+        "__PIPE__L0": "",
+        "__PIPE__L1": "off",
+        "__TILE__L0": 1,
+        "__TILE__L1": 1
+      },
+      "strategy": "S4",
+      "rationale": "Every successful L2=118 run has PIPE_L0=off; PIPE_L0=flatten timed out, so the never-tried empty PIPE_L0 value is the remaining legal outer-pipeline counter-check without flattening."
+    }
+  ],
+  "spmv-ellpack": [
+    {
+      "point": {
+        "__PARA__L0": 26,
+        "__PIPE__L0": "off",
+        "__TILE__L0": 1
+      },
+      "strategy": "S3",
+      "rationale": "P=26 is an exact divisor whose flatten and empty variants both give 2493 cycles, so the untouched off variant is the only remaining one-coordinate check in that family."
+    },
+    {
+      "point": {
+        "__PARA__L0": 8,
+        "__PIPE__L0": "",
+        "__TILE__L0": 1
+      },
+      "strategy": "S3",
+      "rationale": "P=8 flatten is 2489 cycles, the best sub-13 factor, and the empty-PIPE variant has not been synthesised; this fills the last blank-PIPE gap near the plateau."
+    }
+  ],
+  "stencil": [
+    {
+      "point": {
+        "__PARA__L0": 3,
+        "__PARA__L1": 1,
+        "__PIPE__L0": "flatten",
+        "__PIPE__L1": "off",
+        "__PIPE__L2": "off",
+        "__TILE__L0": 2,
+        "__TILE__L1": 1
+      },
+      "strategy": "S3",
+      "rationale": "The 6730 plateau is stuck on achieved_II=160 load scheduling with TILE_L0=1; TILE_L0=2 is the closest still-unsynthesized memory-side coordinate of the identical flatten-L0/PARA_L0=3 best."
+    },
+    {
+      "point": {
+        "__PARA__L0": 4,
+        "__PARA__L1": 2,
+        "__PIPE__L0": "off",
+        "__PIPE__L1": "flatten",
+        "__PIPE__L2": "off",
+        "__TILE__L0": 1,
+        "__TILE__L1": 1
+      },
+      "strategy": "S3",
+      "rationale": "The diagnosed fastest shape is PIPE_L1=flatten with PARA_L0=3 -> 6730, and moving the proven L0 factor from 3 to 4 on that exact flatten-L1 family is the highest-value unrun neighbour."
+    },
+    {
+      "point": {
+        "__PARA__L0": 3,
+        "__PARA__L1": 4,
+        "__PIPE__L0": "off",
+        "__PIPE__L1": "flatten",
+        "__PIPE__L2": "off",
+        "__TILE__L0": 1,
+        "__TILE__L1": 1
+      },
+      "strategy": "S3",
+      "rationale": "PIPE_L1=flatten points with PARA_L1=2 and 31 both make 6730, so the moderate untested PARA_L1=4 step tests whether inner unrolling can improve the same load-II bottleneck."
+    },
+    {
+      "point": {
+        "__PARA__L0": 3,
+        "__PARA__L1": 2,
+        "__PIPE__L0": "off",
+        "__PIPE__L1": "",
+        "__PIPE__L2": "off",
+        "__TILE__L0": 1,
+        "__TILE__L1": 1
+      },
+      "strategy": "S4",
+      "rationale": "All prior PIPE_L1 runs use off/flatten only; the legal non-flatten pipeline mode '' has never been synthesized on this bottleneck slot, so it is a deliberately different structural probe while progress is stuck."
+    },
+    {
+      "family": "F3",
+      "strategy": "S2",
+      "rationale": "The close deep-para point PARA_L0=32/PARA_L1=4 synthesized at 12113 cycles with 11% util, and family F3 (32/8) is the untested structural-family menu item that checks whether the 6730 flatten valley is unique."
+    }
+  ]
+}

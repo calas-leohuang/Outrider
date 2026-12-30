@@ -1,0 +1,615 @@
+You are the R3 decision maker of LoopTailor, a self-improving HLS design-space exploration loop, for kernel 'mvt'. Your seed proposals will be REALLY synthesized with Vitis HLS (30-minute cap, xcu200). Reason only from the evidence below (this kernel's own runs); never use outside knowledge of published results.
+
+## Design space (slot: default; legal options as a Python expression over other slots)
+- __PARA__L0: default=1; options=[x for x in [1,2,3,4,5,6,8,10,12,15,16,20,24,30,32,120] if x==1 or x*__TILE__L0<120]
+- __PARA__L1: default=1; options=[x for x in [1,2,3,4,5,6,8,10,12,15,16,20,24,30,32,120] if x==1 or x*__TILE__L1<120]
+- __PARA__L2: default=1; options=[x for x in [1,2,3,4,5,6,8,10,12,15,16,20,24,30,32,120] if x==1 or __PIPE__L0!='flatten']
+- __PARA__L3: default=1; options=[x for x in [1,2,3,4,5,6,8,10,12,15,16,20,24,30,32,120] if x==1 or __PIPE__L1!='flatten']
+- __PIPE__L0: default='off'; options=[x for x in ['off','','flatten']]
+- __PIPE__L1: default='off'; options=[x for x in ['off','','flatten']]
+- __TILE__L0: default=1; options=[x for x in [1,2,4,8,120]]
+- __TILE__L1: default=1; options=[x for x in [1,2,4,8,120]]
+
+## Loop nests (outer → inner, with trip counts); a slot __PARA__Lk / __PIPE__Lk / __TILE__Lk refers to loop Lk
+- L0(trip 120) > L2(trip 120)
+- L1(trip 120) > L3(trip 120)
+Roofline: bound_type=memory, compute_floor_cycles=58.94736842105263, arithmetic-intensity reuse=1.9
+
+## Round-0 single-lever probes (real synthesis; gain = baseline cycles / probe cycles)
+- baseline (all defaults): 89282 cycles
+- __PARA__L2-120: 45008 cycles (gain 1.98x)
+- __PARA__L3-120: 45008 cycles (gain 1.98x)
+- __PARA__L0-32: 80001 cycles (gain 1.12x)
+- __PIPE__L0-flatten: 52212 cycles (gain 1.71x)
+
+Round R3; designs synthesized so far: 29; budget left: 21 of 50 (this round: 10 — up to 5 are your seed proposals, the rest are filled from the predictor-screened candidate pool in the pool_mode you choose).
+CURRENT BEST: 849 cycles (found in R1): {"__PARA__L0":32,"__PARA__L1":8,"__PARA__L2":1,"__PARA__L3":20,"__PIPE__L0":"flatten","__PIPE__L1":"NA","__TILE__L0":1,"__TILE__L1":1}
+## Everything synthesized so far for this kernel (own runs; cycles or failure).
+## copies = deepest-path unroll product (the parallelism the design asks for): compare a failed
+## design's copies with the best OK design's to see HOW FAR past the wall it went.
+- R0 {"__PARA__L0":1,"__PARA__L1":10,"__PARA__L2":1,"__PARA__L3":1,"__PIPE__L0":"flatten","__PIPE__L1":"off","__TILE__L0":8,"__TILE__L1":1} → OK, copies=10 (0.1x the best-OK design's copies)
+- R0 {"__PARA__L0":8,"__PARA__L1":1,"__PARA__L2":2,"__PARA__L3":16,"__PIPE__L0":"off","__PIPE__L1":"off","__TILE__L0":1,"__TILE__L1":1} → 88712 cycles, max util 0%, copies=16
+- R0 {"__PARA__L0":8,"__PARA__L1":1,"__PARA__L2":16,"__PARA__L3":1,"__PIPE__L0":"off","__PIPE__L1":"flatten","__TILE__L0":1,"__TILE__L1":1} → 45571 cycles, max util 4%, copies=128
+- R0 {"__PARA__L0":32,"__PARA__L1":10,"__PARA__L2":1,"__PARA__L3":20,"__PIPE__L0":"flatten","__PIPE__L1":"NA","__TILE__L0":1,"__TILE__L1":1} → OVERFLOW, copies=200 (1.2x the best-OK design's copies)
+- R0 {"__PARA__L0":1,"__PARA__L1":8,"__PARA__L2":1,"__PARA__L3":1,"__PIPE__L0":"flatten","__PIPE__L1":"off","__TILE__L0":8,"__TILE__L1":1} → OK, copies=8 (0.1x the best-OK design's copies)
+- R0 {"__PARA__L0":1,"__PARA__L1":1,"__PARA__L2":120,"__PARA__L3":1,"__PIPE__L0":"off","__PIPE__L1":"off","__TILE__L0":1,"__TILE__L1":1} → 45008 cycles, max util 19%, copies=120
+- R0 {"__PARA__L0":1,"__PARA__L1":1,"__PARA__L2":1,"__PARA__L3":120,"__PIPE__L0":"off","__PIPE__L1":"off","__TILE__L0":1,"__TILE__L1":1} → 45008 cycles, max util 19%, copies=120
+- R0 {"__PARA__L0":32,"__PARA__L1":1,"__PARA__L2":1,"__PARA__L3":1,"__PIPE__L0":"off","__PIPE__L1":"off","__TILE__L0":1,"__TILE__L1":1} → 80001 cycles, max util 1%, copies=32
+- R0 {"__PARA__L0":1,"__PARA__L1":1,"__PARA__L2":1,"__PARA__L3":1,"__PIPE__L0":"flatten","__PIPE__L1":"off","__TILE__L0":1,"__TILE__L1":1} → 52212 cycles, max util 1%, copies=1
+- R0 {"__PARA__L0":1,"__PARA__L1":1,"__PARA__L2":1,"__PARA__L3":1,"__PIPE__L0":"off","__PIPE__L1":"off","__TILE__L0":1,"__TILE__L1":1} → 89282 cycles, max util 0%, copies=1
+- R1 {"__PARA__L0":1,"__PARA__L1":6,"__PARA__L2":1,"__PARA__L3":1,"__PIPE__L0":"flatten","__PIPE__L1":"off","__TILE__L0":8,"__TILE__L1":1} → OK, copies=6 (0.0x the best-OK design's copies)
+- R1 {"__PARA__L0":8,"__PARA__L1":1,"__PARA__L2":2,"__PARA__L3":15,"__PIPE__L0":"off","__PIPE__L1":"off","__TILE__L0":1,"__TILE__L1":1} → 88967 cycles, max util 1%, copies=16
+- R1 {"__PARA__L0":8,"__PARA__L1":1,"__PARA__L2":15,"__PARA__L3":1,"__PIPE__L0":"off","__PIPE__L1":"flatten","__TILE__L0":1,"__TILE__L1":1} → 45691 cycles, max util 4%, copies=120
+- R1 {"__PARA__L0":32,"__PARA__L1":8,"__PARA__L2":1,"__PARA__L3":20,"__PIPE__L0":"flatten","__PIPE__L1":"NA","__TILE__L0":1,"__TILE__L1":1} → 849 cycles, max util 77%, copies=160
+- R1 {"__PARA__L0":1,"__PARA__L1":10,"__PARA__L2":1,"__PARA__L3":1,"__PIPE__L0":"flatten","__PIPE__L1":"NA","__TILE__L0":1,"__TILE__L1":1} → 2175 cycles, max util 9%, copies=10
+- R1 {"__PARA__L0":1,"__PARA__L1":1,"__PARA__L2":120,"__PARA__L3":120,"__PIPE__L0":"NA","__PIPE__L1":"NA","__TILE__L0":1,"__TILE__L1":1} → TIMEOUT, copies=120 (0.8x the best-OK design's copies)
+- R1 {"__PARA__L0":32,"__PARA__L1":1,"__PARA__L2":120,"__PARA__L3":1,"__PIPE__L0":"NA","__PIPE__L1":"off","__TILE__L0":1,"__TILE__L1":1} → TIMEOUT, copies=3840 (24.0x the best-OK design's copies)
+- R1 {"__PARA__L0":1,"__PARA__L1":1,"__PARA__L2":1,"__PARA__L3":1,"__PIPE__L0":"flatten","__PIPE__L1":"flatten","__TILE__L0":1,"__TILE__L1":1} → 15083 cycles, max util 3%, copies=1
+- R1 {"__PARA__L0":1,"__PARA__L1":1,"__PARA__L2":120,"__PARA__L3":1,"__PIPE__L0":"off","__PIPE__L1":"flatten","__TILE__L0":1,"__TILE__L1":1} → TIMEOUT, copies=120 (0.8x the best-OK design's copies)
+- R1 {"__PARA__L0":1,"__PARA__L1":32,"__PARA__L2":1,"__PARA__L3":120,"__PIPE__L0":"off","__PIPE__L1":"NA","__TILE__L0":1,"__TILE__L1":1} → TIMEOUT, copies=3840 (24.0x the best-OK design's copies)
+- R2 {"__PARA__L0":32,"__PARA__L1":8,"__PARA__L2":1,"__PARA__L3":16,"__PIPE__L0":"flatten","__PIPE__L1":"NA","__TILE__L0":1,"__TILE__L1":1} → 849 cycles, max util 77%, copies=128
+- R2 {"__PARA__L0":32,"__PARA__L1":8,"__PARA__L2":1,"__PARA__L3":15,"__PIPE__L0":"flatten","__PIPE__L1":"NA","__TILE__L0":1,"__TILE__L1":1} → 849 cycles, max util 77%, copies=120
+- R2 {"__PARA__L0":32,"__PARA__L1":10,"__PARA__L2":1,"__PARA__L3":12,"__PIPE__L0":"flatten","__PIPE__L1":"NA","__TILE__L0":1,"__TILE__L1":1} → OVERFLOW, copies=120 (0.8x the best-OK design's copies)
+- R2 {"__PARA__L0":32,"__PARA__L1":8,"__PARA__L2":1,"__PARA__L3":12,"__PIPE__L0":"flatten","__PIPE__L1":"NA","__TILE__L0":1,"__TILE__L1":1} → 849 cycles, max util 77%, copies=96
+- R2 {"__PARA__L0":1,"__PARA__L1":10,"__PARA__L2":1,"__PARA__L3":1,"__PIPE__L0":"flatten","__PIPE__L1":"off","__TILE__L0":1,"__TILE__L1":1} → 45449 cycles, max util 3%, copies=10
+- R2 {"__PARA__L0":32,"__PARA__L1":8,"__PARA__L2":1,"__PARA__L3":24,"__PIPE__L0":"flatten","__PIPE__L1":"NA","__TILE__L0":1,"__TILE__L1":1} → 849 cycles, max util 77%, copies=192
+- R2 {"__PARA__L0":32,"__PARA__L1":8,"__PARA__L2":1,"__PARA__L3":20,"__PIPE__L0":"flatten","__PIPE__L1":"off","__TILE__L0":1,"__TILE__L1":1} → 44763 cycles, max util 77%, copies=160
+- R2 {"__PARA__L0":32,"__PARA__L1":8,"__PARA__L2":1,"__PARA__L3":20,"__PIPE__L0":"flatten","__PIPE__L1":"NA","__TILE__L0":1,"__TILE__L1":2} → TIMEOUT, copies=160 (1.0x the best-OK design's copies)
+- R2 {"__PARA__L0":32,"__PARA__L1":32,"__PARA__L2":1,"__PARA__L3":1,"__PIPE__L0":"off","__PIPE__L1":"off","__TILE__L0":1,"__TILE__L1":1} → 70966 cycles, max util 4%, copies=32
+
+## Your previous rounds' decisions and what REALLY happened
+Check your past causal claims against these outcomes before deciding: keep what was
+confirmed, and do NOT repeat a strategy whose outcome refuted its rationale.
+R1 — your diagnosis then: "ladder — full inner L2 and full inner L3 each independently reproduce the 45008-cycle best at 19% DSP, so with 763x roofline headroom the next rung is opening untested structural families rather than refining the single best locally." (pool_mode=explore)
+  - [S2] {"__PARA__L2":120,"__PARA__L3":120} → TIMEOUT
+  - [S2] {"__PARA__L0":32,"__PARA__L2":120} → TIMEOUT
+  - [S2] {"__PIPE__L0":"flatten","__PIPE__L1":"flatten"} → 15083 cycles, max util 3%
+  - [S3] {"__PARA__L2":120,"__PIPE__L1":"flatten"} → TIMEOUT
+R2 — your diagnosis then: "valley — the 849-cycle point is the only known survivor of the high-parallelism valley at ~160 copies; adjacent 200-copy and 3840-copy shapes overflow/timeout, so the remaining useful search is local refinement around that winning combo and its memory/tile knobs." (pool_mode=refine)
+  - [S3] {"__PARA__L0":32,"__PARA__L1":8,"__PARA__L3":24,"__PIPE__L0":"flatten"} → 849 cycles, max util 77%
+  - [S3] {"__PARA__L0":32,"__PARA__L1":8,"__PARA__L3":16,"__PIPE__L0":"flatten"} → 849 cycles, max util 77%
+  - [S3] {"__PARA__L0":32,"__PARA__L1":8,"__PARA__L3":20,"__PIPE__L0":"flatten"} → 44763 cycles, max util 77%
+  - [S3] {"__PARA__L0":32,"__PARA__L1":8,"__PARA__L3":20,"__PIPE__L0":"flatten","__TILE__ → TIMEOUT
+
+## Structural-family menu (systematically enumerated from the loop nest; all legal & physically
+## feasible & not yet synthesized). An S2 proposal may simply pick one: {"family": "F3"}.
+## Each shows only the non-default slots of the complete design it expands to.
+- F1 [deep-para]: {"__PARA__L2":32,"__PARA__L3":32}
+- F2 [deep-para]: {"__PARA__L2":120}
+- F3 [deep-para]: {"__PARA__L3":120}
+- F4 [deep-para]: {"__PARA__L0":16,"__PARA__L2":32}
+- F5 [deep-para]: {"__PARA__L1":16,"__PARA__L3":32}
+- F6 [deep-para]: {"__PARA__L0":16,"__PARA__L1":16}
+- F7 [deep-para]: {"__PARA__L1":32}
+- F8 [deep-para]: {"__PARA__L0":16}
+- F9 [flatten]: {"__PIPE__L1":"flatten"}
+
+## Neighbour menu (every legal 1-coordinate variant of several diverse ANCHOR designs —
+## the current best, the strongest probe, and structurally distinct alternatives; finite
+## and exhaustive up to the cap). A refinement proposal may just pick one:
+## {"neighbour": "N5"} — several picks sweep a neighbourhood in one decision.
+- N1: __PARA__L0 32->30 [anchor: best]
+- N2: __PARA__L1 8->6 [anchor: best]
+- N3: __PIPE__L0 flatten->off [anchor: best]
+- N4: __PIPE__L0 flatten->NA [anchor: best]
+- N5: __PIPE__L1 NA->flatten [anchor: best]
+- N6: __TILE__L0 1->2 [anchor: best]
+- N7: __PARA__L0 1->2 [anchor: probe]
+- N8: __PARA__L1 1->2 [anchor: probe]
+- N9: __PARA__L2 120->32 [anchor: probe]
+- N10: __PARA__L3 1->2 [anchor: probe]
+- N11: __PIPE__L0 off->NA [anchor: probe]
+- N12: __PIPE__L0 off->flatten [anchor: probe]
+- N13: __PIPE__L1 off->NA [anchor: probe]
+- N14: __TILE__L0 1->2 [anchor: probe]
+- N15: __TILE__L1 1->2 [anchor: probe]
+- N16: __PARA__L0 1->2 [anchor: alt-structure]
+- N17: __PARA__L1 10->12 [anchor: alt-structure]
+- N18: __PARA__L1 10->8 [anchor: alt-structure]
+- N19: __PARA__L3 1->2 [anchor: alt-structure]
+- N20: __PIPE__L0 flatten->off [anchor: alt-structure]
+- N21: __PIPE__L0 flatten->NA [anchor: alt-structure]
+- N22: __PIPE__L1 NA->flatten [anchor: alt-structure]
+- N23: __TILE__L0 1->2 [anchor: alt-structure]
+- N24: __TILE__L1 1->2 [anchor: alt-structure]
+- N25: __PARA__L0 1->2 [anchor: alt-structure]
+- N26: __PARA__L1 1->2 [anchor: alt-structure]
+- N27: __PIPE__L0 flatten->off [anchor: alt-structure]
+- N28: __PIPE__L0 flatten->NA [anchor: alt-structure]
+- N29: __PIPE__L1 flatten->NA [anchor: alt-structure]
+- N30: __TILE__L0 1->2 [anchor: alt-structure]
+- N31: __TILE__L1 1->2 [anchor: alt-structure]
+
+## Last-round diagnostics for 'mvt' (real Vitis reports)
+{
+ "kernel": "mvt",
+ "outcome_counts": {
+  "USABLE": 7,
+  "OK_OVER_RESOURCE": 1,
+  "TIMEOUT": 1
+ },
+ "best_usable_cycles": 849.0,
+ "roofline": {
+  "compute_floor_cycles": 59,
+  "best_usable_cycles": 849.0,
+  "headroom_vs_floor": 14.4,
+  "bound_type": "memory",
+  "dtype": "double",
+  "note": "headroom_vs_floor = best/floor = upper bound on remaining room (not a reachable target). Trust it when compute-bound; memory-bound floor is loose → inflated. High (>50×) = R0 left lots on the table → explore aggressively / don't treat R0's best as an established structure; near floor (<10×) = already near-optimal → fine-tune only."
+ },
+ "pragma_signal": {
+  "best_usable": {
+   "cycles": 849.0,
+   "max_util": 0.7719,
+   "parallelised": {
+    "__PARA__L0": "32",
+    "__PARA__L1": "8",
+    "__PARA__L3": "16"
+   }
+  },
+  "per_slot": {
+   "__PARA__L0": {
+    "usable": "1-32",
+    "fail": "32",
+    "verdict": "parallelism here→USABLE"
+   },
+   "__PARA__L1": {
+    "usable": "8-32",
+    "fail": "8-10",
+    "verdict": "parallelism here→USABLE"
+   },
+   "__PARA__L3": {
+    "usable": "1-24",
+    "fail": "12-20",
+    "verdict": "parallelism here→USABLE"
+   },
+   "__TILE__L1": {
+    "usable": "1",
+    "fail": "1-2"
+   }
+  },
+  "combo_cliff": {
+   "usable_max_eff_parallel": 3840,
+   "fail_eff_parallel": "3840",
+   "note": "approx — timeout is NOT strictly monotone in eff_parallel (a low-eff design can time out from a bad partition combo while a higher-eff one synthesises); use as a SOFT hint only",
+   "fence_hint": "USABLE up to 3840 but some timeouts have eff_parallel<=3840 → NOISY cliff (non-monotone), do NOT hard-fence; promote the exact winning combo instead"
+  },
+  "util_vs_cycles": "higher util → better cycles (resource room to push)"
+ },
+ "uncaught_failures": [
+  {
+   "outcome": "OK_OVER_RESOURCE",
+   "canonical_key": "__PARA__L0-32.__PARA__L1-10.__PARA__L2-1.__PARA__L3-12.__PIPE__L0-flatten.__PIPE__L1-NA.__TILE__L0-1.__TILE__L1-1",
+   "root_cause_hint": "Loop 'VITIS_LOOP_16_1' II=6 (target 1, 6x slowdown) — array 'A_0_0' has limited memory ports; partitioning may help"
+  },
+  {
+   "outcome": "TIMEOUT",
+   "canonical_key": "__PARA__L0-32.__PARA__L1-8.__PARA__L2-1.__PARA__L3-20.__PIPE__L0-flatten.__PIPE__L1-NA.__TILE__L0-1.__TILE__L1-2",
+   "root_cause_hint": "Synthesis timed out; 1 sub-module(s) completed before being killed"
+  }
+ ],
+ "usable_designs": [
+  {
+   "point": {
+    "__PARA__L0": "32",
+    "__PARA__L1": "8",
+    "__PARA__L2": "1",
+    "__PARA__L3": "16",
+    "__PIPE__L0": "flatten",
+    "__PIPE__L1": "NA",
+    "__TILE__L0": "1",
+    "__TILE__L1": "1"
+   },
+   "cycles": 849.0,
+   "diag": {
+    "bottleneck": {
+     "loop": "VITIS_LOOP_28_3",
+     "src_line": 28,
+     "latency": 393,
+     "pct": 46,
+     "achieved_II": 2,
+     "target_II": null,
+     "pipelined": true,
+     "trip": 15
+    },
+    "max_util": 0.7719,
+    "bind_resource": "DSP",
+    "key_warnings": [
+     "The II Violation in module 'kernel_mvt_Pipeline_VITIS_LOOP_16_1' (loop 'VITIS_LOOP_16_1'): Unable to schedule 'load' ope",
+     "The II Violation in module 'kernel_mvt_Pipeline_VITIS_LOOP_28_3' (loop 'VITIS_LOOP_28_3'): Unable to schedule 'load' ope"
+    ],
+    "timeout_died_at": null,
+    "nolat": null
+   }
+  },
+  {
+   "point": {
+    "__PARA__L0": "32",
+    "__PARA__L1": "8",
+    "__PARA__L2": "1",
+    "__PARA__L3": "15",
+    "__PIPE__L0": "flatten",
+    "__PIPE__L1": "NA",
+    "__TILE__L0": "1",
+    "__TILE__L1": "1"
+   },
+   "cycles": 849.0,
+   "diag": {
+    "bottleneck": {
+     "loop": "VITIS_LOOP_28_3",
+     "src_line": 28,
+     "latency": 393,
+     "pct": 46,
+     "achieved_II": 2,
+     "target_II": null,
+     "pipelined": true,
+     "trip": 15
+    },
+    "max_util": 0.7719,
+    "bind_resource": "DSP",
+    "key_warnings": [
+     "The II Violation in module 'kernel_mvt_Pipeline_VITIS_LOOP_16_1' (loop 'VITIS_LOOP_16_1'): Unable to schedule 'load' ope",
+     "The II Violation in module 'kernel_mvt_Pipeline_VITIS_LOOP_28_3' (loop 'VITIS_LOOP_28_3'): Unable to schedule 'load' ope"
+    ],
+    "timeout_died_at": null,
+    "nolat": null
+   }
+  },
+  {
+   "point": {
+    "__PARA__L0": "32",
+    "__PARA__L1": "8",
+    "__PARA__L2": "1",
+    "__PARA__L3": "12",
+    "__PIPE__L0": "flatten",
+    "__PIPE__L1": "NA",
+    "__TILE__L0": "1",
+    "__TILE__L1": "1"
+   },
+   "cycles": 849.0,
+   "diag": {
+    "bottleneck": {
+     "loop": "VITIS_LOOP_28_3",
+     "src_line": 28,
+     "latency": 393,
+     "pct": 46,
+     "achieved_II": 2,
+     "target_II": null,
+     "pipelined": true,
+     "trip": 15
+    },
+    "max_util": 0.7719,
+    "bind_resource": "DSP",
+    "key_warnings": [
+     "The II Violation in module 'kernel_mvt_Pipeline_VITIS_LOOP_16_1' (loop 'VITIS_LOOP_16_1'): Unable to schedule 'load' ope",
+     "The II Violation in module 'kernel_mvt_Pipeline_VITIS_LOOP_28_3' (loop 'VITIS_LOOP_28_3'): Unable to schedule 'load' ope"
+    ],
+    "timeout_died_at": null,
+    "nolat": null
+   }
+  },
+  {
+   "point": {
+    "__PARA__L0": "1",
+    "__PARA__L1": "10",
+    "__PARA__L2": "1",
+    "__PARA__L3": "1",
+    "__PIPE__L0": "flatten",
+    "__PIPE__L1": "off",
+    "__TILE__L0": "1",
+    "__TILE__L1": "1"
+   },
+   "cycles": 45449.0,
+   "diag": {
+    "bottleneck": {
+     "loop": "VITIS_LOOP_24_3",
+     "src_line": 24,
+     "latency": 44304,
+     "pct": 97,
+     "achieved_II": null,
+     "target_II": null,
+     "pipelined": false,
+     "trip": 12
+    },
+    "max_util": 0.0322,
+    "bind_resource": "DSP",
+    "key_warnings": [
+     "Cannot flatten loop 'VITIS_LOOP_24_3' (src/mvt_hls.c:7:6) in function 'kernel_mvt' more than one sub loop.",
+     "The II Violation in module 'kernel_mvt_Pipeline_VITIS_LOOP_13_1' (loop 'VITIS_LOOP_13_1'): Unable to schedule 'load' ope"
+    ],
+    "timeout_died_at": null,
+    "nolat": null
+   }
+  },
+  {
+   "point": {
+    "__PARA__L0": "32",
+    "__PARA__L1": "8",
+    "__PARA__L2": "1",
+    "__PARA__L3": "24",
+    "__PIPE__L0": "flatten",
+    "__PIPE__L1": "NA",
+    "__TILE__L0": "1",
+    "__TILE__L1": "1"
+   },
+   "cycles": 849.0,
+   "diag": {
+    "bottleneck": {
+     "loop": "VITIS_LOOP_28_3",
+     "src_line": 28,
+     "latency": 393,
+     "pct": 46,
+     "achieved_II": 2,
+     "target_II": null,
+     "pipelined": true,
+     "trip": 15
+    },
+    "max_util": 0.7719,
+    "bind_resource": "DSP",
+    "key_warnings": [
+     "The II Violation in module 'kernel_mvt_Pipeline_VITIS_LOOP_16_1' (loop 'VITIS_LOOP_16_1'): Unable to schedule 'load' ope",
+     "The II Violation in module 'kernel_mvt_Pipeline_VITIS_LOOP_28_3' (loop 'VITIS_LOOP_28_3'): Unable to schedule 'load' ope"
+    ],
+    "timeout_died_at": null,
+    "nolat": null
+   }
+  },
+  {
+   "point": {
+    "__PARA__L0": "32",
+    "__PARA__L1": "8",
+    "__PARA__L2": "1",
+    "__PARA__L3": "20",
+    "__PIPE__L0": "flatten",
+    "__PIPE__L1": "off",
+    "__TILE__L0": "1",
+    "__TILE__L1": "1"
+   },
+   "cycles": 44763.0,
+   "diag": {
+    "bottleneck": {
+     "loop": "VITIS_LOOP_28_3",
+     "src_line": 28,
+     "latency": 44310,
+     "pct": 99,
+     "achieved_II": null,
+     "target_II": null,
+     "pipelined": false,
+     "trip": 15
+    },
+    "max_util": 0.7719,
+    "bind_resource": "DSP",
+    "key_warnings": [
+     "Cannot flatten loop 'VITIS_LOOP_28_3' (src/mvt_hls.c:10:6) in function 'kernel_mvt' more than one sub loop.",
+     "The II Violation in module 'kernel_mvt_Pipeline_VITIS_LOOP_16_1' (loop 'VITIS_LOOP_16_1'): Unable to schedule 'load' ope"
+    ],
+    "timeout_died_at": null,
+    "nolat": null
+   }
+  },
+  {
+   "point": {
+    "__PARA__L0": "32",
+    "__PARA__L1": "32",
+    "__PARA__L2": "1",
+    "__PARA__L3": "1",
+    "__PIPE__L0": "off",
+    "__PIPE__L1": "off",
+    "__TILE__L0": "1",
+    "__TILE__L1": "1"
+   },
+   "cycles": 70966.0,
+   "diag": {
+    "bottleneck": {
+     "loop": "VITIS_LOOP_15_1",
+     "src_line": 15,
+     "latency": 35482,
+     "pct": 50,
+     "achieved_II": null,
+     "target_II": null,
+     "pipelined": false,
+     "trip": 3
+    },
+    "max_util": 0.0417,
+    "bind_resource": "LUT",
+    "key_warnings": [
+     "Cannot flatten loop 'VITIS_LOOP_15_1' (src/mvt_hls.c:9:6) in function 'kernel_mvt' more than one sub loop.",
+     "The II Violation in module 'kernel_mvt_Pipeline_VITIS_LOOP_19_2' (loop 'VITIS_LOOP_19_2'): Unable to enforce a carried d"
+    ],
+    "timeout_died_at": null,
+    "nolat": null
+   }
+  }
+ ],
+ "failed_designs": [
+  {
+   "point": {
+    "__PARA__L0": "32",
+    "__PARA__L1": "10",
+    "__PARA__L2": "1",
+    "__PARA__L3": "12",
+    "__PIPE__L0": "flatten",
+    "__PIPE__L1": "NA",
+    "__TILE__L0": "1",
+    "__TILE__L1": "1"
+   },
+   "outcome": "OK_OVER_RESOURCE",
+   "covered_by": [],
+   "root_cause_hint": "Loop 'VITIS_LOOP_16_1' II=6 (target 1, 6x slowdown) — array 'A_0_0' has limited memory ports; partitioning may help",
+   "diag": {
+    "bottleneck": {
+     "loop": "VITIS_LOOP_28_3",
+     "src_line": 28,
+     "latency": 387,
+     "pct": 46,
+     "achieved_II": 2,
+     "target_II": null,
+     "pipelined": true,
+     "trip": 12
+    },
+    "max_util": 1.0292,
+    "bind_resource": "DSP",
+    "key_warnings": [
+     "The II Violation in module 'kernel_mvt_Pipeline_VITIS_LOOP_16_1' (loop 'VITIS_LOOP_16_1'): Unable to schedule 'load' ope",
+     "The II Violation in module 'kernel_mvt_Pipeline_VITIS_LOOP_28_3' (loop 'VITIS_LOOP_28_3'): Unable to schedule 'load' ope"
+    ],
+    "timeout_died_at": null,
+    "nolat": null
+   },
+   "canonical_key": "__PARA__L0-32.__PARA__L1-10.__PARA__L2-1.__PARA__L3-12.__PIPE__L0-flatten.__PIPE__L1-NA.__TILE__L0-1.__TILE__L1-1"
+  },
+  {
+   "point": {
+    "__PARA__L0": "32",
+    "__PARA__L1": "8",
+    "__PARA__L2": "1",
+    "__PARA__L3": "20",
+    "__PIPE__L0": "flatten",
+    "__PIPE__L1": "NA",
+    "__TILE__L0": "1",
+    "__TILE__L1": "2"
+   },
+   "outcome": "TIMEOUT",
+   "covered_by": [],
+   "root_cause_hint": "Synthesis timed out; 1 sub-module(s) completed before being killed",
+   "diag": {
+    "bottleneck": null,
+    "max_util": null,
+    "bind_resource": null,
+    "key_warnings": [
+     "Cannot unroll loop 'VITIS_LOOP_32_4' (src/mvt_hls.c:11) in function 'kernel_mvt' completely: variable loop bound.",
+     "Cannot flatten loop 'VITIS_LOOP_28_3' (src/mvt_hls.c:28:27) in function 'kernel_mvt' more than one sub loop."
+    ],
+    "timeout_died_at": null,
+    "nolat": null
+   },
+   "canonical_key": "__PARA__L0-32.__PARA__L1-8.__PARA__L2-1.__PARA__L3-20.__PIPE__L0-flatten.__PIPE__L1-NA.__TILE__L0-1.__TILE__L1-2"
+  }
+ ]
+}
+
+## Reading each design's `diag`
+Each design carries `diag` distilled from its REAL Vitis HLS report — use it to target rules
+MECHANISTICALLY (not by guessing from the pragma point):
+- `diag.bottleneck` = the loop where latency concentrates: {loop, src_line, latency, pct, achieved_II,
+  target_II, pipelined, trip}. The thing to attack is a bottleneck that is `pipelined:false` (not
+  pipelined → latency ≈ trip×depth) or `achieved_II > target_II` (a stall). PROMOTE more parallelism /
+  pipelining on THAT loop's slot.
+- `diag.max_util` + `diag.bind_resource` = the binding resource and its utilisation (headroom = 1 −
+  max_util). A USABLE design with LOW max_util has lots of room → its structure can be pushed harder
+  (promote it, raise the factor); a design near 1.0 on `bind_resource` is at the cliff → demote pushing
+  that resource.
+- `root_cause_hint` names the mechanism (II violation / limited memory ports / stage explosion). Demote
+  the MECHANISM; if it says 'partitioning may help', the missing transform is array_partition on that array.
+- `diag.nolat` (only on NOLAT / cycles=NA designs) = the loop that lost FIXED LATENCY (the design
+  synthesised but has no usable cycle count → NOT USABLE). DEMOTE the pragma combination that produced
+  it — read its `pipelined`/`trip` for the cause (variable/unknown trip = data-dependent bound; or an
+  un-pipelined loop over a variable-latency body).
+
+## Reading `pragma_signal`
+`pragma_signal` is a kernel-level summary of WHICH pragma drives WHICH outcome — read it FIRST, it tells
+you what to promote/demote directly (so you do NOT push parallelism blindly):
+- `per_slot[slot]` = the slot's value range in USABLE vs FAILED designs + a `verdict`:
+  `high→FAIL` ⇒ DEMOTE that slot being high (e.g. `__PARA__L0` high → timeout);
+  `parallelism here→USABLE` ⇒ PROMOTE parallelism on that slot (the kernel's good axis).
+- `best_usable.parallelised` = exactly which loops+factors the FASTEST design parallelises → promote THAT
+  combo as ONE `and` rule. Do NOT decompose it into per-slot promotes (they stack → over-promote the
+  cliff; see principle 3).
+- `combo_cliff` = the joint-parallelism boundary on the EFFECTIVE-parallelism axis (`eff_parallel` =
+  PARALLEL factors × loops auto-unrolled by an ancestor PIPELINE — the timeout-relevant size):
+  `usable_max_eff_parallel` (how far combined parallelism goes while still USABLE) vs `fail_eff_parallel`
+  (where timeouts/crashes sit), plus a `fence_hint`. If the hint says CLEAN, emit a soft
+  `eff_parallel_gt {usable_max_eff_parallel}` demote (reversible fence so the loop stops ranking
+  joint-over-aggressive designs to the top). If it says NOISY (ranges overlap → timeout is NON-MONOTONE in
+  eff_parallel: a low-eff design timed out while a higher-eff one passed), do NOT hard-fence — rely on the
+  exact-combo promote + per-design diag instead. (NOTE: soft hint only — timeout is driven by the specific
+  partition/scheduling cost, which does not perfectly track eff_parallel.)
+- `util_vs_cycles` — if it says "higher util → WORSE cycles", more resource is NOT better here: promote
+  the specific winning structure, do not just raise every factor.
+
+## Strategy menu (pick per your diagnosis; justify every proposal from the evidence above)
+S1 lever-stacking  : take the current best and push ONE more slot to its maximum legal value.
+                     Use when a single lever (see probe gains) already paid off (>= ~1.8x) and the best
+                     is not yet saturated. Prefer the slot with the largest remaining jump.
+S2 structural family: propose a design from a DIFFERENT coupling family — e.g. all loops of one nesting
+                     path (or one depth) parallelised together, or a pipeline-group flatten (several PIPE
+                     slots = flatten). Use when no single lever helps, or when the best's structure looks
+                     wrong (deep multi-loop restructuring needed).
+S3 local refinement: 1-coordinate neighbours of the best (move ONE factor up/down one legal step, or
+                     toggle ONE pipeline slot). Use when near the roofline floor, when headroom is low,
+                     or in the last rounds.
+S4 re-explore      : a structurally different region than the best. Use when the best is a weak anchor:
+                     high headroom vs the floor AND many timeouts/overflows around it.
+Rules of thumb (from real synthesis): parallelism only pays on compute-bound kernels (see roofline
+bound_type); flatten of an outer pipeline usually realises inner parallelism; resource overflow and
+timeouts come from stacking large factors on several nested loops at once.
+META-RULE (non-additivity): marginal single-lever evidence does NOT determine joint effects — a
+loop GROUP whose individual levers each measured NEGATIVE can still be the global winner when
+opened together (measured fact on this toolchain), and a single toggle with no prior signal can
+unlock >10x. Therefore: never rule out an untested structural-family menu item on single-lever
+evidence alone, and when progress stalls, SWEEP the neighbour menu instead of re-arguing. Each
+round one untested menu item is force-synthesized as a coverage probe; treat its real result as
+ground truth that overrides your expectations.
+
+## Rule DSL (for the 'rules' field)
+Condition types (CLOSED enum — use ONLY these; each is evaluated on a design's pragma point):
+- nest_copies_gt {threshold:int}        : product of PARALLEL factors along any loop-nest path > threshold (DSP-RESOURCE monster → over-resource; use for resource, NOT for timeout)
+- eff_parallel_gt {threshold:int}        : EFFECTIVE parallelism > threshold = PARALLEL factors × loops auto-fully-unrolled by an ancestor PIPELINE (a PIPE!=off loop fully unrolls its inner loops). This is the TIMEOUT-relevant size (scheduling explosion). Use THIS for the combo_cliff timeout fence; use nest_copies_gt only for DSP over-resource.
+- multi_flatten_same_nest {count:int}   : >= count loops with PIPE=flatten in the same nest tree (scheduling explosion → timeout)
+- ancestor_flatten_descendant_off {}    : an ancestor loop PIPE=flatten AND a descendant loop PIPE=off (inconsistent → timeout/NA)
+- inner_para_ge_sibling_off {value:int} : an innermost loop PARALLEL>=value AND a sibling loop PIPE=off
+- slot_value_ge {slot:str, value:int}   : point[slot] >= value     (slot is e.g. "__PARA__L3")
+- slot_value_le {slot:str, value:int}   : point[slot] <= value
+- slot_value_in {slot:str, values:[..]} : point[slot] in values
+- and {subs:[cond,cond,...]}            : ALL sub-conditions hold (use to DEMOTE a BAD COMBINATION
+                                          without down-ranking designs that use either slot alone, e.g.
+                                          demote (__PARA__L0>=2 AND __PIPE__L2=flatten))
+
+## Rule schema
+Return STRICT JSON: a list of rule objects, nothing else. Each rule:
+{
+  "id": "<short_unique_id>",
+  "kind": "promote" | "demote",
+  "kernel": "<kernel_name>" | "*",
+  "condition": { "type": <one condition type above>, ...its params },
+  "rationale": "<one sentence grounded in the evidence>",
+  "evidence_keys": ["<canonical_key from the bundle that motivates this rule>"]
+}
+promote = re-rank designs matching the condition HIGHER (they tend to be USABLE and low-latency).
+demote  = re-rank designs matching the condition LOWER (they tend to time out / overflow / have no fixed
+          latency). REVERSIBLE: it never removes a design, so a wrongly-demoted region is still sampled
+          when locally best and self-corrects. More independent supporting failures in 'evidence_keys'
+          = a stronger demote. There is NO hard `forbid`: the only hard prune is physical infeasibility on
+          TWO framework-applied axes — (a) resource: copies>DSP_CAP (xcu200), and (b) synthesis
+          tractability: IR_complexity (eff_parallel × ops_per_iter) > IR_MAX (designs the HLS tool can't
+          build → OOM/timeout). Both are auto-applied — you do not emit them; so monster designs are
+          already gone before you see the evidence (don't waste a demote on them).
+
+## Output contract — return ONE strict JSON object, nothing else
+{
+  "diagnosis": "<ladder|valley|collapse|near-optimal> — one sentence why, citing evidence",
+  "pool_mode": "refine|explore|mixed",           // how the OTHER half of this round's slots (picked by the
+                                                   // predictor-screened candidate pool) should be filled:
+                                                   // refine = only candidates structurally near this kernel's
+                                                   // own fast designs; explore = only structurally distant
+                                                   // candidates (farthest-first); mixed = half/half
+  "seed_proposals": [
+    {"point": {<EVERY slot name>: <value>},        // complete assignment; ints for __PARA__/__TILE__,
+                                                   // "off" | "" | "flatten" for __PIPE__
+     "strategy": "S1|S2|S3|S4",
+     "rationale": "<one sentence grounded in the evidence>"},
+    {"family": "F3",                               // OR, for S2: pick an id from the structural-family
+     "strategy": "S2",                             // menu above — it expands to that complete design.
+     "rationale": "..."},                          // Prefer this form for S2: the menu is enumerated
+                                                   // systematically and already legal + feasible.
+    {"neighbour": "N5",                            // OR, for S3: pick an id from the neighbour menu —
+     "strategy": "S3",                             // one proposal per picked neighbour; picking several
+     "rationale": "sweep"}                         // Ns sweeps the best's neighbourhood in one decision.
+  ],                                               // 1..5 proposals, structurally distinct
+  "rules": [ <promote/demote rule objects exactly as specified in the rule schema above> ]
+}
+HARD CONSTRAINTS: every proposal must give a value for EVERY slot; values must be legal under the
+option expressions (including cross-slot constraints); never propose a design that is already in the
+synthesized list; proposals violating any of these are rejected by a validator and waste your slots.
+
+## Emit the JSON object now:

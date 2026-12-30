@@ -1,0 +1,47 @@
+kernel,design_id,status,place_s,route_s,total_s
+gemm-blocked,dd9c082d74,met,64,31,95
+gemm-blocked,c4204a4c86,met,87,69,156
+gemm-ncubed,c6cd201d1a,timing missed,5323,11601,16924
+gemm-ncubed,7e2387ffd8,met,48,28,76
+gemm-ncubed,4e18fbe7b3,timing missed,6493,14083,20576
+spmv-ellpack,5078378995,met,190,109,299
+spmv-ellpack,6bdf716afc,met,224,168,392
+doitgen,2cd6a77903,met,3871,302,4173
+doitgen,f97c9826f1,met,3222,320,3542
+doitgen,4d16c560c0,met,3901,413,4314
+heat-3d,3ae3d75b3f,met,401,523,924
+heat-3d,c679cdbc5c,timing missed,583,2918,3501
+heat-3d,ff465cdbe4,timing missed,695,3701,4396
+gesummv,70d75ce5cf,met,670,884,1554
+gesummv,a4f1823800,met,1125,1843,2968
+seidel-2d,93c7c12c9e,met,108,73,181
+seidel-2d,956120411f,met,355,279,634
+adi,774b3b3641,met,491,746,1237
+adi,23dcfae894,met,150,152,302
+adi,c450237fcc,met,449,537,986
+adi,ce50cc7caf,timing missed,4475,5699,10174
+atax,85fdfa0efb,met,287,303,590
+atax,da2615fcd2,met,530,717,1247
+atax,c4ed797da5,met,472,473,945
+bicg,da324514ac,timing missed,1767,1151,2918
+bicg,ef93fbb2b3,timing missed,789,2386,3175
+bicg,4d85f441d7,met,751,1138,1889
+jacobi-1d,e522e2abb1,met,208,315,523
+jacobi-1d,008ece1c41,met,176,161,337
+jacobi-2d,6c1e1805c7,met,223,192,415
+jacobi-2d,f90ebf013f,timing missed,3240,6700,9940
+jacobi-2d,c3402ea661,timing missed,6187,8418,14605
+mvt,9b877a5f01,met,1270,2354,3624
+stencil,4fedcb76e6,met,73,59,132
+stencil,02812032e0,met,202,416,618
+stencil,029accbcf6,met,114,216,330
+gemm-p,629bab3abb,met,1089,1761,2850
+gemm-p,7963081011,met,1270,1487,2757
+2mm,8806a9a03b,met,651,408,1059
+2mm,edc900d9da,met,545,539,1084
+3mm,68bde097c3,met,380,404,784
+3mm,102f0fa964,met,8986,5403,14389
+3mm,0b86aabf1e,met,851,833,1684
+fdtd-2d,9f7a86135c,met,567,810,1377
+fdtd-2d,02738c077a,met,449,903,1352
+fdtd-2d,b80e0c435c,met,646,907,1553

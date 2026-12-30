@@ -1,0 +1,604 @@
+You are the R4 decision maker of LoopTailor, a self-improving HLS design-space exploration loop, for kernel 'gemm-blocked'. Your seed proposals will be REALLY synthesized with Vitis HLS (30-minute cap, xcu200). Reason only from the evidence below (this kernel's own runs); never use outside knowledge of published results.
+
+## Design space (slot: default; legal options as a Python expression over other slots)
+- __PARA__L2: default=1; options=[x for x in [1,2,4,8,16,32,64] if x*__TILE__L2<=64 and (x==1 or __PIPE__L1!='flatten' and __PIPE__L0!='flatten')]
+- __PIPE__L0: default='off'; options=[x for x in ['off','','flatten']]
+- __PIPE__L1: default='off'; options=[x for x in ['off','','flatten'] if x=='off' or __PIPE__L0!='flatten']
+- __PIPE__L2: default='off'; options=[x for x in ['off','','flatten'] if x=='off' or __PIPE__L1!='flatten' and __PIPE__L0!='flatten']
+- __PIPE__L3: default='off'; options=[x for x in ['off','','flatten'] if x=='off' or __PIPE__L2!='flatten' and __PIPE__L1!='flatten' and __PIPE__L0!='flatten']
+- __TILE__L0: default=1; options=[x for x in [1,2,4,8]]
+- __TILE__L1: default=1; options=[x for x in [1,2,4,8] if x==1 or __TILE__L0==1 and __PIPE__L0!='flatten']
+- __TILE__L2: default=1; options=[x for x in [1,2,4,8] if x==1 or __TILE__L1==1 and __TILE__L0==1 and __PIPE__L1!='flatten' and __PIPE__L0!='flatten']
+- __TILE__L3: default=1; options=[x for x in [1,2,4,8] if x==1 or __TILE__L2==1 and __TILE__L1==1 and __TILE__L0==1 and __PIPE__L2!='flatten' and __PIPE__L1!='flatten' and __PIPE__L0!='flatten']
+
+## Loop nests (outer → inner, with trip counts); a slot __PARA__Lk / __PIPE__Lk / __TILE__Lk refers to loop Lk
+- L0(trip 64)
+- _U1(trip 7) > L1(trip 64)
+- _U1(trip 7) > _U2(trip 7) > L2(trip 64) > L3(trip 8) > _U5(trip 8)
+Roofline: bound_type=compute, compute_floor_cycles=410.79766081871344, arithmetic-intensity reuse=16.3
+
+## Round-0 single-lever probes (real synthesis; gain = baseline cycles / probe cycles)
+- baseline (all defaults): 262153 cycles
+- __PARA__L2-64: TIMEOUT
+- __PIPE__L0-flatten: 262153 cycles (gain 1.00x)
+
+Round R4; designs synthesized so far: 39; budget left: 11 of 50 (this round: 10 — up to 5 are your seed proposals, the rest are filled from the predictor-screened candidate pool in the pool_mode you choose).
+CURRENT BEST: 102415 cycles (found in R0): {"__PARA__L2":4,"__PIPE__L0":"NA","__PIPE__L1":"off","__PIPE__L2":"flatten","__PIPE__L3":"off","__TILE__L0":8,"__TILE__L1":1,"__TILE__L2":1,"__TILE__L3":1}
+## Everything synthesized so far for this kernel (own runs; cycles or failure).
+## copies = deepest-path unroll product (the parallelism the design asks for): compare a failed
+## design's copies with the best OK design's to see HOW FAR past the wall it went.
+- R0 {"__PARA__L2":4,"__PIPE__L0":"NA","__PIPE__L1":"off","__PIPE__L2":"flatten","__PIPE__L3":"off","__TILE__L0":8,"__TILE__L1":1,"__TILE__L2":1,"__TILE__L3":1} → 102415 cycles, max util 1%, copies=4
+- R0 {"__PARA__L2":1,"__PIPE__L0":"NA","__PIPE__L1":"off","__PIPE__L2":"NA","__PIPE__L3":"NA","__TILE__L0":2,"__TILE__L1":1,"__TILE__L2":1,"__TILE__L3":1} → 139273 cycles, max util 0%, copies=1
+- R0 {"__PARA__L2":64,"__PIPE__L0":"off","__PIPE__L1":"off","__PIPE__L2":"flatten","__PIPE__L3":"off","__TILE__L0":8,"__TILE__L1":1,"__TILE__L2":1,"__TILE__L3":1} → TIMEOUT, copies=64 (16.0x the best-OK design's copies)
+- R0 {"__PARA__L2":32,"__PIPE__L0":"off","__PIPE__L1":"NA","__PIPE__L2":"NA","__PIPE__L3":"off","__TILE__L0":2,"__TILE__L1":1,"__TILE__L2":1,"__TILE__L3":1} → 162177 cycles, max util 3%, copies=32
+- R0 {"__PARA__L2":4,"__PIPE__L0":"NA","__PIPE__L1":"off","__PIPE__L2":"flatten","__PIPE__L3":"off","__TILE__L0":1,"__TILE__L1":8,"__TILE__L2":1,"__TILE__L3":1} → 102415 cycles, max util 1%, copies=4
+- R0 {"__PARA__L2":4,"__PIPE__L0":"off","__PIPE__L1":"off","__PIPE__L2":"flatten","__PIPE__L3":"off","__TILE__L0":8,"__TILE__L1":1,"__TILE__L2":1,"__TILE__L3":1} → 102415 cycles, max util 1%, copies=4
+- R0 {"__PARA__L2":4,"__PIPE__L0":"NA","__PIPE__L1":"off","__PIPE__L2":"flatten","__PIPE__L3":"off","__TILE__L0":1,"__TILE__L1":1,"__TILE__L2":1,"__TILE__L3":1} → 102415 cycles, max util 1%, copies=4
+- R0 {"__PARA__L2":64,"__PIPE__L0":"off","__PIPE__L1":"off","__PIPE__L2":"off","__PIPE__L3":"off","__TILE__L0":1,"__TILE__L1":1,"__TILE__L2":1,"__TILE__L3":1} → TIMEOUT, copies=64 (16.0x the best-OK design's copies)
+- R0 {"__PARA__L2":1,"__PIPE__L0":"flatten","__PIPE__L1":"off","__PIPE__L2":"off","__PIPE__L3":"off","__TILE__L0":1,"__TILE__L1":1,"__TILE__L2":1,"__TILE__L3":1} → 262153 cycles, max util 0%, copies=1
+- R0 {"__PARA__L2":1,"__PIPE__L0":"off","__PIPE__L1":"off","__PIPE__L2":"off","__PIPE__L3":"off","__TILE__L0":1,"__TILE__L1":1,"__TILE__L2":1,"__TILE__L3":1} → 262153 cycles, max util 0%, copies=1
+- R1 {"__PARA__L2":4,"__PIPE__L0":"off","__PIPE__L1":"off","__PIPE__L2":"flatten","__PIPE__L3":"off","__TILE__L0":1,"__TILE__L1":1,"__TILE__L2":1,"__TILE__L3":1} → 102415 cycles, max util 1%, copies=4
+- R1 {"__PARA__L2":4,"__PIPE__L0":"off","__PIPE__L1":"off","__PIPE__L2":"flatten","__PIPE__L3":"off","__TILE__L0":1,"__TILE__L1":8,"__TILE__L2":1,"__TILE__L3":1} → 102415 cycles, max util 1%, copies=4
+- R1 {"__PARA__L2":16,"__PIPE__L0":"off","__PIPE__L1":"off","__PIPE__L2":"flatten","__PIPE__L3":"off","__TILE__L0":1,"__TILE__L1":1,"__TILE__L2":2,"__TILE__L3":1} → OK, copies=16 (4.0x the best-OK design's copies)
+- R1 {"__PARA__L2":16,"__PIPE__L0":"off","__PIPE__L1":"NA","__PIPE__L2":"flatten","__PIPE__L3":"off","__TILE__L0":1,"__TILE__L1":1,"__TILE__L2":2,"__TILE__L3":1} → OK, copies=16 (4.0x the best-OK design's copies)
+- R1 {"__PARA__L2":8,"__PIPE__L0":"off","__PIPE__L1":"off","__PIPE__L2":"flatten","__PIPE__L3":"off","__TILE__L0":8,"__TILE__L1":1,"__TILE__L2":1,"__TILE__L3":1} → 102415 cycles, max util 1%, copies=8
+- R1 {"__PARA__L2":1,"__PIPE__L0":"off","__PIPE__L1":"off","__PIPE__L2":"flatten","__PIPE__L3":"off","__TILE__L0":1,"__TILE__L1":1,"__TILE__L2":1,"__TILE__L3":1} → 131080 cycles, max util 1%, copies=1
+- R1 {"__PARA__L2":1,"__PIPE__L0":"off","__PIPE__L1":"flatten","__PIPE__L2":"off","__PIPE__L3":"off","__TILE__L0":1,"__TILE__L1":1,"__TILE__L2":1,"__TILE__L3":1} → 262153 cycles, max util 0%, copies=1
+- R1 {"__PARA__L2":4,"__PIPE__L0":"off","__PIPE__L1":"off","__PIPE__L2":"off","__PIPE__L3":"off","__TILE__L0":8,"__TILE__L1":1,"__TILE__L2":1,"__TILE__L3":1} → 133122 cycles, max util 1%, copies=4
+- R1 {"__PARA__L2":16,"__PIPE__L0":"off","__PIPE__L1":"off","__PIPE__L2":"flatten","__PIPE__L3":"off","__TILE__L0":8,"__TILE__L1":1,"__TILE__L2":1,"__TILE__L3":1} → 164609 cycles, max util 2%, copies=16
+- R1 {"__PARA__L2":32,"__PIPE__L0":"off","__PIPE__L1":"off","__PIPE__L2":"off","__PIPE__L3":"off","__TILE__L0":1,"__TILE__L1":1,"__TILE__L2":1,"__TILE__L3":1} → 124161 cycles, max util 2%, copies=32
+- R2 {"__PARA__L2":2,"__PIPE__L0":"NA","__PIPE__L1":"off","__PIPE__L2":"flatten","__PIPE__L3":"off","__TILE__L0":8,"__TILE__L1":1,"__TILE__L2":1,"__TILE__L3":1} → 102415 cycles, max util 1%, copies=2
+- R2 {"__PARA__L2":2,"__PIPE__L0":"off","__PIPE__L1":"off","__PIPE__L2":"flatten","__PIPE__L3":"off","__TILE__L0":8,"__TILE__L1":1,"__TILE__L2":1,"__TILE__L3":1} → 102415 cycles, max util 1%, copies=2
+- R2 {"__PARA__L2":2,"__PIPE__L0":"NA","__PIPE__L1":"off","__PIPE__L2":"flatten","__PIPE__L3":"off","__TILE__L0":1,"__TILE__L1":8,"__TILE__L2":1,"__TILE__L3":1} → 102415 cycles, max util 1%, copies=2
+- R2 {"__PARA__L2":16,"__PIPE__L0":"off","__PIPE__L1":"off","__PIPE__L2":"off","__PIPE__L3":"off","__TILE__L0":1,"__TILE__L1":1,"__TILE__L2":1,"__TILE__L3":1} → 125441 cycles, max util 2%, copies=16
+- R2 {"__PARA__L2":32,"__PIPE__L0":"off","__PIPE__L1":"off","__PIPE__L2":"off","__PIPE__L3":"flatten","__TILE__L0":1,"__TILE__L1":1,"__TILE__L2":1,"__TILE__L3":1} → 1053057 cycles, max util 2%, copies=32
+- R2 {"__PARA__L2":8,"__PIPE__L0":"NA","__PIPE__L1":"off","__PIPE__L2":"flatten","__PIPE__L3":"off","__TILE__L0":8,"__TILE__L1":1,"__TILE__L2":1,"__TILE__L3":1} → 102415 cycles, max util 1%, copies=8
+- R2 {"__PARA__L2":4,"__PIPE__L0":"flatten","__PIPE__L1":"off","__PIPE__L2":"flatten","__PIPE__L3":"off","__TILE__L0":8,"__TILE__L1":1,"__TILE__L2":1,"__TILE__L3":1} → 102415 cycles, max util 1%, copies=4
+- R2 {"__PARA__L2":4,"__PIPE__L0":"NA","__PIPE__L1":"NA","__PIPE__L2":"flatten","__PIPE__L3":"off","__TILE__L0":8,"__TILE__L1":1,"__TILE__L2":1,"__TILE__L3":1} → 102415 cycles, max util 1%, copies=4
+- R2 {"__PARA__L2":4,"__PIPE__L0":"NA","__PIPE__L1":"flatten","__PIPE__L2":"flatten","__PIPE__L3":"off","__TILE__L0":8,"__TILE__L1":1,"__TILE__L2":1,"__TILE__L3":1} → 102415 cycles, max util 1%, copies=4
+- R3 {"__PARA__L2":2,"__PIPE__L0":"NA","__PIPE__L1":"off","__PIPE__L2":"flatten","__PIPE__L3":"off","__TILE__L0":1,"__TILE__L1":1,"__TILE__L2":1,"__TILE__L3":1} → 102415 cycles, max util 1%, copies=2
+- R3 {"__PARA__L2":1,"__PIPE__L0":"NA","__PIPE__L1":"off","__PIPE__L2":"flatten","__PIPE__L3":"off","__TILE__L0":8,"__TILE__L1":1,"__TILE__L2":1,"__TILE__L3":1} → 131080 cycles, max util 1%, copies=1
+- R3 {"__PARA__L2":4,"__PIPE__L0":"off","__PIPE__L1":"off","__PIPE__L2":"NA","__PIPE__L3":"off","__TILE__L0":8,"__TILE__L1":1,"__TILE__L2":1,"__TILE__L3":1} → 139273 cycles, max util 1%, copies=4
+- R3 {"__PARA__L2":16,"__PIPE__L0":"off","__PIPE__L1":"off","__PIPE__L2":"off","__PIPE__L3":"NA","__TILE__L0":1,"__TILE__L1":1,"__TILE__L2":1,"__TILE__L3":1} → 1516801 cycles, max util 1%, copies=16
+- R3 {"__PARA__L2":4,"__PIPE__L0":"off","__PIPE__L1":"off","__PIPE__L2":"flatten","__PIPE__L3":"off","__TILE__L0":4,"__TILE__L1":1,"__TILE__L2":1,"__TILE__L3":1} → 102415 cycles, max util 1%, copies=4
+- R3 {"__PARA__L2":16,"__PIPE__L0":"off","__PIPE__L1":"off","__PIPE__L2":"off","__PIPE__L3":"off","__TILE__L0":2,"__TILE__L1":1,"__TILE__L2":1,"__TILE__L3":1} → 125441 cycles, max util 2%, copies=16
+- R3 {"__PARA__L2":4,"__PIPE__L0":"NA","__PIPE__L1":"off","__PIPE__L2":"off","__PIPE__L3":"off","__TILE__L0":8,"__TILE__L1":1,"__TILE__L2":1,"__TILE__L3":1} → 133122 cycles, max util 1%, copies=4
+- R3 {"__PARA__L2":4,"__PIPE__L0":"NA","__PIPE__L1":"off","__PIPE__L2":"NA","__PIPE__L3":"off","__TILE__L0":8,"__TILE__L1":1,"__TILE__L2":1,"__TILE__L3":1} → 139273 cycles, max util 1%, copies=4
+- R3 {"__PARA__L2":4,"__PIPE__L0":"NA","__PIPE__L1":"off","__PIPE__L2":"flatten","__PIPE__L3":"off","__TILE__L0":4,"__TILE__L1":1,"__TILE__L2":1,"__TILE__L3":1} → 102415 cycles, max util 1%, copies=4
+- R3 {"__PARA__L2":1,"__PIPE__L0":"NA","__PIPE__L1":"off","__PIPE__L2":"off","__PIPE__L3":"off","__TILE__L0":1,"__TILE__L1":1,"__TILE__L2":1,"__TILE__L3":1} → 262153 cycles, max util 0%, copies=1
+
+## Your previous rounds' decisions and what REALLY happened
+Check your past causal claims against these outcomes before deciding: keep what was
+confirmed, and do NOT repeat a strategy whose outcome refuted its rationale.
+R1 — your diagnosis then: "valley — current best is 102415 cycles (2.56x above baseline) but still 249x above its 411-cycle compute floor, with the bottleneck pipelined at achieved II=100 vs target=1 and <1% LUT utilization: a structural valley rather than a saturated optimum." (pool_mode=mixed)
+  - [S1] {"__PARA__L2":8,"__PIPE__L2":"flatten","__TILE__L0":8} → 102415 cycles, max util 1%
+  - [S2] {"__PIPE__L2":"flatten"} → 131080 cycles, max util 1%
+  - [S2] {"__PIPE__L1":"flatten"} → 262153 cycles, max util 0%
+  - [S3] {"__PARA__L2":4,"__TILE__L0":8} → 133122 cycles, max util 1%
+  - [S1] {"__PARA__L2":16,"__PIPE__L2":"flatten","__TILE__L0":8} → 164609 cycles, max util 2%
+R2 — your diagnosis then: "valley: every attempt around the best L2-flatten/PARA_L2-4/8 point lands at 102415 cycles despite max_util ~1%, target II=1 and 249x headroom, so the winning structure is saturated by a carried dependence and next gains need a different structural family." (pool_mode=explore)
+  - [S2] {"__PARA__L2":16} → 125441 cycles, max util 2%
+  - [S4] {"__PARA__L2":32,"__PIPE__L3":"flatten"} → 1053057 cycles, max util 2%
+  - [S3] {"__PARA__L2":2,"__PIPE__L2":"flatten","__TILE__L0":8} → 102415 cycles, max util 1%
+R3 — your diagnosis then: "valley - every R0/R1/R2 variant of the L2-flatten structure with PARA 2/4/8 lands at 102415 cycles with <1% util and the bottleneck's achieved_II scaling inversely with unrolling, so the current structure is saturated by a carried dependence rather than by resource pressure." (pool_mode=explore)
+  - [S4] {"__PARA__L2":4,"__TILE__L0":8} → 139273 cycles, max util 1%
+  - [S4] {"__PARA__L2":16} → 1516801 cycles, max util 1%
+  - [S3] {"__PARA__L2":4,"__PIPE__L2":"flatten","__TILE__L0":4} → 102415 cycles, max util 1%
+  - [S3] {"__PARA__L2":16,"__TILE__L0":2} → 125441 cycles, max util 2%
+
+## Your R3 proposals the validator REJECTED (do not repeat these mistakes)
+- {"__PARA__L2":4,"__PIPE__L0":"","__PIPE__L2":"flatten","__TILE__L0":8} → already synthesized
+
+## Neighbour menu (every legal 1-coordinate variant of several diverse ANCHOR designs —
+## the current best, the strongest probe, and structurally distinct alternatives; finite
+## and exhaustive up to the cap). A refinement proposal may just pick one:
+## {"neighbour": "N5"} — several picks sweep a neighbourhood in one decision.
+- N1: __TILE__L0 1->2 [anchor: probe]
+
+## Last-round diagnostics for 'gemm-blocked' (real Vitis reports)
+{
+ "kernel": "gemm-blocked",
+ "outcome_counts": {
+  "USABLE": 10
+ },
+ "best_usable_cycles": 102415.0,
+ "roofline": {
+  "compute_floor_cycles": 411,
+  "best_usable_cycles": 102415.0,
+  "headroom_vs_floor": 249.3,
+  "bound_type": "compute",
+  "dtype": "double",
+  "note": "headroom_vs_floor = best/floor = upper bound on remaining room (not a reachable target). Trust it when compute-bound; memory-bound floor is loose → inflated. High (>50×) = R0 left lots on the table → explore aggressively / don't treat R0's best as an established structure; near floor (<10×) = already near-optimal → fine-tune only."
+ },
+ "pragma_signal": {
+  "best_usable": {
+   "cycles": 102415.0,
+   "max_util": 0.006,
+   "parallelised": {
+    "__PARA__L2": "2"
+   }
+  },
+  "per_slot": {
+   "__PARA__L2": {
+    "usable": "1-16",
+    "fail": "-",
+    "verdict": "parallelism here→USABLE"
+   },
+   "__TILE__L0": {
+    "usable": "1-8",
+    "fail": "-",
+    "verdict": "parallelism here→USABLE"
+   }
+  },
+  "combo_cliff": {
+   "usable_max_eff_parallel": 256,
+   "fail_eff_parallel": "-",
+   "note": "approx — timeout is NOT strictly monotone in eff_parallel (a low-eff design can time out from a bad partition combo while a higher-eff one synthesises); use as a SOFT hint only"
+  },
+  "util_vs_cycles": null
+ },
+ "uncaught_failures": [],
+ "usable_designs": [
+  {
+   "point": {
+    "__PARA__L2": "2",
+    "__PIPE__L0": "NA",
+    "__PIPE__L1": "off",
+    "__PIPE__L2": "flatten",
+    "__PIPE__L3": "off",
+    "__TILE__L0": "1",
+    "__TILE__L1": "1",
+    "__TILE__L2": "1",
+    "__TILE__L3": "1"
+   },
+   "cycles": 102415.0,
+   "diag": {
+    "bottleneck": {
+     "loop": "loopjj_loopkk_loopi",
+     "src_line": null,
+     "latency": 102413,
+     "pct": 100,
+     "achieved_II": 50,
+     "target_II": 1,
+     "pipelined": true,
+     "trip": 2048
+    },
+    "max_util": 0.006,
+    "bind_resource": "LUT",
+    "key_warnings": [
+     "The II Violation in module 'bbgemm' (loop 'loopjj_loopkk_loopi'): Unable to enforce a carried dependence constraint (II "
+    ],
+    "timeout_died_at": null,
+    "nolat": null
+   }
+  },
+  {
+   "point": {
+    "__PARA__L2": "1",
+    "__PIPE__L0": "NA",
+    "__PIPE__L1": "off",
+    "__PIPE__L2": "flatten",
+    "__PIPE__L3": "off",
+    "__TILE__L0": "8",
+    "__TILE__L1": "1",
+    "__TILE__L2": "1",
+    "__TILE__L3": "1"
+   },
+   "cycles": 131080.0,
+   "diag": {
+    "bottleneck": {
+     "loop": "loopjj_loopkk_loopi",
+     "src_line": null,
+     "latency": 131078,
+     "pct": 100,
+     "achieved_II": 32,
+     "target_II": 1,
+     "pipelined": true,
+     "trip": 4096
+    },
+    "max_util": 0.0051,
+    "bind_resource": "LUT",
+    "key_warnings": [
+     "The II Violation in module 'bbgemm' (loop 'loopjj_loopkk_loopi'): Unable to enforce a carried dependence constraint (II ",
+     "The II Violation in module 'bbgemm' (loop 'loopjj_loopkk_loopi'): Unable to schedule 'load' operation ('m2_load_58', src"
+    ],
+    "timeout_died_at": null,
+    "nolat": null
+   }
+  },
+  {
+   "point": {
+    "__PARA__L2": "4",
+    "__PIPE__L0": "off",
+    "__PIPE__L1": "off",
+    "__PIPE__L2": "NA",
+    "__PIPE__L3": "off",
+    "__TILE__L0": "8",
+    "__TILE__L1": "1",
+    "__TILE__L2": "1",
+    "__TILE__L3": "1"
+   },
+   "cycles": 139273.0,
+   "diag": {
+    "bottleneck": {
+     "loop": "loopjj_loopkk_loopi",
+     "src_line": null,
+     "latency": 139271,
+     "pct": 100,
+     "achieved_II": 136,
+     "target_II": null,
+     "pipelined": true,
+     "trip": 1024
+    },
+    "max_util": 0.0074,
+    "bind_resource": "FF",
+    "key_warnings": [
+     "The II Violation in module 'bbgemm' (loop 'loopjj_loopkk_loopi'): Unable to enforce a carried dependence constraint (II "
+    ],
+    "timeout_died_at": null,
+    "nolat": null
+   }
+  },
+  {
+   "point": {
+    "__PARA__L2": "16",
+    "__PIPE__L0": "off",
+    "__PIPE__L1": "off",
+    "__PIPE__L2": "off",
+    "__PIPE__L3": "NA",
+    "__TILE__L0": "1",
+    "__TILE__L1": "1",
+    "__TILE__L2": "1",
+    "__TILE__L3": "1"
+   },
+   "cycles": 1516801.0,
+   "diag": {
+    "bottleneck": {
+     "loop": "loopjj_loopkk_loopi",
+     "src_line": null,
+     "latency": 1516800,
+     "pct": 100,
+     "achieved_II": null,
+     "target_II": null,
+     "pipelined": false,
+     "trip": 256
+    },
+    "max_util": 0.0127,
+    "bind_resource": "LUT",
+    "key_warnings": [
+     "Cannot flatten loop 'loopi' (src/gemm-blocked_hls.c:4:7) in function 'bbgemm' more than one sub loop.",
+     "The II Violation in module 'bbgemm_Pipeline_loopk' (loop 'loopk'): Unable to enforce a carried dependence constraint (II"
+    ],
+    "timeout_died_at": null,
+    "nolat": null
+   }
+  },
+  {
+   "point": {
+    "__PARA__L2": "4",
+    "__PIPE__L0": "off",
+    "__PIPE__L1": "off",
+    "__PIPE__L2": "flatten",
+    "__PIPE__L3": "off",
+    "__TILE__L0": "4",
+    "__TILE__L1": "1",
+    "__TILE__L2": "1",
+    "__TILE__L3": "1"
+   },
+   "cycles": 102415.0,
+   "diag": {
+    "bottleneck": {
+     "loop": "loopjj_loopkk_loopi",
+     "src_line": null,
+     "latency": 102413,
+     "pct": 100,
+     "achieved_II": 100,
+     "target_II": 1,
+     "pipelined": true,
+     "trip": 1024
+    },
+    "max_util": 0.0073,
+    "bind_resource": "LUT",
+    "key_warnings": [
+     "The II Violation in module 'bbgemm' (loop 'loopjj_loopkk_loopi'): Unable to enforce a carried dependence constraint (II "
+    ],
+    "timeout_died_at": null,
+    "nolat": null
+   }
+  },
+  {
+   "point": {
+    "__PARA__L2": "16",
+    "__PIPE__L0": "off",
+    "__PIPE__L1": "off",
+    "__PIPE__L2": "off",
+    "__PIPE__L3": "off",
+    "__TILE__L0": "2",
+    "__TILE__L1": "1",
+    "__TILE__L2": "1",
+    "__TILE__L3": "1"
+   },
+   "cycles": 125441.0,
+   "diag": {
+    "bottleneck": {
+     "loop": "loopjj_loopkk_loopi",
+     "src_line": null,
+     "latency": 125440,
+     "pct": 100,
+     "achieved_II": null,
+     "target_II": null,
+     "pipelined": false,
+     "trip": 256
+    },
+    "max_util": 0.0228,
+    "bind_resource": "DSP",
+    "key_warnings": [
+     "The II Violation in module 'bbgemm' (loop 'loopjj_loopkk_loopi'): Unable to enforce a carried dependence constraint (II "
+    ],
+    "timeout_died_at": null,
+    "nolat": null
+   }
+  },
+  {
+   "point": {
+    "__PARA__L2": "4",
+    "__PIPE__L0": "NA",
+    "__PIPE__L1": "off",
+    "__PIPE__L2": "off",
+    "__PIPE__L3": "off",
+    "__TILE__L0": "8",
+    "__TILE__L1": "1",
+    "__TILE__L2": "1",
+    "__TILE__L3": "1"
+   },
+   "cycles": 133122.0,
+   "diag": {
+    "bottleneck": {
+     "loop": "loopjj_loopkk_loopi",
+     "src_line": null,
+     "latency": 133120,
+     "pct": 100,
+     "achieved_II": 130,
+     "target_II": null,
+     "pipelined": true,
+     "trip": 1024
+    },
+    "max_util": 0.0078,
+    "bind_resource": "LUT",
+    "key_warnings": [
+     "The II Violation in module 'bbgemm' (loop 'loopjj_loopkk_loopi'): Unable to enforce a carried dependence constraint (II ",
+     "The II Violation in module 'bbgemm' (loop 'loopjj_loopkk_loopi'): Unable to schedule 'load' operation ('m2_load_3', src/"
+    ],
+    "timeout_died_at": null,
+    "nolat": null
+   }
+  },
+  {
+   "point": {
+    "__PARA__L2": "4",
+    "__PIPE__L0": "NA",
+    "__PIPE__L1": "off",
+    "__PIPE__L2": "NA",
+    "__PIPE__L3": "off",
+    "__TILE__L0": "8",
+    "__TILE__L1": "1",
+    "__TILE__L2": "1",
+    "__TILE__L3": "1"
+   },
+   "cycles": 139273.0,
+   "diag": {
+    "bottleneck": {
+     "loop": "loopjj_loopkk_loopi",
+     "src_line": null,
+     "latency": 139271,
+     "pct": 100,
+     "achieved_II": 136,
+     "target_II": null,
+     "pipelined": true,
+     "trip": 1024
+    },
+    "max_util": 0.0074,
+    "bind_resource": "FF",
+    "key_warnings": [
+     "The II Violation in module 'bbgemm' (loop 'loopjj_loopkk_loopi'): Unable to enforce a carried dependence constraint (II "
+    ],
+    "timeout_died_at": null,
+    "nolat": null
+   }
+  },
+  {
+   "point": {
+    "__PARA__L2": "4",
+    "__PIPE__L0": "NA",
+    "__PIPE__L1": "off",
+    "__PIPE__L2": "flatten",
+    "__PIPE__L3": "off",
+    "__TILE__L0": "4",
+    "__TILE__L1": "1",
+    "__TILE__L2": "1",
+    "__TILE__L3": "1"
+   },
+   "cycles": 102415.0,
+   "diag": {
+    "bottleneck": {
+     "loop": "loopjj_loopkk_loopi",
+     "src_line": null,
+     "latency": 102413,
+     "pct": 100,
+     "achieved_II": 100,
+     "target_II": 1,
+     "pipelined": true,
+     "trip": 1024
+    },
+    "max_util": 0.0073,
+    "bind_resource": "LUT",
+    "key_warnings": [
+     "The II Violation in module 'bbgemm' (loop 'loopjj_loopkk_loopi'): Unable to enforce a carried dependence constraint (II "
+    ],
+    "timeout_died_at": null,
+    "nolat": null
+   }
+  },
+  {
+   "point": {
+    "__PARA__L2": "1",
+    "__PIPE__L0": "NA",
+    "__PIPE__L1": "off",
+    "__PIPE__L2": "off",
+    "__PIPE__L3": "off",
+    "__TILE__L0": "1",
+    "__TILE__L1": "1",
+    "__TILE__L2": "1",
+    "__TILE__L3": "1"
+   },
+   "cycles": 262153.0,
+   "diag": {
+    "bottleneck": {
+     "loop": "loopjj_loopi_loopk",
+     "src_line": null,
+     "latency": 262151,
+     "pct": 100,
+     "achieved_II": 8,
+     "target_II": null,
+     "pipelined": true,
+     "trip": 32768
+    },
+    "max_util": 0.0016,
+    "bind_resource": "DSP",
+    "key_warnings": [
+     "The II Violation in module 'bbgemm' (loop 'loopjj_loopi_loopk'): Unable to enforce a carried dependence constraint (II =",
+     "The II Violation in module 'bbgemm' (loop 'loopjj_loopi_loopk'): Unable to schedule 'store' operation ('prod_addr_6_writ"
+    ],
+    "timeout_died_at": null,
+    "nolat": null
+   }
+  }
+ ],
+ "failed_designs": []
+}
+
+## Reading each design's `diag`
+Each design carries `diag` distilled from its REAL Vitis HLS report — use it to target rules
+MECHANISTICALLY (not by guessing from the pragma point):
+- `diag.bottleneck` = the loop where latency concentrates: {loop, src_line, latency, pct, achieved_II,
+  target_II, pipelined, trip}. The thing to attack is a bottleneck that is `pipelined:false` (not
+  pipelined → latency ≈ trip×depth) or `achieved_II > target_II` (a stall). PROMOTE more parallelism /
+  pipelining on THAT loop's slot.
+- `diag.max_util` + `diag.bind_resource` = the binding resource and its utilisation (headroom = 1 −
+  max_util). A USABLE design with LOW max_util has lots of room → its structure can be pushed harder
+  (promote it, raise the factor); a design near 1.0 on `bind_resource` is at the cliff → demote pushing
+  that resource.
+- `root_cause_hint` names the mechanism (II violation / limited memory ports / stage explosion). Demote
+  the MECHANISM; if it says 'partitioning may help', the missing transform is array_partition on that array.
+- `diag.nolat` (only on NOLAT / cycles=NA designs) = the loop that lost FIXED LATENCY (the design
+  synthesised but has no usable cycle count → NOT USABLE). DEMOTE the pragma combination that produced
+  it — read its `pipelined`/`trip` for the cause (variable/unknown trip = data-dependent bound; or an
+  un-pipelined loop over a variable-latency body).
+
+## Reading `pragma_signal`
+`pragma_signal` is a kernel-level summary of WHICH pragma drives WHICH outcome — read it FIRST, it tells
+you what to promote/demote directly (so you do NOT push parallelism blindly):
+- `per_slot[slot]` = the slot's value range in USABLE vs FAILED designs + a `verdict`:
+  `high→FAIL` ⇒ DEMOTE that slot being high (e.g. `__PARA__L0` high → timeout);
+  `parallelism here→USABLE` ⇒ PROMOTE parallelism on that slot (the kernel's good axis).
+- `best_usable.parallelised` = exactly which loops+factors the FASTEST design parallelises → promote THAT
+  combo as ONE `and` rule. Do NOT decompose it into per-slot promotes (they stack → over-promote the
+  cliff; see principle 3).
+- `combo_cliff` = the joint-parallelism boundary on the EFFECTIVE-parallelism axis (`eff_parallel` =
+  PARALLEL factors × loops auto-unrolled by an ancestor PIPELINE — the timeout-relevant size):
+  `usable_max_eff_parallel` (how far combined parallelism goes while still USABLE) vs `fail_eff_parallel`
+  (where timeouts/crashes sit), plus a `fence_hint`. If the hint says CLEAN, emit a soft
+  `eff_parallel_gt {usable_max_eff_parallel}` demote (reversible fence so the loop stops ranking
+  joint-over-aggressive designs to the top). If it says NOISY (ranges overlap → timeout is NON-MONOTONE in
+  eff_parallel: a low-eff design timed out while a higher-eff one passed), do NOT hard-fence — rely on the
+  exact-combo promote + per-design diag instead. (NOTE: soft hint only — timeout is driven by the specific
+  partition/scheduling cost, which does not perfectly track eff_parallel.)
+- `util_vs_cycles` — if it says "higher util → WORSE cycles", more resource is NOT better here: promote
+  the specific winning structure, do not just raise every factor.
+
+## Strategy menu (pick per your diagnosis; justify every proposal from the evidence above)
+S1 lever-stacking  : take the current best and push ONE more slot to its maximum legal value.
+                     Use when a single lever (see probe gains) already paid off (>= ~1.8x) and the best
+                     is not yet saturated. Prefer the slot with the largest remaining jump.
+S2 structural family: propose a design from a DIFFERENT coupling family — e.g. all loops of one nesting
+                     path (or one depth) parallelised together, or a pipeline-group flatten (several PIPE
+                     slots = flatten). Use when no single lever helps, or when the best's structure looks
+                     wrong (deep multi-loop restructuring needed).
+S3 local refinement: 1-coordinate neighbours of the best (move ONE factor up/down one legal step, or
+                     toggle ONE pipeline slot). Use when near the roofline floor, when headroom is low,
+                     or in the last rounds.
+S4 re-explore      : a structurally different region than the best. Use when the best is a weak anchor:
+                     high headroom vs the floor AND many timeouts/overflows around it.
+Rules of thumb (from real synthesis): parallelism only pays on compute-bound kernels (see roofline
+bound_type); flatten of an outer pipeline usually realises inner parallelism; resource overflow and
+timeouts come from stacking large factors on several nested loops at once.
+META-RULE (non-additivity): marginal single-lever evidence does NOT determine joint effects — a
+loop GROUP whose individual levers each measured NEGATIVE can still be the global winner when
+opened together (measured fact on this toolchain), and a single toggle with no prior signal can
+unlock >10x. Therefore: never rule out an untested structural-family menu item on single-lever
+evidence alone, and when progress stalls, SWEEP the neighbour menu instead of re-arguing. Each
+round one untested menu item is force-synthesized as a coverage probe; treat its real result as
+ground truth that overrides your expectations.
+
+## Rule DSL (for the 'rules' field)
+Condition types (CLOSED enum — use ONLY these; each is evaluated on a design's pragma point):
+- nest_copies_gt {threshold:int}        : product of PARALLEL factors along any loop-nest path > threshold (DSP-RESOURCE monster → over-resource; use for resource, NOT for timeout)
+- eff_parallel_gt {threshold:int}        : EFFECTIVE parallelism > threshold = PARALLEL factors × loops auto-fully-unrolled by an ancestor PIPELINE (a PIPE!=off loop fully unrolls its inner loops). This is the TIMEOUT-relevant size (scheduling explosion). Use THIS for the combo_cliff timeout fence; use nest_copies_gt only for DSP over-resource.
+- multi_flatten_same_nest {count:int}   : >= count loops with PIPE=flatten in the same nest tree (scheduling explosion → timeout)
+- ancestor_flatten_descendant_off {}    : an ancestor loop PIPE=flatten AND a descendant loop PIPE=off (inconsistent → timeout/NA)
+- inner_para_ge_sibling_off {value:int} : an innermost loop PARALLEL>=value AND a sibling loop PIPE=off
+- slot_value_ge {slot:str, value:int}   : point[slot] >= value     (slot is e.g. "__PARA__L3")
+- slot_value_le {slot:str, value:int}   : point[slot] <= value
+- slot_value_in {slot:str, values:[..]} : point[slot] in values
+- and {subs:[cond,cond,...]}            : ALL sub-conditions hold (use to DEMOTE a BAD COMBINATION
+                                          without down-ranking designs that use either slot alone, e.g.
+                                          demote (__PARA__L0>=2 AND __PIPE__L2=flatten))
+
+## Rule schema
+Return STRICT JSON: a list of rule objects, nothing else. Each rule:
+{
+  "id": "<short_unique_id>",
+  "kind": "promote" | "demote",
+  "kernel": "<kernel_name>" | "*",
+  "condition": { "type": <one condition type above>, ...its params },
+  "rationale": "<one sentence grounded in the evidence>",
+  "evidence_keys": ["<canonical_key from the bundle that motivates this rule>"]
+}
+promote = re-rank designs matching the condition HIGHER (they tend to be USABLE and low-latency).
+demote  = re-rank designs matching the condition LOWER (they tend to time out / overflow / have no fixed
+          latency). REVERSIBLE: it never removes a design, so a wrongly-demoted region is still sampled
+          when locally best and self-corrects. More independent supporting failures in 'evidence_keys'
+          = a stronger demote. There is NO hard `forbid`: the only hard prune is physical infeasibility on
+          TWO framework-applied axes — (a) resource: copies>DSP_CAP (xcu200), and (b) synthesis
+          tractability: IR_complexity (eff_parallel × ops_per_iter) > IR_MAX (designs the HLS tool can't
+          build → OOM/timeout). Both are auto-applied — you do not emit them; so monster designs are
+          already gone before you see the evidence (don't waste a demote on them).
+
+## Output contract — return ONE strict JSON object, nothing else
+{
+  "diagnosis": "<ladder|valley|collapse|near-optimal> — one sentence why, citing evidence",
+  "pool_mode": "refine|explore|mixed",           // how the OTHER half of this round's slots (picked by the
+                                                   // predictor-screened candidate pool) should be filled:
+                                                   // refine = only candidates structurally near this kernel's
+                                                   // own fast designs; explore = only structurally distant
+                                                   // candidates (farthest-first); mixed = half/half
+  "seed_proposals": [
+    {"point": {<EVERY slot name>: <value>},        // complete assignment; ints for __PARA__/__TILE__,
+                                                   // "off" | "" | "flatten" for __PIPE__
+     "strategy": "S1|S2|S3|S4",
+     "rationale": "<one sentence grounded in the evidence>"},
+    {"family": "F3",                               // OR, for S2: pick an id from the structural-family
+     "strategy": "S2",                             // menu above — it expands to that complete design.
+     "rationale": "..."},                          // Prefer this form for S2: the menu is enumerated
+                                                   // systematically and already legal + feasible.
+    {"neighbour": "N5",                            // OR, for S3: pick an id from the neighbour menu —
+     "strategy": "S3",                             // one proposal per picked neighbour; picking several
+     "rationale": "sweep"}                         // Ns sweeps the best's neighbourhood in one decision.
+  ],                                               // 1..5 proposals, structurally distinct
+  "rules": [ <promote/demote rule objects exactly as specified in the rule schema above> ]
+}
+HARD CONSTRAINTS: every proposal must give a value for EVERY slot; values must be legal under the
+option expressions (including cross-slot constraints); never propose a design that is already in the
+synthesized list; proposals violating any of these are rejected by a validator and waste your slots.
+
+## Emit the JSON object now:

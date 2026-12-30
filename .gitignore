@@ -1,0 +1,25 @@
+__pycache__/
+*.pyc
+runs/
+work/
+*.log
+.env
+
+# Office / LibreOffice lock files
+.~*
+~$*
+
+# Local search outputs and external dependencies
+analysis/
+logs/
+framework/forge/
+framework/loop/rules/
+framework/loop/evidence/
+baselines/cognns_llmmh/repo/
+baselines/llmdse_repro/bench/
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite-journal
+*.pth
+*.pem
+.env.*

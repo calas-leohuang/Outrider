@@ -1,0 +1,1157 @@
+{
+  "2mm": [
+    {
+      "point": {
+        "__PARA__L0": 1,
+        "__PARA__L1": 1,
+        "__PARA__L2": 2,
+        "__PARA__L3": 2,
+        "__PARA__L4": 70,
+        "__PARA__L5": 50,
+        "__PIPE__L0": "off",
+        "__PIPE__L1": "off",
+        "__PIPE__L2": "NA",
+        "__PIPE__L3": "NA",
+        "__TILE__L0": 1,
+        "__TILE__L1": 1,
+        "__TILE__L2": 1,
+        "__TILE__L3": 1
+      },
+      "canonical_key": "__PARA__L0-1.__PARA__L1-1.__PARA__L2-2.__PARA__L3-2.__PARA__L4-70.__PARA__L5-50.__PIPE__L0-off.__PIPE__L1-off.__PIPE__L2-NA.__PIPE__L3-NA.__TILE__L0-1.__TILE__L1-1.__TILE__L2-1.__TILE__L3-1",
+      "strategy": "S3",
+      "rationale": "The best keeps L2=1 while its first-nest line-19 loop is the remaining bottleneck; adding L2=2 on top of L3=2 is the closest unsynthesized refinement, and the similar L2=2-without-L3 run was already usable at 4579 cycles."
+    },
+    {
+      "point": {
+        "__PARA__L0": 1,
+        "__PARA__L1": 1,
+        "__PARA__L2": 1,
+        "__PARA__L3": 4,
+        "__PARA__L4": 70,
+        "__PARA__L5": 50,
+        "__PIPE__L0": "off",
+        "__PIPE__L1": "off",
+        "__PIPE__L2": "NA",
+        "__PIPE__L3": "NA",
+        "__TILE__L0": 1,
+        "__TILE__L1": 1,
+        "__TILE__L2": 1,
+        "__TILE__L3": 1
+      },
+      "canonical_key": "__PARA__L0-1.__PARA__L1-1.__PARA__L2-1.__PARA__L3-4.__PARA__L4-70.__PARA__L5-50.__PIPE__L0-off.__PIPE__L1-off.__PIPE__L2-NA.__PIPE__L3-NA.__TILE__L0-1.__TILE__L1-1.__TILE__L2-1.__TILE__L3-1",
+      "strategy": "S3",
+      "rationale": "L3 is the only non-default PARA slot in the 3979-cycle winner; increasing it from 2 to 4 is the cheapest next step along the confirmed successful axis and stays within low resource pressure."
+    },
+    {
+      "point": {
+        "__PARA__L0": 1,
+        "__PARA__L1": 1,
+        "__PARA__L2": 1,
+        "__PARA__L3": 1,
+        "__PARA__L4": 1,
+        "__PARA__L5": 1,
+        "__PIPE__L0": "off",
+        "__PIPE__L1": "flatten",
+        "__PIPE__L2": "off",
+        "__PIPE__L3": "off",
+        "__TILE__L0": 1,
+        "__TILE__L1": 1,
+        "__TILE__L2": 1,
+        "__TILE__L3": 1
+      },
+      "canonical_key": "__PARA__L0-1.__PARA__L1-1.__PARA__L2-1.__PARA__L3-1.__PARA__L4-1.__PARA__L5-1.__PIPE__L0-off.__PIPE__L1-flatten.__PIPE__L2-off.__PIPE__L3-off.__TILE__L0-1.__TILE__L1-1.__TILE__L2-1.__TILE__L3-1",
+      "strategy": "S2",
+      "rationale": "PIPE_L0-flatten alone was the strongest single probe (83506 cycles), while only the joint L0+L1 flatten timed out; F9 isolates the analogous L1-only flatten to decide whether the sibling nest has a similar flatten benefit."
+    }
+  ],
+  "3mm": [
+    {
+      "point": {
+        "__PARA__L0": 1,
+        "__PARA__L1": 1,
+        "__PARA__L2": 1,
+        "__PARA__L3": 1,
+        "__PARA__L4": 4,
+        "__PARA__L5": 1,
+        "__PARA__L6": 60,
+        "__PARA__L7": 80,
+        "__PARA__L8": 50,
+        "__PIPE__L0": "off",
+        "__PIPE__L1": "off",
+        "__PIPE__L2": "off",
+        "__PIPE__L3": "NA",
+        "__PIPE__L4": "NA",
+        "__PIPE__L5": "NA",
+        "__TILE__L0": 1,
+        "__TILE__L1": 1,
+        "__TILE__L2": 1,
+        "__TILE__L3": 1,
+        "__TILE__L4": 1,
+        "__TILE__L5": 1
+      },
+      "canonical_key": "__PARA__L0-1.__PARA__L1-1.__PARA__L2-1.__PARA__L3-1.__PARA__L4-4.__PARA__L5-1.__PARA__L6-60.__PARA__L7-80.__PARA__L8-50.__PIPE__L0-off.__PIPE__L1-off.__PIPE__L2-off.__PIPE__L3-NA.__PIPE__L4-NA.__PIPE__L5-NA.__TILE__L0-1.__TILE__L1-1.__TILE__L2-1.__TILE__L3-1.__TILE__L4-1.__TILE__L5-1",
+      "strategy": "S3",
+      "rationale": "L4=2 was the exact change that moved the full-inner design from 6705 to 5145 cycles, so doubling it to L4=4 is the nearest untested step and max_util 35% leaves resource headroom."
+    },
+    {
+      "point": {
+        "__PARA__L0": 1,
+        "__PARA__L1": 1,
+        "__PARA__L2": 1,
+        "__PARA__L3": 1,
+        "__PARA__L4": 2,
+        "__PARA__L5": 2,
+        "__PARA__L6": 60,
+        "__PARA__L7": 80,
+        "__PARA__L8": 50,
+        "__PIPE__L0": "off",
+        "__PIPE__L1": "off",
+        "__PIPE__L2": "off",
+        "__PIPE__L3": "NA",
+        "__PIPE__L4": "NA",
+        "__PIPE__L5": "NA",
+        "__TILE__L0": 1,
+        "__TILE__L1": 1,
+        "__TILE__L2": 1,
+        "__TILE__L3": 1,
+        "__TILE__L4": 1,
+        "__TILE__L5": 1
+      },
+      "canonical_key": "__PARA__L0-1.__PARA__L1-1.__PARA__L2-1.__PARA__L3-1.__PARA__L4-2.__PARA__L5-2.__PARA__L6-60.__PARA__L7-80.__PARA__L8-50.__PIPE__L0-off.__PIPE__L1-off.__PIPE__L2-off.__PIPE__L3-NA.__PIPE__L4-NA.__PIPE__L5-NA.__TILE__L0-1.__TILE__L1-1.__TILE__L2-1.__TILE__L3-1.__TILE__L4-1.__TILE__L5-1",
+      "strategy": "S3",
+      "rationale": "L5=2 alone on the same full-inner base gave 5305 cycles, nearly tying the L4=2 result, so combining it with the current best attacks a separate sibling bottleneck."
+    },
+    {
+      "point": {
+        "__PARA__L0": 1,
+        "__PARA__L1": 1,
+        "__PARA__L2": 1,
+        "__PARA__L3": 1,
+        "__PARA__L4": 2,
+        "__PARA__L5": 4,
+        "__PARA__L6": 60,
+        "__PARA__L7": 80,
+        "__PARA__L8": 50,
+        "__PIPE__L0": "off",
+        "__PIPE__L1": "off",
+        "__PIPE__L2": "off",
+        "__PIPE__L3": "NA",
+        "__PIPE__L4": "NA",
+        "__PIPE__L5": "NA",
+        "__TILE__L0": 1,
+        "__TILE__L1": 1,
+        "__TILE__L2": 1,
+        "__TILE__L3": 1,
+        "__TILE__L4": 1,
+        "__TILE__L5": 1
+      },
+      "canonical_key": "__PARA__L0-1.__PARA__L1-1.__PARA__L2-1.__PARA__L3-1.__PARA__L4-2.__PARA__L5-4.__PARA__L6-60.__PARA__L7-80.__PARA__L8-50.__PIPE__L0-off.__PIPE__L1-off.__PIPE__L2-off.__PIPE__L3-NA.__PIPE__L4-NA.__PIPE__L5-NA.__TILE__L0-1.__TILE__L1-1.__TILE__L2-1.__TILE__L3-1.__TILE__L4-1.__TILE__L5-1",
+      "strategy": "S3",
+      "rationale": "Since L5=2 was profitable independently, probing L5=4 while keeping the proven L4=2 best checks whether this second middle-loop axis continues to pay before combining it with a larger L4."
+    },
+    {
+      "point": {
+        "__PARA__L0": 1,
+        "__PARA__L1": 1,
+        "__PARA__L2": 1,
+        "__PARA__L3": 1,
+        "__PARA__L4": 4,
+        "__PARA__L5": 2,
+        "__PARA__L6": 60,
+        "__PARA__L7": 80,
+        "__PARA__L8": 50,
+        "__PIPE__L0": "off",
+        "__PIPE__L1": "off",
+        "__PIPE__L2": "off",
+        "__PIPE__L3": "NA",
+        "__PIPE__L4": "NA",
+        "__PIPE__L5": "NA",
+        "__TILE__L0": 1,
+        "__TILE__L1": 1,
+        "__TILE__L2": 1,
+        "__TILE__L3": 1,
+        "__TILE__L4": 1,
+        "__TILE__L5": 1
+      },
+      "canonical_key": "__PARA__L0-1.__PARA__L1-1.__PARA__L2-1.__PARA__L3-1.__PARA__L4-4.__PARA__L5-2.__PARA__L6-60.__PARA__L7-80.__PARA__L8-50.__PIPE__L0-off.__PIPE__L1-off.__PIPE__L2-off.__PIPE__L3-NA.__PIPE__L4-NA.__PIPE__L5-NA.__TILE__L0-1.__TILE__L1-1.__TILE__L2-1.__TILE__L3-1.__TILE__L4-1.__TILE__L5-1",
+      "strategy": "S3",
+      "rationale": "This stacks the two individually profitable middle-loop moves on the current best, testing the non-additive joint effect without changing the proven pipeline/tile structure."
+    }
+  ],
+  "adi": [
+    {
+      "point": {
+        "__PARA__L0": 1,
+        "__PARA__L1": 1,
+        "__PARA__L2": 1,
+        "__PARA__L3": 32,
+        "__PARA__L4": 32,
+        "__PARA__L5": 32,
+        "__PARA__L6": 32,
+        "__PIPE__L0": "off",
+        "__PIPE__L1": "off",
+        "__PIPE__L2": "off",
+        "__TILE__L0": 1,
+        "__TILE__L1": 1,
+        "__TILE__L2": 1
+      },
+      "canonical_key": "__PARA__L0-1.__PARA__L1-1.__PARA__L2-1.__PARA__L3-32.__PARA__L4-32.__PARA__L5-32.__PARA__L6-32.__PIPE__L0-off.__PIPE__L1-off.__PIPE__L2-off.__TILE__L0-1.__TILE__L1-1.__TILE__L2-1",
+      "strategy": "S3",
+      "rationale": "Take the proven all-29 inner combo one legal step to 32 on all four inner loops, avoiding the all-58 stage-explosion cliff while testing whether the interior optimum shifts upward."
+    },
+    {
+      "point": {
+        "__PARA__L0": 1,
+        "__PARA__L1": 1,
+        "__PARA__L2": 1,
+        "__PARA__L3": 16,
+        "__PARA__L4": 16,
+        "__PARA__L5": 16,
+        "__PARA__L6": 16,
+        "__PIPE__L0": "off",
+        "__PIPE__L1": "NA",
+        "__PIPE__L2": "NA",
+        "__TILE__L0": 1,
+        "__TILE__L1": 1,
+        "__TILE__L2": 1
+      },
+      "canonical_key": "__PARA__L0-1.__PARA__L1-1.__PARA__L2-1.__PARA__L3-16.__PARA__L4-16.__PARA__L5-16.__PARA__L6-16.__PIPE__L0-off.__PIPE__L1-NA.__PIPE__L2-NA.__TILE__L0-1.__TILE__L1-1.__TILE__L2-1",
+      "strategy": "S2",
+      "rationale": "All-16 is the untested lower side of the 16/29/58 valley, so synthesize the symmetric lower-stress variant to see whether scheduling headroom rather than higher unroll drives the factor-29 win."
+    },
+    {
+      "point": {
+        "__PARA__L0": 1,
+        "__PARA__L1": 1,
+        "__PARA__L2": 1,
+        "__PARA__L3": 29,
+        "__PARA__L4": 29,
+        "__PARA__L5": 32,
+        "__PARA__L6": 29,
+        "__PIPE__L0": "off",
+        "__PIPE__L1": "NA",
+        "__PIPE__L2": "NA",
+        "__TILE__L0": 1,
+        "__TILE__L1": 1,
+        "__TILE__L2": 1
+      },
+      "canonical_key": "__PARA__L0-1.__PARA__L1-1.__PARA__L2-1.__PARA__L3-29.__PARA__L4-29.__PARA__L5-32.__PARA__L6-29.__PIPE__L0-off.__PIPE__L1-NA.__PIPE__L2-NA.__TILE__L0-1.__TILE__L1-1.__TILE__L2-1",
+      "strategy": "S3",
+      "rationale": "Step only L5 from 29 to 32 because L5 is the slot whose 58-only probe synthesized but whose all-58 joint runs timed out, isolating whether L5 is the cliff slot around the current best."
+    }
+  ],
+  "atax": [
+    {
+      "point": {
+        "__PARA__L0": 1,
+        "__PARA__L0_0": 32,
+        "__PARA__L0_1": 32,
+        "__PIPE__L0": "NA",
+        "__TILE__L0": 1
+      },
+      "canonical_key": "__PARA__L0-1.__PARA__L0_0-32.__PARA__L0_1-32.__PIPE__L0-NA.__TILE__L0-1",
+      "strategy": "S2",
+      "rationale": "F1 is the low-risk structural-family entry that deep-parallelises both inner loops at 32 without raising L0; it tests whether the 863 no-flatten valley needs 124 inner unrolls or whether the joint 32/32 family preserves it."
+    },
+    {
+      "point": {
+        "__PARA__L0": 8,
+        "__PARA__L0_0": 32,
+        "__PARA__L0_1": 32,
+        "__PIPE__L0": "NA",
+        "__TILE__L0": 1
+      },
+      "canonical_key": "__PARA__L0-8.__PARA__L0_0-32.__PARA__L0_1-32.__PIPE__L0-NA.__TILE__L0-1",
+      "strategy": "S3",
+      "rationale": "Mirroring the 863 (8/32/124) and 866 (8/124/32) points at equal 32/32 keeps L0 high and TILE=1; it is the nearest untested no-flatten plateau point and will show whether one 124 inner is still required."
+    },
+    {
+      "point": {
+        "__PARA__L0": 8,
+        "__PARA__L0_0": 124,
+        "__PARA__L0_1": 32,
+        "__PIPE__L0": "off",
+        "__TILE__L0": 1
+      },
+      "canonical_key": "__PARA__L0-8.__PARA__L0_0-124.__PARA__L0_1-32.__PIPE__L0-off.__TILE__L0-1",
+      "strategy": "S3",
+      "rationale": "The 866 8/124/32 point used the absent-pipeline NA mode, while the 863 8/124/124 point used explicit off; run this exact asymmetry with off to see if the PIPE mode choice closes the 3-cycle gap."
+    },
+    {
+      "point": {
+        "__PARA__L0": 4,
+        "__PARA__L0_0": 32,
+        "__PARA__L0_1": 124,
+        "__PIPE__L0": "NA",
+        "__TILE__L0": 1
+      },
+      "canonical_key": "__PARA__L0-4.__PARA__L0_0-32.__PARA__L0_1-124.__PIPE__L0-NA.__TILE__L0-1",
+      "strategy": "S3",
+      "rationale": "Since 4/124/124 is 865 and 8/32/124 is 863, lower the outer factor with one half inner and one full inner to map the flattened lower edge of the plateau before the first timeout fence."
+    },
+    {
+      "point": {
+        "__PARA__L0": 16,
+        "__PARA__L0_0": 32,
+        "__PARA__L0_1": 32,
+        "__PIPE__L0": "NA",
+        "__TILE__L0": 1
+      },
+      "canonical_key": "__PARA__L0-16.__PARA__L0_0-32.__PARA__L0_1-32.__PIPE__L0-NA.__TILE__L0-1",
+      "strategy": "S4",
+      "rationale": "R2 bottleneck at L0=8 has trip14/II24; raising L0 to16 while cutting inner unrolls to32 attacks that outer trip without entering the 1984-copy full-unroll timeout region."
+    }
+  ],
+  "bicg": [
+    {
+      "point": {
+        "__PARA__L0": 4,
+        "__PARA__L1": 2,
+        "__PARA__L2": 116,
+        "__PIPE__L1": "off",
+        "__TILE__L1": 1
+      },
+      "canonical_key": "__PARA__L0-4.__PARA__L1-2.__PARA__L2-116.__PIPE__L1-off.__TILE__L1-1",
+      "strategy": "S3",
+      "rationale": "Best is 761 at L0=4/L1=1; the L1 1→2 step improved every other full-L2 rung (848→844, 790→786), so it is the smallest safe push of the current best."
+    },
+    {
+      "point": {
+        "__PARA__L0": 16,
+        "__PARA__L1": 16,
+        "__PARA__L2": 1,
+        "__PIPE__L1": "flatten",
+        "__TILE__L1": 1
+      },
+      "canonical_key": "__PARA__L0-16.__PARA__L1-16.__PARA__L2-1.__PIPE__L1-flatten.__TILE__L1-1",
+      "strategy": "S2",
+      "rationale": "Flatten with L0=16 improved from 2167 at L1=4 to 1297 at L1=8, while L1=32 timed out, so L1=16 is the untested flatten rung just below that scheduling wall."
+    },
+    {
+      "point": {
+        "__PARA__L0": 1,
+        "__PARA__L1": 31,
+        "__PARA__L2": 32,
+        "__PIPE__L1": "NA",
+        "__TILE__L1": 1
+      },
+      "canonical_key": "__PARA__L0-1.__PARA__L1-31.__PARA__L2-32.__PIPE__L1-NA.__TILE__L1-1",
+      "strategy": "S3",
+      "rationale": "The 818-cycle alternative uses L1=16/L2=32 at only 22% max util; raising L1 to 31 is the legal highest step in that same partial-L2 coupling and may cut the II-limited trip count."
+    },
+    {
+      "point": {
+        "__PARA__L0": 1,
+        "__PARA__L1": 16,
+        "__PARA__L2": 116,
+        "__PIPE__L1": "NA",
+        "__TILE__L1": 1
+      },
+      "canonical_key": "__PARA__L0-1.__PARA__L1-16.__PARA__L2-116.__PIPE__L1-NA.__TILE__L1-1",
+      "strategy": "S3",
+      "rationale": "Extending the 818-cycle alternative to full L2=116 while keeping L1=16 probes whether full L2 is the decisive axis at moderate L1, staying below the repeated L1=32 timeout."
+    }
+  ],
+  "doitgen": [
+    {
+      "point": {
+        "__PIPE__L0": "off",
+        "__PIPE__L1": "flatten",
+        "__PIPE__L2": "off",
+        "__TILE__L0": 1,
+        "__TILE__L1": 2,
+        "__TILE__L2": 1
+      },
+      "canonical_key": "__PIPE__L0-off.__PIPE__L1-flatten.__PIPE__L2-off.__TILE__L0-1.__TILE__L1-2.__TILE__L2-1",
+      "strategy": "S3",
+      "rationale": "Current best has never been tested with TILE_L1=2 in the L1-flatten structure; previous TILE_L1=2 probes used non-flatten L1, so this exact combination decides whether tiling the already-flattened L1 can attack the II=30 bottleneck."
+    },
+    {
+      "point": {
+        "__PIPE__L0": "off",
+        "__PIPE__L1": "NA",
+        "__PIPE__L2": "flatten",
+        "__TILE__L0": 1,
+        "__TILE__L1": 1,
+        "__TILE__L2": 30
+      },
+      "canonical_key": "__PIPE__L0-off.__PIPE__L1-NA.__PIPE__L2-flatten.__TILE__L0-1.__TILE__L1-1.__TILE__L2-30",
+      "strategy": "S2",
+      "rationale": "R2 showed L1-empty + L2-flatten + TILE_L2=8 is a 15557-cycle usable design; pushing TILE_L2 to its full legal value 30 removes partial-tile overhead and is the untested max on that winning inner-path slot."
+    },
+    {
+      "point": {
+        "__PIPE__L0": "off",
+        "__PIPE__L1": "NA",
+        "__PIPE__L2": "NA",
+        "__TILE__L0": 1,
+        "__TILE__L1": 1,
+        "__TILE__L2": 1
+      },
+      "canonical_key": "__PIPE__L0-off.__PIPE__L1-NA.__PIPE__L2-NA.__TILE__L0-1.__TILE__L1-1.__TILE__L2-1",
+      "strategy": "S2",
+      "rationale": "R2's L1-empty + L2-empty family was only tested with TILE_L2=8; tile-units=1 isolates the pipeline contribution from the tile-size effect in this otherwise-untested minimum-tile subfamily."
+    },
+    {
+      "point": {
+        "__PIPE__L0": "off",
+        "__PIPE__L1": "NA",
+        "__PIPE__L2": "flatten",
+        "__TILE__L0": 25,
+        "__TILE__L1": 1,
+        "__TILE__L2": 1
+      },
+      "canonical_key": "__PIPE__L0-off.__PIPE__L1-NA.__PIPE__L2-flatten.__TILE__L0-25.__TILE__L1-1.__TILE__L2-1",
+      "strategy": "S4",
+      "rationale": "TILE_L0=25 was only 8 cycles worse than best in the L1-flatten family, so test the same full-outer-tile legal point with L1-empty + L2-flatten to see whether collapsing L0 changes the 500-trip II=30 pipeline body."
+    }
+  ],
+  "fdtd-2d": [
+    {
+      "point": {
+        "__PARA__L0": 1,
+        "__PARA__L0_0": 1,
+        "__PARA__L0_1": 2,
+        "__PARA__L0_1_0": 80,
+        "__PARA__L0_2": 1,
+        "__PARA__L0_2_0": 79,
+        "__PARA__L0_3": 1,
+        "__PARA__L0_3_0": 79,
+        "__PIPE__L0": "off",
+        "__PIPE__L0_1": "NA",
+        "__PIPE__L0_2": "NA",
+        "__PIPE__L0_3": "NA",
+        "__TILE__L0": 1,
+        "__TILE__L0_1": 1,
+        "__TILE__L0_2": 1,
+        "__TILE__L0_3": 1
+      },
+      "canonical_key": "__PARA__L0-1.__PARA__L0_0-1.__PARA__L0_1-2.__PARA__L0_1_0-80.__PARA__L0_2-1.__PARA__L0_2_0-79.__PARA__L0_3-1.__PARA__L0_3_0-79.__PIPE__L0-off.__PIPE__L0_1-NA.__PIPE__L0_2-NA.__PIPE__L0_3-NA.__TILE__L0-1.__TILE__L0_1-1.__TILE__L0_2-1.__TILE__L0_3-1",
+      "strategy": "S3",
+      "rationale": "The immediate middle ancestor of the already full-unrolled 80-leaf is still serial at trip 60; moving it from 1 to 2 keeps effective parallelism at 160 and uses available DSP headroom."
+    },
+    {
+      "point": {
+        "__PARA__L0": 1,
+        "__PARA__L0_0": 1,
+        "__PARA__L0_1": 1,
+        "__PARA__L0_1_0": 80,
+        "__PARA__L0_2": 2,
+        "__PARA__L0_2_0": 79,
+        "__PARA__L0_3": 1,
+        "__PARA__L0_3_0": 79,
+        "__PIPE__L0": "off",
+        "__PIPE__L0_1": "NA",
+        "__PIPE__L0_2": "NA",
+        "__PIPE__L0_3": "NA",
+        "__TILE__L0": 1,
+        "__TILE__L0_1": 1,
+        "__TILE__L0_2": 1,
+        "__TILE__L0_3": 1
+      },
+      "canonical_key": "__PARA__L0-1.__PARA__L0_0-1.__PARA__L0_1-1.__PARA__L0_1_0-80.__PARA__L0_2-2.__PARA__L0_2_0-79.__PARA__L0_3-1.__PARA__L0_3_0-79.__PIPE__L0-off.__PIPE__L0_1-NA.__PIPE__L0_2-NA.__PIPE__L0_3-NA.__TILE__L0-1.__TILE__L0_1-1.__TILE__L0_2-1.__TILE__L0_3-1",
+      "strategy": "S3",
+      "rationale": "The sibling 79-leaf at L0_2 has the same serial middle-loop structure; a factor-2 middle unroll is the nearest untried low-cost way to shorten that top-loop body phase."
+    },
+    {
+      "point": {
+        "__PARA__L0": 1,
+        "__PARA__L0_0": 1,
+        "__PARA__L0_1": 1,
+        "__PARA__L0_1_0": 80,
+        "__PARA__L0_2": 1,
+        "__PARA__L0_2_0": 79,
+        "__PARA__L0_3": 2,
+        "__PARA__L0_3_0": 79,
+        "__PIPE__L0": "off",
+        "__PIPE__L0_1": "NA",
+        "__PIPE__L0_2": "NA",
+        "__PIPE__L0_3": "NA",
+        "__TILE__L0": 1,
+        "__TILE__L0_1": 1,
+        "__TILE__L0_2": 1,
+        "__TILE__L0_3": 1
+      },
+      "canonical_key": "__PARA__L0-1.__PARA__L0_0-1.__PARA__L0_1-1.__PARA__L0_1_0-80.__PARA__L0_2-1.__PARA__L0_2_0-79.__PARA__L0_3-2.__PARA__L0_3_0-79.__PIPE__L0-off.__PIPE__L0_1-NA.__PIPE__L0_2-NA.__PIPE__L0_3-NA.__TILE__L0-1.__TILE__L0_1-1.__TILE__L0_2-1.__TILE__L0_3-1",
+      "strategy": "S3",
+      "rationale": "L0_3's middle loop has never been parallelized in a usable design; factor 2 from its current value 1 is the minimal test of whether the third phase also benefits from ancestor unrolling."
+    },
+    {
+      "point": {
+        "__PARA__L0": 1,
+        "__PARA__L0_0": 2,
+        "__PARA__L0_1": 1,
+        "__PARA__L0_1_0": 80,
+        "__PARA__L0_2": 1,
+        "__PARA__L0_2_0": 79,
+        "__PARA__L0_3": 1,
+        "__PARA__L0_3_0": 79,
+        "__PIPE__L0": "off",
+        "__PIPE__L0_1": "NA",
+        "__PIPE__L0_2": "NA",
+        "__PIPE__L0_3": "NA",
+        "__TILE__L0": 1,
+        "__TILE__L0_1": 1,
+        "__TILE__L0_2": 1,
+        "__TILE__L0_3": 1
+      },
+      "canonical_key": "__PARA__L0-1.__PARA__L0_0-2.__PARA__L0_1-1.__PARA__L0_1_0-80.__PARA__L0_2-1.__PARA__L0_2_0-79.__PARA__L0_3-1.__PARA__L0_3_0-79.__PIPE__L0-off.__PIPE__L0_1-NA.__PIPE__L0_2-NA.__PIPE__L0_3-NA.__TILE__L0-1.__TILE__L0_1-1.__TILE__L0_2-1.__TILE__L0_3-1",
+      "strategy": "S3",
+      "rationale": "The best design leaves L0_0 at factor 1; this 1-coordinate factor-2 probe tests the untouched boundary path without changing the proven all-leaf core."
+    },
+    {
+      "point": {
+        "__PARA__L0": 2,
+        "__PARA__L0_0": 1,
+        "__PARA__L0_1": 1,
+        "__PARA__L0_1_0": 80,
+        "__PARA__L0_2": 1,
+        "__PARA__L0_2_0": 79,
+        "__PARA__L0_3": 1,
+        "__PARA__L0_3_0": 79,
+        "__PIPE__L0": "off",
+        "__PIPE__L0_1": "NA",
+        "__PIPE__L0_2": "NA",
+        "__PIPE__L0_3": "NA",
+        "__TILE__L0": 1,
+        "__TILE__L0_1": 1,
+        "__TILE__L0_2": 1,
+        "__TILE__L0_3": 1
+      },
+      "canonical_key": "__PARA__L0-2.__PARA__L0_0-1.__PARA__L0_1-1.__PARA__L0_1_0-80.__PARA__L0_2-1.__PARA__L0_2_0-79.__PARA__L0_3-1.__PARA__L0_3_0-79.__PIPE__L0-off.__PIPE__L0_1-NA.__PIPE__L0_2-NA.__PIPE__L0_3-NA.__TILE__L0-1.__TILE__L0_1-1.__TILE__L0_2-1.__TILE__L0_3-1",
+      "strategy": "S3",
+      "rationale": "The current bottleneck is an un-pipelined trip-40 outer loop; raising the outer factor to 2 is the smallest legal experiment on that remaining serial dimension and stays within the observed effective-parallelism ceiling."
+    }
+  ],
+  "gemm-blocked": [
+    {
+      "point": {
+        "__PARA__L2": 4,
+        "__PIPE__L0": "off",
+        "__PIPE__L1": "off",
+        "__PIPE__L2": "NA",
+        "__PIPE__L3": "off",
+        "__TILE__L0": 8,
+        "__TILE__L1": 1,
+        "__TILE__L2": 1,
+        "__TILE__L3": 1
+      },
+      "canonical_key": "__PARA__L2-4.__PIPE__L0-off.__PIPE__L1-off.__PIPE__L2-NA.__PIPE__L3-off.__TILE__L0-8.__TILE__L1-1.__TILE__L2-1.__TILE__L3-1",
+      "strategy": "S4",
+      "rationale": "All synthesised L2-pipeline variants use flatten and land on the 102415 plateau; PIPE_L2='' is a legal mode never synthesised here, so try the same winning para/tile point with direct non-flatten pipelining."
+    },
+    {
+      "point": {
+        "__PARA__L2": 16,
+        "__PIPE__L0": "off",
+        "__PIPE__L1": "off",
+        "__PIPE__L2": "off",
+        "__PIPE__L3": "NA",
+        "__TILE__L0": 1,
+        "__TILE__L1": 1,
+        "__TILE__L2": 1,
+        "__TILE__L3": 1
+      },
+      "canonical_key": "__PARA__L2-16.__PIPE__L0-off.__PIPE__L1-off.__PIPE__L2-off.__PIPE__L3-NA.__TILE__L0-1.__TILE__L1-1.__TILE__L2-1.__TILE__L3-1",
+      "strategy": "S4",
+      "rationale": "PARAL2=16 without flatten is the strongest non-plateau alternative at 125441 cycles; combine it with the never-tested PIPE_L3='' mode to pipeline the inner group while avoiding the PARA32+L3-flatten disaster."
+    },
+    {
+      "point": {
+        "__PARA__L2": 4,
+        "__PIPE__L0": "off",
+        "__PIPE__L1": "off",
+        "__PIPE__L2": "flatten",
+        "__PIPE__L3": "off",
+        "__TILE__L0": 4,
+        "__TILE__L1": 1,
+        "__TILE__L2": 1,
+        "__TILE__L3": 1
+      },
+      "canonical_key": "__PARA__L2-4.__PIPE__L0-off.__PIPE__L1-off.__PIPE__L2-flatten.__PIPE__L3-off.__TILE__L0-4.__TILE__L1-1.__TILE__L2-1.__TILE__L3-1",
+      "strategy": "S3",
+      "rationale": "TILE_L0 endpoints 8 and 1 both give the same 102415 plateau, so the untested midpoint TILE_L0=4 is a one-coordinate sweep of the best point."
+    },
+    {
+      "point": {
+        "__PARA__L2": 16,
+        "__PIPE__L0": "off",
+        "__PIPE__L1": "off",
+        "__PIPE__L2": "off",
+        "__PIPE__L3": "off",
+        "__TILE__L0": 2,
+        "__TILE__L1": 1,
+        "__TILE__L2": 1,
+        "__TILE__L3": 1
+      },
+      "canonical_key": "__PARA__L2-16.__PIPE__L0-off.__PIPE__L1-off.__PIPE__L2-off.__PIPE__L3-off.__TILE__L0-2.__TILE__L1-1.__TILE__L2-1.__TILE__L3-1",
+      "strategy": "S3",
+      "rationale": "The PARAL2=16 / no-flatten probe was only tested at TILE_L0=1 and gave 125441; TILE_L0=2 is the legal untested neighbour on that non-plateau ridge."
+    }
+  ],
+  "gemm-ncubed": [
+    {
+      "point": {
+        "__PARA__L0": 2,
+        "__PARA__L1": 1,
+        "__PARA__L2": 64,
+        "__PIPE__L0": "off",
+        "__PIPE__L1": "off",
+        "__TILE__L0": 1,
+        "__TILE__L1": 1
+      },
+      "canonical_key": "__PARA__L0-2.__PARA__L1-1.__PARA__L2-64.__PIPE__L0-off.__PIPE__L1-off.__TILE__L0-1.__TILE__L1-1",
+      "strategy": "S3",
+      "rationale": "The L2=64 probe already gives 4295 with L0=1, and all observed L0 failures are at L0>=16, so the smallest untested L0 step is the low-risk way to test the outer-loop trip boundary."
+    },
+    {
+      "point": {
+        "__PARA__L0": 1,
+        "__PARA__L1": 2,
+        "__PARA__L2": 64,
+        "__PIPE__L0": "off",
+        "__PIPE__L1": "off",
+        "__TILE__L0": 1,
+        "__TILE__L1": 1
+      },
+      "canonical_key": "__PARA__L0-1.__PARA__L1-2.__PARA__L2-64.__PIPE__L0-off.__PIPE__L1-off.__TILE__L0-1.__TILE__L1-1",
+      "strategy": "S3",
+      "rationale": "L1 was a strong single lever but has never been tested as L1=2 together with the L2=64 4295 anchor, so this isolates the smallest L1 stacking effect."
+    },
+    {
+      "point": {
+        "__PARA__L0": 1,
+        "__PARA__L1": 1,
+        "__PARA__L2": 32,
+        "__PIPE__L0": "off",
+        "__PIPE__L1": "off",
+        "__TILE__L0": 1,
+        "__TILE__L1": 1
+      },
+      "canonical_key": "__PARA__L0-1.__PARA__L1-1.__PARA__L2-32.__PIPE__L0-off.__PIPE__L1-off.__TILE__L0-1.__TILE__L1-1",
+      "strategy": "S3",
+      "rationale": "R2 shows 4295 persists at L2=32 when L1=64, so probing L2=32 at the cheap L1=1 anchor maps the plateau boundary on the winning dimension."
+    },
+    {
+      "point": {
+        "__PARA__L0": 1,
+        "__PARA__L1": 1,
+        "__PARA__L2": 64,
+        "__PIPE__L0": "off",
+        "__PIPE__L1": "off",
+        "__TILE__L0": 2,
+        "__TILE__L1": 1
+      },
+      "canonical_key": "__PARA__L0-1.__PARA__L1-1.__PARA__L2-64.__PIPE__L0-off.__PIPE__L1-off.__TILE__L0-2.__TILE__L1-1",
+      "strategy": "S3",
+      "rationale": "No TILE_L0 variant has been tried on the exact L2=64 off/off anchor, so this directly probes the reported m1_load_1 load-port bottleneck through the only untouched tile slot."
+    },
+    {
+      "point": {
+        "__PARA__L0": 1,
+        "__PARA__L1": 1,
+        "__PARA__L2": 1,
+        "__PIPE__L0": "flatten",
+        "__PIPE__L1": "off",
+        "__TILE__L0": 2,
+        "__TILE__L1": 1
+      },
+      "canonical_key": "__PARA__L0-1.__PARA__L1-1.__PARA__L2-1.__PIPE__L0-flatten.__PIPE__L1-off.__TILE__L0-2.__TILE__L1-1",
+      "strategy": "S3",
+      "rationale": "PIPE_L0=flatten alone reached 4295 with no deep parallelism, so adding the smallest TILE_L0 to that route tests whether the same load stall can be relieved with minimal resource."
+    }
+  ],
+  "gemm-p": [
+    {
+      "point": {
+        "__PARA__L0": 30,
+        "__PARA__L1": 1,
+        "__PARA__L2": 1,
+        "__PARA__L3": 70,
+        "__PIPE__L0": "off",
+        "__PIPE__L2": "off",
+        "__TILE__L0": 1,
+        "__TILE__L2": 1
+      },
+      "canonical_key": "__PARA__L0-30.__PARA__L1-1.__PARA__L2-1.__PARA__L3-70.__PIPE__L0-off.__PIPE__L2-off.__TILE__L0-1.__TILE__L2-1",
+      "strategy": "S3",
+      "rationale": "Best bottleneck is the L0 residual trip=3 and cycles improved monotonically for L0=8/10/20 at fixed L3=70; N1 tests the next legal L0 step (30) on that same confirmed stack."
+    },
+    {
+      "point": {
+        "__PARA__L0": 20,
+        "__PARA__L1": 2,
+        "__PARA__L2": 1,
+        "__PARA__L3": 70,
+        "__PIPE__L0": "off",
+        "__PIPE__L2": "off",
+        "__TILE__L0": 1,
+        "__TILE__L2": 1
+      },
+      "canonical_key": "__PARA__L0-20.__PARA__L1-2.__PARA__L2-1.__PARA__L3-70.__PIPE__L0-off.__PIPE__L2-off.__TILE__L0-1.__TILE__L2-1",
+      "strategy": "S3",
+      "rationale": "L1 is still 1 while pragma_signal says L1 parallelism is USABLE; a minimal sibling L1=2 may cut serial cost without entering the high-L1 failure region."
+    },
+    {
+      "point": {
+        "__PARA__L0": 20,
+        "__PARA__L1": 1,
+        "__PARA__L2": 2,
+        "__PARA__L3": 70,
+        "__PIPE__L0": "off",
+        "__PIPE__L2": "off",
+        "__TILE__L0": 1,
+        "__TILE__L2": 1
+      },
+      "canonical_key": "__PARA__L0-20.__PARA__L1-1.__PARA__L2-2.__PARA__L3-70.__PIPE__L0-off.__PIPE__L2-off.__TILE__L0-1.__TILE__L2-1",
+      "strategy": "S3",
+      "rationale": "The best currently leaves L2=1, so the 80-trip L2 loop is serial; the minimum legal L2=2 is a low-risk one-coordinate test and is below the per-slot high-L2 FAIL range."
+    },
+    {
+      "point": {
+        "__PARA__L0": 20,
+        "__PARA__L1": 1,
+        "__PARA__L2": 1,
+        "__PARA__L3": 32,
+        "__PIPE__L0": "off",
+        "__PIPE__L2": "off",
+        "__TILE__L0": 1,
+        "__TILE__L2": 1
+      },
+      "canonical_key": "__PARA__L0-20.__PARA__L1-1.__PARA__L2-1.__PARA__L3-32.__PIPE__L0-off.__PIPE__L2-off.__TILE__L0-1.__TILE__L2-1",
+      "strategy": "S3",
+      "rationale": "L3=32 produced a near-best 20671 cycles at low L0 with the P2=NA form, so test whether full L3=70 at L0=20 is already past the memory/port sweet spot."
+    },
+    {
+      "point": {
+        "__PARA__L0": 20,
+        "__PARA__L1": 1,
+        "__PARA__L2": 1,
+        "__PARA__L3": 70,
+        "__PIPE__L0": "off",
+        "__PIPE__L2": "NA",
+        "__TILE__L0": 1,
+        "__TILE__L2": 1
+      },
+      "canonical_key": "__PARA__L0-20.__PARA__L1-1.__PARA__L2-1.__PARA__L3-70.__PIPE__L0-off.__PIPE__L2-NA.__TILE__L0-1.__TILE__L2-1",
+      "strategy": "S3",
+      "rationale": "P2 off->NA changed the L0=4/L3=32 point from 112456 to 20671 cycles and is a cheap one-coordinate check on the exact best stack."
+    }
+  ],
+  "gemver": [
+    {
+      "point": {
+        "__PARA__L0": 1,
+        "__PARA__L1": 30,
+        "__PARA__L2": 2,
+        "__PARA__L3": 2,
+        "__PARA__L4": 1,
+        "__PARA__L5": 1,
+        "__PARA__L6": 1,
+        "__PIPE__L0": "flatten",
+        "__PIPE__L1": "flatten",
+        "__PIPE__L3": "flatten",
+        "__TILE__L0": 1,
+        "__TILE__L1": 1,
+        "__TILE__L3": 1
+      },
+      "canonical_key": "__PARA__L0-1.__PARA__L1-30.__PARA__L2-2.__PARA__L3-2.__PARA__L4-1.__PARA__L5-1.__PARA__L6-1.__PIPE__L0-flatten.__PIPE__L1-flatten.__PIPE__L3-flatten.__TILE__L0-1.__TILE__L1-1.__TILE__L3-1",
+      "strategy": "S3",
+      "rationale": "R2's L2=2 variant improved the L1=30/L3=1 design by 112 cycles, so applying that same lever to the best L3=2 design is the highest-value untested combination."
+    },
+    {
+      "point": {
+        "__PARA__L0": 1,
+        "__PARA__L1": 30,
+        "__PARA__L2": 1,
+        "__PARA__L3": 3,
+        "__PARA__L4": 1,
+        "__PARA__L5": 1,
+        "__PARA__L6": 1,
+        "__PIPE__L0": "flatten",
+        "__PIPE__L1": "flatten",
+        "__PIPE__L3": "flatten",
+        "__TILE__L0": 1,
+        "__TILE__L1": 1,
+        "__TILE__L3": 1
+      },
+      "canonical_key": "__PARA__L0-1.__PARA__L1-30.__PARA__L2-1.__PARA__L3-3.__PARA__L4-1.__PARA__L5-1.__PARA__L6-1.__PIPE__L0-flatten.__PIPE__L1-flatten.__PIPE__L3-flatten.__TILE__L0-1.__TILE__L1-1.__TILE__L3-1",
+      "strategy": "S3",
+      "rationale": "Raising L3 from 1 to 2 improved the L1=30 ladder by 210 cycles, so the next legal L3 step tests whether the small-L3 optimum is at 3."
+    },
+    {
+      "point": {
+        "__PARA__L0": 1,
+        "__PARA__L1": 32,
+        "__PARA__L2": 1,
+        "__PARA__L3": 2,
+        "__PARA__L4": 1,
+        "__PARA__L5": 1,
+        "__PARA__L6": 1,
+        "__PIPE__L0": "flatten",
+        "__PIPE__L1": "flatten",
+        "__PIPE__L3": "flatten",
+        "__TILE__L0": 1,
+        "__TILE__L1": 1,
+        "__TILE__L3": 1
+      },
+      "canonical_key": "__PARA__L0-1.__PARA__L1-32.__PARA__L2-1.__PARA__L3-2.__PARA__L4-1.__PARA__L5-1.__PARA__L6-1.__PIPE__L0-flatten.__PIPE__L1-flatten.__PIPE__L3-flatten.__TILE__L0-1.__TILE__L1-1.__TILE__L3-1",
+      "strategy": "S3",
+      "rationale": "L1=32 already matched L1=30 at L3=1, so test whether that saturation persists after the L3=2 gain."
+    },
+    {
+      "point": {
+        "__PARA__L0": 2,
+        "__PARA__L1": 30,
+        "__PARA__L2": 1,
+        "__PARA__L3": 2,
+        "__PARA__L4": 1,
+        "__PARA__L5": 1,
+        "__PARA__L6": 1,
+        "__PIPE__L0": "flatten",
+        "__PIPE__L1": "flatten",
+        "__PIPE__L3": "flatten",
+        "__TILE__L0": 1,
+        "__TILE__L1": 1,
+        "__TILE__L3": 1
+      },
+      "canonical_key": "__PARA__L0-2.__PARA__L1-30.__PARA__L2-1.__PARA__L3-2.__PARA__L4-1.__PARA__L5-1.__PARA__L6-1.__PIPE__L0-flatten.__PIPE__L1-flatten.__PIPE__L3-flatten.__TILE__L0-1.__TILE__L1-1.__TILE__L3-1",
+      "strategy": "S3",
+      "rationale": "L0 has not been raised in any fast design and utilization is only 34%, so a single 2x outer step is a cheap probe for an additional independent axis."
+    },
+    {
+      "point": {
+        "__PARA__L0": 1,
+        "__PARA__L1": 30,
+        "__PARA__L2": 1,
+        "__PARA__L3": 2,
+        "__PARA__L4": 1,
+        "__PARA__L5": 1,
+        "__PARA__L6": 1,
+        "__PIPE__L0": "off",
+        "__PIPE__L1": "flatten",
+        "__PIPE__L3": "flatten",
+        "__TILE__L0": 1,
+        "__TILE__L1": 1,
+        "__TILE__L3": 1
+      },
+      "canonical_key": "__PARA__L0-1.__PARA__L1-30.__PARA__L2-1.__PARA__L3-2.__PARA__L4-1.__PARA__L5-1.__PARA__L6-1.__PIPE__L0-off.__PIPE__L1-flatten.__PIPE__L3-flatten.__TILE__L0-1.__TILE__L1-1.__TILE__L3-1",
+      "strategy": "S3",
+      "rationale": "P0 flatten alone gave no cycle gain over baseline and the current bottleneck is in a later P1/P3 loop, so toggling P0 off tests shedding a nonproductive flatten while keeping the L1/L3 ladder."
+    }
+  ],
+  "gesummv": [
+    {
+      "point": {
+        "__PARA__L0": 4,
+        "__PARA__L1": 90,
+        "__PIPE__L0": "off",
+        "__TILE__L0": 1
+      },
+      "canonical_key": "__PARA__L0-4.__PARA__L1-90.__PIPE__L0-off.__TILE__L0-1",
+      "strategy": "S3",
+      "rationale": "L0=1->2->3 on the full-L1 structure improved 373->328->313 cycles, so stepping L0 to its next legal neighbour tests whether the proven axis still has room before the util cliff."
+    },
+    {
+      "point": {
+        "__PARA__L0": 3,
+        "__PARA__L1": 90,
+        "__PIPE__L0": "off",
+        "__TILE__L0": 2
+      },
+      "canonical_key": "__PARA__L0-3.__PARA__L1-90.__PIPE__L0-off.__TILE__L0-2",
+      "strategy": "S3",
+      "rationale": "The best point is at 88% util; toggling TILE to 2 is the only untested coordinate on this exact winner and may reduce memory-port pressure without adding unroll copies."
+    },
+    {
+      "point": {
+        "__PARA__L0": 3,
+        "__PARA__L1": 90,
+        "__PIPE__L0": "NA",
+        "__TILE__L0": 1
+      },
+      "canonical_key": "__PARA__L0-3.__PARA__L1-90.__PIPE__L0-NA.__TILE__L0-1",
+      "strategy": "S3",
+      "rationale": "The empty/non-off PIPE value is untested on the current best and changed another design's outcome dramatically (L1=32: 25831 off vs 466 NA/empty), so it is a cheap single-coordinate probe."
+    }
+  ],
+  "heat-3d": [
+    {
+      "point": {
+        "__PARA__L0": 1,
+        "__PIPE__L0": "off",
+        "__PIPE__L1": "off",
+        "__PIPE__L2": "flatten",
+        "__PIPE__L3": "off",
+        "__PIPE__L4": "off",
+        "__TILE__L0": 1,
+        "__TILE__L1": 1,
+        "__TILE__L2": 1,
+        "__TILE__L3": 1,
+        "__TILE__L4": 1
+      },
+      "canonical_key": "__PARA__L0-1.__PIPE__L0-off.__PIPE__L1-off.__PIPE__L2-flatten.__PIPE__L3-off.__PIPE__L4-off.__TILE__L0-1.__TILE__L1-1.__TILE__L2-1.__TILE__L3-1.__TILE__L4-1",
+      "strategy": "S3",
+      "rationale": "Sweep one arm off the winning double flatten to isolate whether L1 flatten is the essential half or creates the load-scheduling conflict."
+    },
+    {
+      "point": {
+        "__PARA__L0": 1,
+        "__PIPE__L0": "off",
+        "__PIPE__L1": "flatten",
+        "__PIPE__L2": "off",
+        "__PIPE__L3": "off",
+        "__PIPE__L4": "off",
+        "__TILE__L0": 1,
+        "__TILE__L1": 1,
+        "__TILE__L2": 1,
+        "__TILE__L3": 1,
+        "__TILE__L4": 1
+      },
+      "canonical_key": "__PARA__L0-1.__PIPE__L0-off.__PIPE__L1-flatten.__PIPE__L2-off.__PIPE__L3-off.__PIPE__L4-off.__TILE__L0-1.__TILE__L1-1.__TILE__L2-1.__TILE__L3-1.__TILE__L4-1",
+      "strategy": "S3",
+      "rationale": "Symmetric local probe: keep L1 flatten, turn off L2 flatten, testing whether one flattened subloop alone can beat the paired structure."
+    },
+    {
+      "point": {
+        "__PARA__L0": 1,
+        "__PIPE__L0": "off",
+        "__PIPE__L1": "flatten",
+        "__PIPE__L2": "flatten",
+        "__PIPE__L3": "off",
+        "__PIPE__L4": "off",
+        "__TILE__L0": 2,
+        "__TILE__L1": 1,
+        "__TILE__L2": 1,
+        "__TILE__L3": 1,
+        "__TILE__L4": 1
+      },
+      "canonical_key": "__PARA__L0-1.__PIPE__L0-off.__PIPE__L1-flatten.__PIPE__L2-flatten.__PIPE__L3-off.__PIPE__L4-off.__TILE__L0-2.__TILE__L1-1.__TILE__L2-1.__TILE__L3-1.__TILE__L4-1",
+      "strategy": "S3",
+      "rationale": "Only untested scalar legal coordinate of the exact winner; tests whether outer L0 tiling changes the serial outer bottleneck while preserving the proven flatten pair."
+    },
+    {
+      "point": {
+        "__PARA__L0": 1,
+        "__PIPE__L0": "off",
+        "__PIPE__L1": "flatten",
+        "__PIPE__L2": "flatten",
+        "__PIPE__L3": "off",
+        "__PIPE__L4": "off",
+        "__TILE__L0": 1,
+        "__TILE__L1": 1,
+        "__TILE__L2": 2,
+        "__TILE__L3": 1,
+        "__TILE__L4": 1
+      },
+      "canonical_key": "__PARA__L0-1.__PIPE__L0-off.__PIPE__L1-flatten.__PIPE__L2-flatten.__PIPE__L3-off.__PIPE__L4-off.__TILE__L0-1.__TILE__L1-1.__TILE__L2-2.__TILE__L3-1.__TILE__L4-1",
+      "strategy": "S3",
+      "rationale": "Adjacent tile change on the winning double-flatten pair to check whether a non-unit TILE_L2 is viable or, like TILE_L1=2, destroys fixed latency."
+    }
+  ],
+  "jacobi-1d": [
+    {
+      "point": {
+        "__PARA__L0": 40,
+        "__PARA__L1": 1,
+        "__PARA__L2": 118,
+        "__PIPE__L0": "NA",
+        "__TILE__L0": 1
+      },
+      "canonical_key": "__PARA__L0-40.__PARA__L1-1.__PARA__L2-118.__PIPE__L0-NA.__TILE__L0-1",
+      "strategy": "S2",
+      "rationale": "F4 is the remaining untested sibling-deep family (L0+L2 path) and gives structural coverage when the flatten plateau is blocked by stage-explosion and no-fixed-latency failures."
+    },
+    {
+      "point": {
+        "__PARA__L0": 16,
+        "__PARA__L1": 118,
+        "__PARA__L2": 118,
+        "__PIPE__L0": "NA",
+        "__TILE__L0": 1
+      },
+      "canonical_key": "__PARA__L0-16.__PARA__L1-118.__PARA__L2-118.__PIPE__L0-NA.__TILE__L0-1",
+      "strategy": "S4",
+      "rationale": "The no-flatten PIPE='' family is usable at 803/806 for L0=1/32/40, so checking the untested L0=16 cross-point on the same full-sibling-para structure is safe and fills the gap between the no-flatten plateau and the flatten timeout."
+    },
+    {
+      "point": {
+        "__PARA__L0": 5,
+        "__PARA__L1": 118,
+        "__PARA__L2": 118,
+        "__PIPE__L0": "NA",
+        "__TILE__L0": 2
+      },
+      "canonical_key": "__PARA__L0-5.__PARA__L1-118.__PARA__L2-118.__PIPE__L0-NA.__TILE__L0-2",
+      "strategy": "S4",
+      "rationale": "TILE>1 has only been tested with flatten where it loses fixed latency; combining a small no-flatten tile with the fastest full-sibling no-flatten structure probes the only major untested axis."
+    }
+  ],
+  "jacobi-2d": [
+    {
+      "point": {
+        "__PARA__L0": 1,
+        "__PARA__L1": 4,
+        "__PARA__L2": 2,
+        "__PARA__L3": 88,
+        "__PARA__L4": 88,
+        "__PIPE__L0": "off",
+        "__PIPE__L1": "off",
+        "__PIPE__L2": "off",
+        "__TILE__L0": 1,
+        "__TILE__L1": 1,
+        "__TILE__L2": 1
+      },
+      "canonical_key": "__PARA__L0-1.__PARA__L1-4.__PARA__L2-2.__PARA__L3-88.__PARA__L4-88.__PIPE__L0-off.__PIPE__L1-off.__PIPE__L2-off.__TILE__L0-1.__TILE__L1-1.__TILE__L2-1",
+      "strategy": "S3",
+      "rationale": "One-coordinate refinement of the 6921-cycle best on L2, whose 2 value already appears in multiple usable designs; it targets the under-parallelized second nest without increasing the deepest 352-copy path."
+    },
+    {
+      "point": {
+        "__PARA__L0": 1,
+        "__PARA__L1": 4,
+        "__PARA__L2": 4,
+        "__PARA__L3": 88,
+        "__PARA__L4": 88,
+        "__PIPE__L0": "off",
+        "__PIPE__L1": "off",
+        "__PIPE__L2": "off",
+        "__TILE__L0": 1,
+        "__TILE__L1": 1,
+        "__TILE__L2": 1
+      },
+      "canonical_key": "__PARA__L0-1.__PARA__L1-4.__PARA__L2-4.__PARA__L3-88.__PARA__L4-88.__PIPE__L0-off.__PIPE__L1-off.__PIPE__L2-off.__TILE__L0-1.__TILE__L1-1.__TILE__L2-1",
+      "strategy": "S1",
+      "rationale": "Push the second sibling path to L2=4 while keeping the best core; deepest copies stay at 352 and the best design has only 57% LUT utilization, so this is the remaining on-budget lever before the L0/L1 704-copy cliff."
+    }
+  ],
+  "mvt": [
+    {
+      "point": {
+        "__PARA__L0": 32,
+        "__PARA__L1": 8,
+        "__PARA__L2": 1,
+        "__PARA__L3": 20,
+        "__PIPE__L0": "flatten",
+        "__PIPE__L1": "NA",
+        "__TILE__L0": 2,
+        "__TILE__L1": 1
+      },
+      "canonical_key": "__PARA__L0-32.__PARA__L1-8.__PARA__L2-1.__PARA__L3-20.__PIPE__L0-flatten.__PIPE__L1-NA.__TILE__L0-2.__TILE__L1-1",
+      "strategy": "S3",
+      "rationale": "The best still reports achieved II=2 with load-port warnings; TILE_L1=2 timed out, so probe the untried TILE_L0=2 memory-side coordinate instead."
+    }
+  ],
+  "seidel-2d": [
+    {
+      "point": {
+        "__PARA__L0": 2,
+        "__PARA__L1": 1,
+        "__PARA__L2": 32,
+        "__PIPE__L0": "off",
+        "__PIPE__L1": "NA",
+        "__TILE__L0": 1,
+        "__TILE__L1": 1
+      },
+      "canonical_key": "__PARA__L0-2.__PARA__L1-1.__PARA__L2-32.__PIPE__L0-off.__PIPE__L1-NA.__TILE__L0-1.__TILE__L1-1",
+      "strategy": "S3",
+      "rationale": "The PIPE_L1=NA/L2=32 point is second-fastest at 305448 with only 3% util, so double L0 on this non-flatten pipeline to test whether outer duplication can be absorbed there."
+    }
+  ],
+  "spmv-ellpack": [
+    {
+      "point": {
+        "__PARA__L0": 4,
+        "__PIPE__L0": "flatten",
+        "__TILE__L0": 1
+      },
+      "canonical_key": "__PARA__L0-4.__PIPE__L0-flatten.__TILE__L0-1",
+      "strategy": "S3",
+      "rationale": "p2/flatten=2498 and p13/flatten=2484, so p4 fills the missing low-factor step and tests whether the valley continues downward."
+    },
+    {
+      "point": {
+        "__PARA__L0": 8,
+        "__PIPE__L0": "flatten",
+        "__TILE__L0": 1
+      },
+      "canonical_key": "__PARA__L0-8.__PIPE__L0-flatten.__TILE__L0-1",
+      "strategy": "S3",
+      "rationale": "p8 is the untouched factor between p4 and p13, giving another data point on the exact-divisor valley shape."
+    },
+    {
+      "point": {
+        "__PARA__L0": 13,
+        "__PIPE__L0": "NA",
+        "__TILE__L0": 1
+      },
+      "canonical_key": "__PARA__L0-13.__PIPE__L0-NA.__TILE__L0-1",
+      "strategy": "S3",
+      "rationale": "p13/flatten is the best non-full divisor at 2484; legal empty-PIPE mode on this exact divisor is still unmeasured and empty-PIPE matched flatten at full unroll."
+    },
+    {
+      "point": {
+        "__PARA__L0": 19,
+        "__PIPE__L0": "NA",
+        "__TILE__L0": 1
+      },
+      "canonical_key": "__PARA__L0-19.__PIPE__L0-NA.__TILE__L0-1",
+      "strategy": "S3",
+      "rationale": "p19/flatten measured 2490; sweeping the unsynthesized empty-PIPE mode on the same exact divisor completes the R2 follow-up."
+    },
+    {
+      "point": {
+        "__PARA__L0": 26,
+        "__PIPE__L0": "NA",
+        "__TILE__L0": 1
+      },
+      "canonical_key": "__PARA__L0-26.__PIPE__L0-NA.__TILE__L0-1",
+      "strategy": "S3",
+      "rationale": "p26/flatten measured 2493; empty-PIPE mode on factor 26 is the remaining exact-divisor check before closing the plateau."
+    }
+  ],
+  "stencil": [
+    {
+      "point": {
+        "__PARA__L0": 3,
+        "__PARA__L1": 31,
+        "__PIPE__L0": "off",
+        "__PIPE__L1": "flatten",
+        "__PIPE__L2": "off",
+        "__TILE__L0": 1,
+        "__TILE__L1": 2
+      },
+      "canonical_key": "__PARA__L0-3.__PARA__L1-31.__PIPE__L0-off.__PIPE__L1-flatten.__PIPE__L2-off.__TILE__L0-1.__TILE__L1-2",
+      "strategy": "S3",
+      "rationale": "R2's 8074 alternative has bottleneck trip 63 with achieved II 128; raising PARA_L0 2→3 is the legal adjacent step that gives the same 42-trip count as the 6730 best while keeping the lower-II PIPE_L1-flatten structure."
+    },
+    {
+      "point": {
+        "__PARA__L0": 2,
+        "__PARA__L1": 16,
+        "__PIPE__L0": "off",
+        "__PIPE__L1": "flatten",
+        "__PIPE__L2": "off",
+        "__TILE__L0": 1,
+        "__TILE__L1": 2
+      },
+      "canonical_key": "__PARA__L0-2.__PARA__L1-16.__PIPE__L0-off.__PIPE__L1-flatten.__PIPE__L2-off.__TILE__L0-1.__TILE__L1-2",
+      "strategy": "S3",
+      "rationale": "Within the PIPE_L1-flatten valley, PARA_L1 31→16 is an untested copy-pressure reduction that can reveal whether the 8074 point's achieved II 128 is a load-port sweet spot or merely an over-unrolled artifact."
+    },
+    {
+      "point": {
+        "__PARA__L0": 2,
+        "__PARA__L1": 31,
+        "__PIPE__L0": "off",
+        "__PIPE__L1": "flatten",
+        "__PIPE__L2": "off",
+        "__TILE__L0": 1,
+        "__TILE__L1": 1
+      },
+      "canonical_key": "__PARA__L0-2.__PARA__L1-31.__PIPE__L0-off.__PIPE__L1-flatten.__PIPE__L2-off.__TILE__L0-1.__TILE__L1-1",
+      "strategy": "S3",
+      "rationale": "The 8074 alternative uses TILE_L1=2 exactly at its legal limit, so the untested 2→1 step separates whether that tile factor is necessary for the fast schedule or is an extra structural constraint on the PIPE_L1-flatten family."
+    }
+  ]
+}
