@@ -25,6 +25,7 @@ does not require a model account, GPU, or FPGA toolchain.
 | Table III | `table3.csv` compares five variants with the main run. |
 | Table IV | `table4.csv` combines measured synthesis times with the recorded overheads. |
 | Table V | `table5.csv` lists the paired speedups and the kernels that met timing. |
+| Section V, synthesis budget | `harp_budget.csv` compares the logged HARP order with a replay in descending predicted speedup. |
 | Figs. 6 and 7 | `fig6.csv` and `fig7.csv` contain the budget curves and the gains attributed to each channel. |
 | Sections II-C and V-D | `pairs.csv`, `proposals.csv`, `slot_checks.csv` and `sensitivity.csv` cover the interaction analysis and proposal checks. |
 

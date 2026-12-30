@@ -106,6 +106,40 @@ def progress(kernels, catalogs, runs, best):
     return history
 
 
+def harp_replay(solved, logged, cycles, history):
+    """Replay only measured candidates, keeping the full-budget cohort fixed."""
+    candidates = defaultdict(list)
+    for d in read("catalogs/designs_harp_cognn20_top50.json"):
+        candidates[d["kernel"]].append(d)
+    ranked = {}
+    for k in solved:
+        batch = sorted(candidates[k], key=lambda d: d["harp_rank"])
+        check([d["canonical_key"] for d in batch] == logged[k], f"HARP log order: {k}")
+        check(all(d["harp_pred_perf"] is not None and isfinite(d["harp_pred_perf"])
+                  for d in batch), f"HARP prediction missing: {k}")
+        # The model predicts log speedup. Ties retain their logged order.
+        ranked[k] = [d["canonical_key"] for d in
+                     sorted(batch, key=lambda d: -d["harp_pred_perf"])]
+    records = []
+    for i in (3, 4):
+        cap = 10 * (i + 1)
+        ratios = []
+        for k in solved:
+            out = history[i][k]
+            prefix = min(cycles[k][key] for key in logged[k][:cap])
+            replay = min(cycles[k][key] for key in ranked[k][:cap])
+            check(all(isfinite(x) and x > 0 for x in (out, prefix, replay)),
+                  f"Unsolved HARP comparison: {k} at {cap}")
+            if cap == 50:
+                check(prefix == replay == min(cycles[k].values()), f"HARP final: {k}")
+            records.append([cap, k, out, prefix, replay, prefix/out, replay/out])
+            ratios.append((prefix/out, replay/out))
+        print(f"HARP at {cap} (logged, predicted fastest first):",
+              *(round(gm(column), 4) for column in zip(*ratios)))
+    write("harp_budget", ["cap", "kernel", "Outrider_cycles", "HARP_logged_cycles",
+                          "HARP_ranked_cycles", "speedup_logged", "speedup_ranked"], records)
+
+
 def main():
     spaces = {k: Space(s) for k, s in read("slot_options.json").items()}
     kernels = sorted(spaces)
@@ -150,6 +184,8 @@ def main():
         for k in kernels:
             check(set(order[code][k]) - {None} == set(runs[m][k]), f"Request order: {m} {k}")
         solved = [k for k in kernels if isfinite(best[m][k])]
+        if m == "HARP":
+            harp_replay(solved, order[code], runs[m], history)
         routed = sorted(met[m] & met[MAIN])
         def ratio(keys):
             return gm(best[m][k] / best[MAIN][k] for k in keys)

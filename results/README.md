@@ -33,6 +33,20 @@ For requests 42–49 we matched logged start times and configuration prefixes.
 Request 48 has no recoverable measurement and remains null. It consumes one
 request and cannot improve the best result.
 
+For HARP, `harp_rank` is the position in the original output log.
+The score `harp_pred_perf` increases with predicted speedup. On the
+16 kernels HARP solved, the log lists lower scores first. The equal-cap
+column in `fig6.csv` uses logged order for all baselines. Figure 6 itself
+compares each Outrider round with each baseline at its full budget.
+
+For the sensitivity check in Section V, `harp_budget.csv` also replays
+the measured HARP candidates in descending score order, as in Figure 2.
+At each cap we take the best feasible result among the first 40 or 50
+entries, or all entries if fewer are available. Outrider uses results
+through round 3 or 4, respectively. The geometric mean speedup at 40
+is 2.31× in logged order and 1.76× in the replay. Both give 1.93× at 50.
+The replay uses the original candidate set and does not rerun the search.
+
 `catalogs/looptailor_round*.json` records the initial batch and four later
 rounds. The `origin_tag` prefixes llm, quota and pool identify the LLM,
 hedge and GNN channels. Figure 7 assigns each improvement to the channel
