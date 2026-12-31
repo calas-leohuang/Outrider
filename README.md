@@ -54,7 +54,8 @@ The model proposed N4, N1, N3 and F6. The hedge channel tested F2, which
 took 12,561 cycles. The [round 2 catalog](results/catalogs/looptailor_round2.json)
 links each selection to its synthesis result through `kernel` and `canonical_key`.
 
-See the [data guide](results/README.md) for the table definitions and
+See the [data guide](results/README.md) for the table definitions,
+including the [Vivado congestion levels](results/README.md#congestion-in-vivado-20221), and
 [experiment notes](docs/experiments.md) for the toolchain and search drivers.
 
 ## License

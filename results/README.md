@@ -91,3 +91,21 @@ timing and 11 failed implementation. Use `reviewed_status` for the outcome.
 `route_times.csv` records the placement and routing durations of the 46 routed
 designs. These times are separate from Table IV. The archive omits temporary
 tool projects, synthesis work directories and vendor software.
+
+### Congestion in Vivado 2022.1
+
+The two congestion columns in `implementation.csv` summarize separate
+sections of the Vivado `report_design_analysis -congestion` report.
+`congestion_placer_max_level` uses “Placer Final Level Congestion Reporting”.
+`congestion_router_max_level` uses “Router Initial Congestion”, the measure
+reported in Section V-E. Level 5 corresponds to a 32 × 32 tile window.
+
+We record `<=5` when the section explicitly reports no windows above level 5.
+For routing, this summary counts effective windows and takes precedence
+over individual directions, which can list higher levels. Otherwise a number
+is the largest level listed in that section's directional rows. A blank means
+the report supplied no usable value for that stage.
+
+All 12 Outrider designs that met timing at 100 MHz had `<=5` in the router
+column. So did `gemm-ncubed`, which missed timing. Use `reviewed_status`
+to determine whether a design met timing.
